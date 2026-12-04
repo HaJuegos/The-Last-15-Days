@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "soul_fireball_particle",
+		"metalness_emissive_roughness": "soul_fireball_particle_mer"
+	}
+}

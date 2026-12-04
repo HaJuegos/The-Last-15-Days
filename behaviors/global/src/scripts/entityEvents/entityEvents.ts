@@ -41,6 +41,12 @@ class EntityEventsManager {
                 ['ha:dynamite_item']: 5,
                 [vanilla.MinecraftItemTypes.EmeraldBlock]: 10,
             }
+        },
+        5: {
+            items: {
+                [vanilla.MinecraftItemTypes.Slime]: 2,
+                [vanilla.MinecraftItemTypes.BlazeRod]: 2,
+            }
         }
     };
 

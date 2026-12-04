@@ -1,4 +1,27 @@
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { MetadataGeneratorManager } from "../../utils/MetadataGenerator";
+
+let lastCommit: string | null = null;
+
+function getCommit(): string {
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+
+    if (lastCommit) return lastCommit;
+
+    try {
+        lastCommit = execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+            cwd: repoRoot,
+            stdio: ["ignore", "pipe", "ignore"]
+        }).toString().trim();
+    } catch {
+        lastCommit = "unknown";
+    }
+
+    return lastCommit;
+}
 
 export const TextsDef = new MetadataGeneratorManager([
     // Other Texts
@@ -194,7 +217,7 @@ export const TextsDef = new MetadataGeneratorManager([
         texts: {
             spanish: {
                 "ui.watermak.title": "§4The Last 15 Days",
-                "ui.watermak.version": "§7v0.0.12-beta",
+                "ui.watermak.version": "§7v0.0.13-beta",
 
                 "ui.watermak.telegram.title": "§e¡Únete al Telegram de la comunidad de HaJuegos!",
                 "ui.watermak.telegram.url": "https://t.me/hacattoshub",
@@ -280,11 +303,13 @@ export const TextsDef = new MetadataGeneratorManager([
 
                 "ui.form_statistics.title": "§7§oEstadísticas del Add-on§r",
                 "ui.form_statistics.subtitle": "§7§oAquí verás todo lo que llevas completado del add-on. ¿Lograrás llegar al %1?§r",
-                "ui.form_statistics.dynamic_stats": "§a§l- Progreso Total: §n%2§r%1%1§7§o- Tiempo jugado: %3§r%1%1§e§l- Logros Vanilla completados: §n%4/50§r%1%1§g§l- Logros Custom completados: §n%5/9§r%1%1§6§l- Regalos de RoyerBot: §n%6/10§r%1%1"
+                "ui.form_statistics.dynamic_stats": "§a§l- Progreso Total: §n%2§r%1%1§7§o- Tiempo jugado: %3§r%1%1§e§l- Logros Vanilla completados: §n%4/50§r%1%1§g§l- Logros Custom completados: §n%5/9§r%1%1§6§l- Regalos de RoyerBot: §n%6/10§r%1%1",
+
+                "ui.watermak.dev_version": `Versión pública no publicada (${getCommit()})`,
             },
             english: {
                 "ui.watermak.title": "§4The Last 15 Days",
-                "ui.watermak.version": "§7v0.0.12-beta",
+                "ui.watermak.version": "§7v0.0.13-beta",
 
                 "ui.watermak.telegram.title": "§eJoin the HaJuegos community on Telegram!",
                 "ui.watermak.telegram.url": "https://t.me/hacattoshub",
@@ -370,7 +395,9 @@ export const TextsDef = new MetadataGeneratorManager([
 
                 "ui.form_statistics.title": "§7§oAdd-on Stats§r",
                 "ui.form_statistics.subtitle": "§7§oHere's your overall progress in the add-on. Will you manage to hit %1?§r",
-                "ui.form_statistics.dynamic_stats": "§a§l- Total Progress: §n%2§r%1%1§7§o- Playtime: %3§r%1%1§e§l- Vanilla Achievements: §n%4/50§r%1%1§g§l- Custom Achievements: §n%5/9§r%1%1§6§l- RoyerBot Gifts: §n%6/10§r%1%1"
+                "ui.form_statistics.dynamic_stats": "§a§l- Total Progress: §n%2§r%1%1§7§o- Playtime: %3§r%1%1§e§l- Vanilla Achievements: §n%4/50§r%1%1§g§l- Custom Achievements: §n%5/9§r%1%1§6§l- RoyerBot Gifts: §n%6/10§r%1%1",
+
+                "ui.watermak.dev_version": `Public Unpublished version (${getCommit()})`,
             }
         }
     },

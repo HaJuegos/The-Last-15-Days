@@ -3,6 +3,7 @@ import { FormatVersionListEntities, MoLang, RPClientEntityTemplates } from "simp
 export const WitherClientEntity = RPClientEntityTemplates.WitherEntity({
     setFormatVersion: FormatVersionListEntities.MostStable,
     add: {
+        minEngineVersion: FormatVersionListEntities.V1_8_0,
         materials: {
             spirit_normal: "entity_alphatest",
             spirit_trans: "entity_alphablend"

@@ -176,12 +176,12 @@ export const ItemsDef = new MetadataGeneratorManager([
         typeData: "item",
         texts: {
             spanish: {
-                "item.ha:infernal_gem_blaze": "§6§lGema Infernal (Piglin)§r",
-                "item.ha:infernal_gem_blaze.name": "§6§lGema Infernal (Piglin)§r"
+                "item.ha:infernal_gem_piglin": "§6§lGema Infernal (Piglin)§r",
+                "item.ha:infernal_gem_piglin.name": "§6§lGema Infernal (Piglin)§r"
             },
             english: {
-                "item.ha:infernal_gem_blaze": "§6§lInfernal Gem (Piglin)§r",
-                "item.ha:infernal_gem_blaze.name": "§6§lInfernal Gem (Piglin)§r"
+                "item.ha:infernal_gem_piglin": "§6§lInfernal Gem (Piglin)§r",
+                "item.ha:infernal_gem_piglin.name": "§6§lInfernal Gem (Piglin)§r"
             }
         },
         textures: [
@@ -193,12 +193,12 @@ export const ItemsDef = new MetadataGeneratorManager([
         typeData: "item",
         texts: {
             spanish: {
-                "item.ha:infernal_gem_blaze": "§6§lGema Infernal (MagmaCube)§r",
-                "item.ha:infernal_gem_blaze.name": "§6§lGema Infernal (MagmaCube)§r"
+                "item.ha:infernal_gem_magma": "§6§lGema Infernal (MagmaCube)§r",
+                "item.ha:infernal_gem_magma.name": "§6§lGema Infernal (MagmaCube)§r"
             },
             english: {
-                "item.ha:infernal_gem_blaze": "§6§lInfernal Gem (MagmaCube)§r",
-                "item.ha:infernal_gem_blaze.name": "§6§lInfernal Gem (MagmaCube)§r"
+                "item.ha:infernal_gem_magma": "§6§lInfernal Gem (MagmaCube)§r",
+                "item.ha:infernal_gem_magma.name": "§6§lInfernal Gem (MagmaCube)§r"
             }
         },
         textures: [
@@ -594,6 +594,94 @@ export const ItemsDef = new MetadataGeneratorManager([
         },
         textures: [
             "textures/items/custom/lasagna"
+        ]
+    },
+
+    // Spawn Eggs
+    {
+        idData: "spawn_egg_illusioner",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: [
+            "textures/items/custom/spawn_eggs/spawn_egg_illusioner"
+        ]
+    },
+    {
+        idData: "spawn_egg_garfield",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: [
+            "textures/items/custom/spawn_eggs/spawn_egg_garfield"
+        ]
+    },
+    {
+        idData: "spawn_egg_bomber_pillager",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: [
+            "textures/items/custom/spawn_eggs/spawn_egg_bomber_pillager"
+        ]
+    },
+    {
+        idData: "spawn_egg_soul_ghast",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: {
+            variations: [
+                {
+                    weight: 80,
+                    path: "textures/items/custom/spawn_eggs/spawn_egg_soul_ghast"
+                },
+                {
+                    weight: 20,
+                    path: "textures/items/custom/spawn_eggs/spawn_egg_soul_ghast_var1"
+                }
+            ]
+        }
+    },
+    {
+        idData: "spawn_egg_lord_blaze",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: [
+            "textures/items/custom/spawn_eggs/spawn_egg_lord_blaze"
+        ]
+    },
+    {
+        idData: "spawn_egg_armorer_piglin",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: [
+            "textures/items/custom/spawn_eggs/spawn_egg_armorer_piglin"
+        ]
+    },
+    {
+        idData: "spawn_egg_socrates_npc",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: [
+            "textures/items/custom/spawn_eggs/spawn_egg_socrates_npc"
         ]
     }
 ]).finalBuild();

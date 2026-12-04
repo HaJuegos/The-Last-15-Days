@@ -83,6 +83,38 @@
         "duration": 180.0,
         "next": "@watermarktld.tg_slide_in"
     },
+    "dev_version_fade_in": {
+        "anim_type": "alpha",
+        "easing": "linear",
+        "from": 0.2,
+        "to": 1.0,
+        "duration": 2.5,
+        "next": "@watermarktld.dev_version_fade_out"
+    },
+
+    "dev_version_fade_out": {
+        "anim_type": "alpha",
+        "easing": "linear",
+        "from": 1.0,
+        "to": 0.2,
+        "duration": 2.5,
+        "next": "@watermarktld.dev_version_fade_in"
+    },
+
+    "dev_version_label": {
+        "type": "label",
+        "text": "ui.watermak.dev_version",
+        "font_size": "normal",
+        "shadow": true,
+        "color": [ 1.0, 0.5, 0.0 ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "offset": "$offset",
+        "layer": 100,
+        "anims": [
+            "@watermarktld.dev_version_fade_in"
+        ]
+    },
 
     "telegram_panel": {
         "type": "stack_panel",

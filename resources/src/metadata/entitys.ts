@@ -1,6 +1,7 @@
 import { MetadataGeneratorManager } from "../../utils/MetadataGenerator";
 
 export const EntityDefs = new MetadataGeneratorManager([
+    // vanilla
     {
         idData: "creeper",
         typeData: "entity",
@@ -98,6 +99,18 @@ export const EntityDefs = new MetadataGeneratorManager([
             }
         }
     },
+    {
+        idData: "ender_dragon",
+        typeData: "entity",
+        texts: {
+            spanish: {
+                "entity.ender_dragon.name": "§g§lRoyerBot§r"
+            },
+            english: {
+                "entity.ender_dragon.name": "§g§lRoyerBot§r"
+            },
+        }
+    },
 
     // Custom
     {
@@ -173,9 +186,9 @@ export const EntityDefs = new MetadataGeneratorManager([
         entitySounds: {
             entities: {
                 events: {
-                    ambient: "mob.ghast.moan",
-                    death: "mob.ghast.death",
-                    hurt: "mob.ghast.scream",
+                    ambient: "mob.soul_ghast.moan",
+                    death: "mob.soul_ghast.death",
+                    hurt: "mob.soul_ghast.scream",
                     shoot: {
                         sound: "mob.ghast.fireball",
                         volume: 0.70
@@ -202,13 +215,10 @@ export const EntityDefs = new MetadataGeneratorManager([
         entitySounds: {
             entities: {
                 events: {
-                    ambient: "mob.blaze.breathe",
-                    death: {
-                        sound: "mob.blaze.death",
-                        pitch: [0.80, 1.20]
-                    },
-                    hurt: "mob.blaze.hit",
-                    shoot: "mob.blaze.shoot"
+                    ambient: "mob.lord_blaze.breathe",
+                    death: "mob.lord_blaze.death",
+                    hurt: "mob.lord_blaze.hit",
+                    shoot: "mob.lord_blaze.shoot"
                 },
                 pitch: [0.45, 0.55],
                 volume: 2.0
@@ -231,16 +241,17 @@ export const EntityDefs = new MetadataGeneratorManager([
         entitySounds: {
             entities: {
                 events: {
-                    ambient: "mob.piglin_brute.ambient",
-                    angry: "mob.piglin_brute.angry",
-                    death: "mob.piglin_brute.death",
-                    hurt: "mob.piglin_brute.hurt",
+                    ambient: "mob.armorer_piglin.ambient",
+                    angry: "mob.armorer_piglin.angry",
+                    death: "mob.armorer_piglin.death",
+                    hurt: "mob.armorer_piglin.hurt",
+                    // No changes
                     step: {
                         sound: "mob.piglin_brute.step",
                         volume: 0.350
                     }
                 },
-                pitch: [0.80, 0.95],
+                pitch: [0.70, 0.85],
                 volume: 1.0
             }
         }
@@ -250,10 +261,12 @@ export const EntityDefs = new MetadataGeneratorManager([
         typeData: "entity",
         texts: {
             spanish: {
-                "entity.ha:socrates_npc.name": "Sócrates, sí, ese mismo."
+                "entity.ha:socrates_npc.name": "Sócrates, sí, ese mismo.",
+                "item.spawn_egg.entity.ha:socrates_npc.name": "Generador de Socrates"
             },
             english: {
-                "entity.ha:socrates_npc.name": "Socrates. Yes, that's right."
+                "entity.ha:socrates_npc.name": "Socrates. Yes, that's right.",
+                "item.spawn_egg.entity.ha:socrates_npc.name": "Socrates Spawn Egg"
             },
         },
         entitySounds: {
@@ -372,7 +385,7 @@ export const EntityDefs = new MetadataGeneratorManager([
         }
     },
 
-    // Non-entities
+    // dummy entities custom
     {
         idData: "ha:soul_fireball",
         typeData: "entity",
@@ -394,18 +407,6 @@ export const EntityDefs = new MetadataGeneratorManager([
             },
             english: {
                 "entity.ha:custom_damage_area.name": "A toxic cloud from a Creeper"
-            },
-        }
-    },
-    {
-        idData: "ender_dragon",
-        typeData: "entity",
-        texts: {
-            spanish: {
-                "entity.ender_dragon.name": "§g§lRoyerBot§r"
-            },
-            english: {
-                "entity.ender_dragon.name": "§g§lRoyerBot§r"
             },
         }
     },

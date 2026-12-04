@@ -58,7 +58,7 @@ export const IllusionerClientEntity = createRPEntityClient({
             }
         ],
         spawnEgg: {
-            texture: "spawn_egg_evoker"
+            texture: "spawn_egg_illusioner"
         },
         enableAttachables: true
     }

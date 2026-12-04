@@ -248,6 +248,69 @@ interface LanguagesTextsParams {
 
 
 /**
+ * Tipados generales al momento de asignar una textura de un item.
+ * @author HaJuegos - 30-11-2026
+ */
+type TexturesParamsData = string | string[] | PathTexture | VariationsTexture;
+
+/**
+ * Parametros generales si se asigna una variante de textura afectada o tintada por encima, por defecto.
+ * @author HaJuegos - 30-11-2026
+ */
+type PathTexture = {
+    /**
+     * Ruta donde esta la imagen a asignar.
+     * @type {string}
+     */
+    path: string;
+
+    /**
+     * (Opcional) Color que se pone por encima del item por defecto.
+     * @type {?string}
+     */
+    overlayColor?: string;
+
+    /**
+     * (Opcional) Color que se pone al item tintado por defecto.
+     * @type {?string}
+     */
+    tintColor?: string;
+    variations?: never;
+};
+
+/**
+ * Parametros generales a asignar cuando se quieren crear variaciones del mismo item.
+ * @author HaJuegos - 30-11-2026
+ */
+type VariationsTexture = {
+    /**
+     * Lista de texturas variantes permitidas.
+     * @type {VariationsTxtsData[]}
+     */
+    variations: VariationsTxtsData[];
+    path?: never;
+};
+
+/**
+ * Parametros generales para la asignacion de texturas variantes de un item.
+ * @interface VariationsTxtsData
+ * @author HaJuegos - 30-11-2026
+ */
+interface VariationsTxtsData {
+    /**
+     * Chance de aparecer esta textura por probabilidad por peso.
+     * @type {number}
+     */
+    weight: number;
+
+    /**
+     * Ruta en concreto de la textura a variar.
+     * @type {string}
+     */
+    path: string;
+}
+
+/**
  * Parametros principales para la asignacion de texturas respectivas a un item o bloque.
  * @interface ItemTexturePatchParams
  * @author HaJuegos - 07-11-2026
@@ -255,9 +318,9 @@ interface LanguagesTextsParams {
 interface ItemTexturePatchParams {
     /**
      * Lista de texturas en concreto a asignar.
-     * @type {(string | string[])}
+     * @type {TexturesParamsData}
      */
-    textures: string | string[];
+    textures: TexturesParamsData;
 }
 
 

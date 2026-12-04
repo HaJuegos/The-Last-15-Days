@@ -35,7 +35,7 @@ export const SoulGhastClientEntity = createRPEntityClient({
             "controller.render.soul_ghast.glow"
         ],
         spawnEgg: {
-            texture: "spawn_egg_ghast"
+            texture: "spawn_egg_soul_ghast"
         },
         soundEffects: {
             charge: "mob.soul_ghast.charge_and_shot"

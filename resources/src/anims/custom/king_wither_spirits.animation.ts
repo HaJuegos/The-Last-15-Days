@@ -6,24 +6,96 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
             idAnimation: "spirit.look_at_target",
             loop: true,
             bones: {
-                spirit_head: {
+                spirit_head_red: {
                     relativeTo: {
                         rotation: "entity"
                     },
                     rotation: [`${MoLang.targetXRotation()} - this`, `${MoLang.targetYRotation()} - this`, 0],
                     scale: 0.35
                 },
-                root: {
+                spirit_head_blue: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [`${MoLang.targetXRotation()} - this`, `${MoLang.targetYRotation()} - this`, 0],
+                    scale: 0.35
+                },
+                spirit_head_yellow: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [`${MoLang.targetXRotation()} - this`, `${MoLang.targetYRotation()} - this`, 0],
+                    scale: 0.35
+                },
+                spirit_head_orange: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [`${MoLang.targetXRotation()} - this`, `${MoLang.targetYRotation()} - this`, 0],
+                    scale: 0.35
+                },
+                spirit_root_red: {
                     position: [0, `math.sin(${MoLang.lifeTime()} * 50) * 0.25 + 0.25`, 0]
                 },
-                right: {
+                spirit_root_blue: {
+                    position: [0, `math.sin(${MoLang.lifeTime()} * 50) * 0.25 + 0.25`, 0]
+                },
+                spirit_root_yellow: {
+                    position: [0, `math.sin(${MoLang.lifeTime()} * 50) * 0.25 + 0.25`, 0]
+                },
+                spirit_root_orange: {
+                    position: [0, `math.sin(${MoLang.lifeTime()} * 50) * 0.25 + 0.25`, 0]
+                },
+                right_red: {
                     relativeTo: {
                         rotation: "entity"
                     },
                     rotation: [0, `math.sin(${MoLang.lifeTime()} * 50) * 5 + 5`, 0],
                     scale: 0.35
                 },
-                left: {
+                right_blue: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [0, `math.sin(${MoLang.lifeTime()} * 50) * 5 + 5`, 0],
+                    scale: 0.35
+                },
+                right_yellow: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [0, `math.sin(${MoLang.lifeTime()} * 50) * 5 + 5`, 0],
+                    scale: 0.35
+                },
+                right_orange: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [0, `math.sin(${MoLang.lifeTime()} * 50) * 5 + 5`, 0],
+                    scale: 0.35
+                },
+                left_red: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [0, `math.sin(${MoLang.lifeTime()} * 50) * -5 + 5`, 0],
+                    scale: 0.35
+                },
+                left_blue: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [0, `math.sin(${MoLang.lifeTime()} * 50) * -5 + 5`, 0],
+                    scale: 0.35
+                },
+                left_yellow: {
+                    relativeTo: {
+                        rotation: "entity"
+                    },
+                    rotation: [0, `math.sin(${MoLang.lifeTime()} * 50) * -5 + 5`, 0],
+                    scale: 0.35
+                },
+                left_orange: {
                     relativeTo: {
                         rotation: "entity"
                     },
@@ -140,7 +212,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                 root_orange: {
                     scale: 0.35
                 },
-                hands: {
+                hands_red: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -202,7 +274,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                left: {
+                left_red: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -336,7 +408,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                right: {
+                right_red: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -470,7 +542,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                spirit_head: {
+                spirit_head_red: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -724,7 +796,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                 root_orange: {
                     scale: 0.35
                 },
-                hands: {
+                hands_blue: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -842,7 +914,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                left: {
+                left_blue: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -1104,7 +1176,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                right: {
+                right_blue: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -1366,7 +1438,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                spirit_head: {
+                spirit_head_blue: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -1592,7 +1664,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                 root_blue: {
                     scale: 0.35
                 },
-                hands: {
+                hands_orange: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -1662,7 +1734,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                left: {
+                left_orange: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -1804,7 +1876,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                right: {
+                right_orange: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -1946,7 +2018,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                spirit_head: {
+                spirit_head_orange: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -2116,7 +2188,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                 root_orange: {
                     scale: 0.35
                 },
-                hands: {
+                hands_yellow: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -2178,7 +2250,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                left: {
+                left_yellow: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -2312,7 +2384,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                right: {
+                right_yellow: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],
@@ -2446,7 +2518,7 @@ export const KingWitherSpiritsAnimations = createRPAnimation({
                         }
                     }
                 },
-                spirit_head: {
+                spirit_head_yellow: {
                     rotation: {
                         "0.0": {
                             post: [0, 0, 0],

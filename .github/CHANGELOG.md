@@ -4,6 +4,28 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #7 Cambio] - 2026-12-3
+
+### Lista de Cambios
+
+- Se cambia el sistema de regalos de RoyerBotNPC.
+- Se agrega la banana como drop especial de los ominous trials.
+- Se eliminan los comentarios de una funcion.
+- Ahora los mooshrooms hacen empuje igual que las vacas.
+- Había un error de tipado respecto a estados de bloques.
+- Se migra la lógica del Día 5 a la nueva API.
+- Se pone RTX a las nuevas entidades e ítems del Día 5.
+- Se elimina el dropeo de la banana del add-on global.
+- Se cambia la geometría de los espíritus del King Wither por errores de animación.
+- Se arreglan las partículas del Illusioner.
+- Se eliminan archivos viejos del repo.
+- Se añaden variantes de tamaño del indicador de RoyerBotNPC del locatorbar.
+- Se añade una nueva marca de agua con el indicador del commit como última versión del add-on.
+- Se elimina el botón del marketplace del menú de pausa, el cómo se juega y el de los logros.
+- Se eliminan las redundancias e intentos de eliminación de la seed del mundo.
+- Se restauran las animaciones del Piglin Mace.
+- Ahora las entidades custom del Día 5 tienen un generador personalizado.
+
 ## [0.0.13-beta - #6 Cambio] - 2026-11-18
 
 ### Lista de Cambios

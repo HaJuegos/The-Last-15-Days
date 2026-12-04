@@ -1,6 +1,7 @@
 import { MetadataGeneratorManager } from "../../utils/MetadataGenerator";
 
 export const SoundsDefs = new MetadataGeneratorManager([
+    // Credits Sounds
     {
         idData: "credits.click.ha",
         typeData: "sound",
@@ -77,6 +78,7 @@ export const SoundsDefs = new MetadataGeneratorManager([
         ]
     },
 
+    // UI Sounds
     {
         idData: "ui.advancements.normal",
         typeData: "sound",
@@ -527,6 +529,7 @@ export const SoundsDefs = new MetadataGeneratorManager([
         ]
     },
 
+    // Mobs Sounds
     {
         idData: "mob.player_ghost.death_sound",
         typeData: "sound",
@@ -1495,6 +1498,476 @@ export const SoundsDefs = new MetadataGeneratorManager([
     },
 
     {
+        typeData: "sound",
+        idData: "mob.soul_ghast.death",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.soul_ghast.death": "Un Soul Ghast ha muerto"
+            },
+            english: {
+                "subtitles.entity.soul_ghast.death": "A Soul Ghast has died"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "hostile",
+        minDistance: 0.0,
+        maxDistance: 80.0,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/death",
+                volume: 0.50,
+                pitch: 1
+            }
+        ]
+    },
+    {
+        typeData: "sound",
+        idData: "mob.soul_ghast.moan",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.soul_ghast.moan": "Un Soul Ghast está pasando por ahí"
+            },
+            english: {
+                "subtitles.entity.soul_ghast.moan": "A Soul Ghast is around there"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "hostile",
+        minDistance: 0.0,
+        maxDistance: 80.0,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                loadOnLowMemory: true,
+                name: "sounds/mob/ghast/moan1",
+                volume: 0.10,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/moan2",
+                volume: 0.10,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/moan3",
+                volume: 0.10,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/moan4",
+                volume: 0.10,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/moan5",
+                volume: 0.10,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/moan6",
+                volume: 0.10,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/moan7",
+                volume: 0.10,
+                pitch: 1
+            }
+        ]
+    },
+    {
+        typeData: "sound",
+        idData: "mob.soul_ghast.scream",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.soul_ghast.scream": "Un Soul Ghast está sufriendo"
+            },
+            english: {
+                "subtitles.entity.soul_ghast.scream": "A Soul Ghast is suffering"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "hostile",
+        minDistance: 0.0,
+        maxDistance: 80.0,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/scream1",
+                volume: 0.50,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/scream2",
+                volume: 0.50,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                loadOnLowMemory: true,
+                name: "sounds/mob/ghast/scream3",
+                volume: 0.50,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/scream4",
+                volume: 0.50,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/scream5",
+                volume: 0.50,
+                pitch: 1
+            }
+        ]
+    },
+
+    {
+        typeData: "sound",
+        idData: "mob.lord_blaze.breathe",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.lord_blaze.breathe": "Un Lord Blaze está respirando"
+            },
+            english: {
+                "subtitles.entity.lord_blaze.breathe": "Lord Blaze is breathing"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "hostile",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/breathe1",
+                volume: 0.20,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/breathe2",
+                volume: 0.20,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/breathe3",
+                volume: 0.20,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/breathe4",
+                volume: 0.20,
+                pitch: 1
+            }
+        ]
+    },
+    {
+        typeData: "sound",
+        idData: "mob.lord_blaze.death",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.lord_blaze.death": "Un Lord Blaze ha muerto"
+            },
+            english: {
+                "subtitles.entity.lord_blaze.death": "A Lord Blaze has died"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "hostile",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/death",
+                volume: 1,
+                pitch: 1
+            }
+        ]
+    },
+    {
+        typeData: "sound",
+        idData: "mob.lord_blaze.hit",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.lord_blaze.hit": "Un Lord Blaze está siendo atacado"
+            },
+            english: {
+                "subtitles.entity.lord_blaze.hit": "A Lord Blaze is under attack"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "hostile",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/hit1",
+                volume: 1,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/hit2",
+                volume: 1,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/hit3",
+                volume: 1,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/blaze/hit4",
+                volume: 1,
+                pitch: 1
+            }
+        ],
+    },
+    {
+        typeData: "sound",
+        idData: "mob.lord_blaze.shoot",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.lord_blaze.shoot": "Un Lord Blaze está disparando"
+            },
+            english: {
+                "subtitles.entity.lord_blaze.shoot": "A Lord Blaze is shooting"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "hostile",
+        minDistance: null,
+        maxDistance: 32.0,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/ghast/fireball4",
+                volume: 1,
+                pitch: 1
+            }
+        ]
+    },
+
+    {
+        idData: "mob.armorer_piglin.ambient",
+        typeData: "sound",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.armorer_piglin.ambient": "Un Piglin Armado está por ahí"
+            },
+            english: {
+                "subtitles.entity.armorer_piglin.ambient": "There's an Armed Piglin out there"
+            }
+        },
+        category: "hostile",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                loadOnLowMemory: true,
+                name: "sounds/mob/piglin_brute/idle1",
+                volume: 0.80,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/idle2",
+                volume: 0.750,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/idle3",
+                volume: 0.80,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/idle4",
+                volume: 0.80,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/idle5",
+                volume: 0.80,
+                pitch: 1
+            }
+        ],
+    },
+    {
+        idData: "mob.armorer_piglin.angry",
+        typeData: "sound",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.armorer_piglin.angry": "Un Piglin Armado está enojado"
+            },
+            english: {
+                "subtitles.entity.armorer_piglin.angry": "An Armed Piglin is angry"
+            }
+        },
+        category: "hostile",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                loadOnLowMemory: true,
+                name: "sounds/mob/piglin_brute/angry1",
+                volume: 0.70,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/angry2",
+                volume: 0.70,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/angry3",
+                volume: 0.70,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/angry4",
+                volume: 0.70,
+                pitch: 1
+            }
+        ],
+    },
+    {
+        idData: "mob.armorer_piglin.death",
+        typeData: "sound",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.armorer_piglin.death": "Un Piglin Armado ha muerto"
+            },
+            english: {
+                "subtitles.entity.armorer_piglin.death": "An Armed Piglin has been killed"
+            }
+        },
+        category: "hostile",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                loadOnLowMemory: true,
+                name: "sounds/mob/piglin_brute/death1",
+                volume: 0.70,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/death2",
+                volume: 0.70,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/death3",
+                volume: 0.80,
+                pitch: 1
+            }
+        ],
+    },
+    {
+        idData: "mob.armorer_piglin.hurt",
+        typeData: "sound",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.armorer_piglin.hurt": "Un Piglin Armado está sufriendo"
+            },
+            english: {
+                "subtitles.entity.armorer_piglin.hurt": "An Armed Piglin is suffering"
+            }
+        },
+        category: "hostile",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                is3D: true,
+                stream: false,
+                loadOnLowMemory: true,
+                name: "sounds/mob/piglin_brute/hurt1",
+                volume: 0.70,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/hurt2",
+                volume: 0.70,
+                pitch: 1
+            },
+            {
+                is3D: true,
+                stream: false,
+                name: "sounds/mob/piglin_brute/hurt3",
+                volume: 0.70,
+                pitch: 1
+            }
+        ],
+    },
+
+    // Musicas de Discos
+    {
         idData: "record.athazagoraphobia.dragon_fight",
         typeData: "sound",
         "__use_legacy_max_distance": "true",
@@ -1599,6 +2072,7 @@ export const SoundsDefs = new MetadataGeneratorManager([
         ]
     },
 
+    // Musicas ambientales
     {
         idData: "music.garfield_boss",
         typeData: "sound",
@@ -1682,6 +2156,7 @@ export const SoundsDefs = new MetadataGeneratorManager([
         ]
     },
 
+    // Otros sonidos
     {
         idData: "ambient.respawned_ply",
         typeData: "sound",

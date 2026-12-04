@@ -5,6 +5,14 @@ import { DaysOfAddonEnums } from "./customEnums";
 
 export { };
 
+declare module "@minecraft/vanilla-data" {
+    interface BlockStateSuperset {
+        "ha:is_on": boolean;
+        "ominous": boolean;
+        "toggle_bit": boolean;
+    }
+}
+
 declare global {
     /**
      * Plantilla principal para crear una nueva dimension custom con una estructura fija.

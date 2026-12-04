@@ -74,6 +74,9 @@ export const SocratesClientEntity = createRPEntityClient({
         renderControllers: [
             "controller.render.default"
         ],
-        enableAttachables: true
+        enableAttachables: true,
+        spawnEgg: {
+            texture: "spawn_egg_socrates_npc"
+        }
     }
 });

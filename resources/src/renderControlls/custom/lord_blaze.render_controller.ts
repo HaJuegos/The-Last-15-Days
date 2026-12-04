@@ -1,16 +1,30 @@
 import { createRPRenderController } from "simplified-mojang-jsons";
 
-export const LordBlazeRenderControl = createRPRenderController({
+export const LordBlazeBodyRenderControl = createRPRenderController({
     renderControllers: [
         {
-            idRender: "lord_blaze",
+            idRender: "lord_blaze.body",
             geometry: "Geometry.default",
             materials: [
-                { "*": "Material.body" },
-                { head: "Material.head" }
+                { "*": "Material.body" }
             ],
             textures: [
-                "Texture.default"
+                "Texture.body"
+            ]
+        }
+    ]
+});
+
+export const LordBlazeLayerRenderControl = createRPRenderController({
+    renderControllers: [
+        {
+            idRender: "lord_blaze.layer",
+            geometry: "Geometry.default",
+            materials: [
+                { "*": "Material.layer" }
+            ],
+            textures: [
+                "Texture.layer"
             ]
         }
     ]

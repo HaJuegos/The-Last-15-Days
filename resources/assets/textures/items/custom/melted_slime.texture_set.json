@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "melted_slime",
+		"metalness_emissive_roughness": "melted_slime_mer"
+	}
+}

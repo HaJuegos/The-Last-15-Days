@@ -17,6 +17,8 @@ export const PiglinBruteClientEntity = RPClientEntityTemplates.PiglinBruteEntity
                 `${MoLang.variable("unscaled_riding_y_offset")} = ${MoLang.variable("riding_y_offset_with_respect_to_player")} + ${MoLang.variable("riding_y_offset_on_vehicle_where_other_entites_can_stand")};`,
                 `${MoLang.variable("riding_y_offset")} = ${MoLang.variable("riding_y_offset_baby_scaling")} * ${MoLang.abs(MoLang.variable("unscaled_riding_y_offset"))} + ${MoLang.variable("unscaled_riding_y_offset")} + ${MoLang.variable("riding_y_offset_baby_scaling")} * 0.2f;`,
                 `${MoLang.variable("melee_spear_equipped")} = ${MoLang.equippedItemAnyTag("slot.weapon.mainhand", "minecraft:is_spear")};`,
+                `${MoLang.variable("item_use_duration")} = query.is_using_item ? ((${MoLang.variable("item_use_duration")} ?? 0.0) + query.delta_time * 20.0) : 0.0;`,
+                `${MoLang.variable("item_use_normalized")} = ${MoLang.variable("item_use_duration")} / query.main_hand_item_max_duration;`,
                 [
                     `(${MoLang.variable("melee_spear_equipped")}) ? {`,
                     `${MoLang.temp("melee_spear_use_finish_raise_tick")} = ${MoLang.kineticWeaponDelay()};`,
@@ -51,6 +53,7 @@ export const PiglinBruteClientEntity = RPClientEntityTemplates.PiglinBruteEntity
                 }
             ],
             variables: {
+                "variable.item_use_normalized": "public",
                 "variable.tp_melee_spear_use_attachable_rotation_z": "public",
                 "variable.use_dedicated_baby_armor": "public"
             },

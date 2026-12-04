@@ -123,21 +123,6 @@
 			{
 				"array_name": "controls",
 				"operation": "remove",
-				"control_name": "level_seed_selector_edu"
-			},
-			{
-				"array_name": "controls",
-				"operation": "remove",
-				"control_name": "level_seed_selector"
-			},
-			{
-				"array_name": "controls",
-				"operation": "remove",
-				"control_name": "level_seed_selector_trial"
-			},
-			{
-				"array_name": "controls",
-				"operation": "remove",
 				"control_name": "world_options_label"
 			},
 			{

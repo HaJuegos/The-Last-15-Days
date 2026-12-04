@@ -60,6 +60,9 @@ class EntityEventsManager {
                     case vanilla.MinecraftEntityTypes.Stray: {
                         hitEntity.addEffect('slowness', worldToolsSimplified.convertSecondsToTicks(30), { amplifier: 3, showParticles: true });
                     } break;
+                    case vanilla.MinecraftEntityTypes.Husk: {
+                        hitEntity.addEffect('hunger', worldToolsSimplified.convertSecondsToTicks(30), { amplifier: 3, showParticles: true });
+                    } break;
                 }
             }
         });

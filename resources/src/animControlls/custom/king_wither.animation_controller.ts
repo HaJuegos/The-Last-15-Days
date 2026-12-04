@@ -23,8 +23,8 @@ export const KingWitherController = createRPAnimController({
                     transitions: [
                         { redSpiritStart: `${MoLang.variant()} == 1` },
                         { blueSpiritStart: `${MoLang.variant()} == 2` },
-                        { yellowSpiritStart: `${MoLang.variant()} == 3` },
-                        { orangeSpiritStart: `${MoLang.variant()} == 4` },
+                        { yellowSpiritStart: `${MoLang.variant()} == 4` },
+                        { orangeSpiritStart: `${MoLang.variant()} == 3` },
                         { removeSpirits: `${MoLang.health()} <= 150` }
                     ]
                 },

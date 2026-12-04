@@ -67,7 +67,7 @@ export const BomberPillagerClientEntity = createRPEntityClient({
             }
         ],
         spawnEgg: {
-            "texture": "spawn_egg_pillager"
+            texture: "spawn_egg_bomber_pillager"
         },
         enableAttachables: true,
         hideArmor: true,

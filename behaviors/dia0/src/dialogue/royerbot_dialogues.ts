@@ -15,8 +15,7 @@ export const RoyerBotDialogues = createBPDialogue({
                         rawtext: [{ translate: "dialogue.royerbot.dia0.btn1" }]
                     },
                     commands: [
-                        "/dialogue open @s @initiator[tag=!royer_dia0] royerbot_dialogue.dia0.btn1.dialogue",
-                        "/dialogue open @s @initiator[tag=royer_dia0] royerbot_dialogue.dia0.btn1.dialogue.alr"
+                        "/scriptevent ha:royernpc_dialog 0"
                     ]
                 },
                 {
@@ -35,12 +34,7 @@ export const RoyerBotDialogues = createBPDialogue({
             text: {
                 rawtext: [{ translate: "dialogue.royerbot.dia0.btn1.txt" }]
             },
-            onOpenCommands: [
-                "/tag @initiator add royer_dia0",
-                "/give @initiator enchanted_golden_apple 1",
-                "/execute as @initiator at @s run scriptevent ha:see_royerbot_counter"
-            ],
-            "buttons": [
+            buttons: [
                 {
                     name: { rawtext: [{ translate: "dialogue.royerbot.dia0.btn2" }] },
                     commands: [

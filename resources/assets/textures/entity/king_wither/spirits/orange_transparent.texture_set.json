@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "orange_transparent",
+		"metalness_emissive_roughness": "orange_transparent_mer"
+	}
+}

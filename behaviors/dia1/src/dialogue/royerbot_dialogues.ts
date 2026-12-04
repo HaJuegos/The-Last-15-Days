@@ -15,8 +15,7 @@ export const RoyerBotDialogues = createBPDialogue({
                         rawtext: [{ translate: "dialogue.royerbot.dia0.btn1" }]
                     },
                     commands: [
-                        "/dialogue open @s @initiator[tag=!royer_dia1] royerbot_dialogue.dia0.btn1.dialogue",
-                        "/dialogue open @s @initiator[tag=royer_dia1] royerbot_dialogue.dia0.btn1.dialogue.alr"
+                        "/scriptevent ha:royernpc_dialog 1"
                     ]
                 }
             ]
@@ -28,12 +27,7 @@ export const RoyerBotDialogues = createBPDialogue({
             sceneTag: "royerbot_dialogue.dia0.btn1.dialogue",
             text: {
                 rawtext: [{ translate: "dialogue.royerbot.dia0.btn1.txt" }]
-            },
-            onOpenCommands: [
-                "/tag @initiator add royer_dia1",
-                "/give @initiator cookie 10",
-                "/execute as @initiator at @s run scriptevent ha:see_royerbot_counter"
-            ]
+            }
         },
 
         // Dialogo reco, ya

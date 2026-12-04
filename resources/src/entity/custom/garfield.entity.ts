@@ -42,7 +42,7 @@ export const GarfieldClientEntity = createRPEntityClient({
             "controller.render.garfield"
         ],
         spawnEgg: {
-            texture: "spawn_egg_cat"
+            texture: "spawn_egg_garfield"
         }
     }
 });

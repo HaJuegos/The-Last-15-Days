@@ -25,6 +25,15 @@
                 "value": {
                     "watermark2@watermarktld.telegram_panel": { }
                 }
+            },
+            {
+                "array_name": "controls",
+                "operation": "insert_front",
+                "value": {
+                    "dev_version@watermarktld.dev_version_label": {
+                        "$offset": [ 4, 4 ]
+                    }
+                }
             }
         ]
     }

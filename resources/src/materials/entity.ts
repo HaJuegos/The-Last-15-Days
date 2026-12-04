@@ -58,6 +58,17 @@ export const NewEntityMaterials = createRPEntityMaterial({
         {
             idMaterial: "soul_ghast_brillant",
             idMaterialReference: "entity_emissive_alpha",
+        },
+
+        // Lord Blaze
+        {
+            idMaterial: "lord_blaze_body",
+            idMaterialReference: "entity_alphatest",
+            msaaSupport: "Both"
+        },
+        {
+            idMaterial: "lord_blaze_layer",
+            idMaterialReference: "entity_emissive_alpha"
         }
     ]
 });

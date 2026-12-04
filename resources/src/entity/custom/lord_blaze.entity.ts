@@ -7,11 +7,12 @@ export const LordBlazeClientEntity = createRPEntityClient({
             default: "geometry.lord_blaze"
         },
         materials: {
-            body: "blaze_body",
-            head: "blaze_head"
+            body: "lord_blaze_body",
+            layer: "lord_blaze_layer"
         },
         textures: {
-            default: "textures/entity/lord_blaze/lord_blaze"
+            body: "textures/entity/lord_blaze/body",
+            layer: "textures/entity/lord_blaze/layer"
         },
         scripts: {
             animate: [
@@ -30,10 +31,11 @@ export const LordBlazeClientEntity = createRPEntityClient({
             charged_flames: "minecraft:mobflame_emitter"
         },
         renderControllers: [
-            "controller.render.lord_blaze"
+            "controller.render.lord_blaze.body",
+            "controller.render.lord_blaze.layer"
         ],
         spawnEgg: {
-            texture: "spawn_egg_blaze"
+            texture: "spawn_egg_lord_blaze"
         }
     }
 });

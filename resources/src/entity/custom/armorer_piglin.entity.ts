@@ -56,7 +56,7 @@ export const ArmorerPiglinClientEntity = createRPEntityClient({
             "controller.render.armorer_piglin"
         ],
         spawnEgg: {
-            texture: "spawn_egg_piglin_brute"
+            texture: "spawn_egg_armorer_piglin"
         },
         enableAttachables: true
     }
