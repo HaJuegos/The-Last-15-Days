@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@minecraft/debug-utilities@1.0.0-beta.1.26.40-stable || 1.0.0-beta.1.26.50-stable || 1.0.0-beta.1.26.60-stable'
+  - '@minecraft/server-gametest@1.0.0-beta.1.26.40-stable || 1.0.0-beta.1.26.50-stable || 1.0.0-beta.1.26.60-stable'
+  - '@minecraft/server-graphics@1.0.0-beta.1.26.40-stable || 1.1.0-beta.1.26.50-stable || 1.1.0-beta.1.26.60-stable'
+  - '@minecraft/server-net@1.0.0-beta.1.26.40-stable || 1.0.0-beta.1.26.50-stable || 1.0.0-beta.1.26.60-stable'
+  - '@minecraft/server-ui@2.2.0-beta.1.26.40-stable || 2.3.0-beta.1.26.50-stable || 2.4.0-beta.1.26.60-stable'
+  - '@minecraft/server@2.10.0-beta.1.26.40-stable || 2.11.0-beta.1.26.50-stable || 2.12.0-beta.1.26.60-stable'
+  - '@minecraft/vanilla-data@1.26.40 || 1.26.50 || 1.26.60'
+  - simplified-mojang-api@0.0.62 || 0.0.63 || 0.0.64 || 0.0.65 || 0.0.66 || 0.0.67 || 0.0.69 || 0.0.70 || 0.0.71 || 0.0.72
+  - simplified-mojang-jsons@0.0.1 || 0.0.2 || 0.0.3 || 0.0.4 || 0.0.5 || 0.0.6 || 0.0.7 || 0.0.8 || 0.0.9 || 0.0.10 || 0.0.11 || 0.0.12 || 0.0.13 || 0.0.14 || 0.0.15 || 0.0.16 || 0.0.17 || 0.0.18 || 0.0.19 || 0.0.20 || 0.0.21 || 0.0.22 || 0.0.23 || 0.0.24 || 0.0.25 || 0.0.26

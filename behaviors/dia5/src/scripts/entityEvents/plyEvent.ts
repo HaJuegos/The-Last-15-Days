@@ -103,6 +103,22 @@ class PlyEventsManager {
                 });
             }
         });
+
+        afterEventsSimplified.onPlyStartBreakBlock((args) => {
+            const { block, dimension: dime } = args;
+            const bannedBlocks: string[] = [
+                vanilla.MinecraftBlockTypes.NetheriteBlock,
+                vanilla.MinecraftBlockTypes.AncientDebris,
+            ];
+
+            if (bannedBlocks.includes(block.typeId)) {
+                const coords = block.location;
+
+                dime.setBlockType(coords, vanilla.MinecraftBlockTypes.Netherrack);
+                dime.spawnParticle('minecraft:trial_spawner_detection', coords);
+                dime.playSound('trial_spawner.spawn_mob', coords);
+            }
+        });
     }
 
     /**

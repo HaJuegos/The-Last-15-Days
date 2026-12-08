@@ -1,7 +1,7 @@
 import * as mc from '@minecraft/server';
 import * as vanilla from '@minecraft/vanilla-data';
 
-import { beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
+import { afterEventsSimplified, beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
 
 /**
  * Clase hijo que controla los eventos relacionados con los jugadores.
@@ -71,6 +71,22 @@ class PlyEventsManager {
                 worldToolsSimplified.setRun(() => {
                     ply.applyDamage(4, { cause: mc.EntityDamageCause.sonicBoom });
                 });
+            }
+        });
+
+        afterEventsSimplified.onPlyStartBreakBlock((args) => {
+            const { block, dimension: dime } = args;
+            const bannedBlocks: string[] = [
+                vanilla.MinecraftBlockTypes.NetheriteBlock,
+                vanilla.MinecraftBlockTypes.AncientDebris,
+            ];
+
+            if (bannedBlocks.includes(block.typeId)) {
+                const coords = block.location;
+
+                dime.setBlockType(coords, vanilla.MinecraftBlockTypes.Netherrack);
+                dime.spawnParticle('minecraft:trial_spawner_detection', coords);
+                dime.playSound('trial_spawner.spawn_mob', coords);
             }
         });
     }

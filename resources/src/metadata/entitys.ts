@@ -111,6 +111,39 @@ export const EntityDefs = new MetadataGeneratorManager([
             },
         }
     },
+    {
+        idData: "hoglin",
+        typeData: "entity",
+        texts: {
+            spanish: {},
+            english: {},
+        },
+        entitySounds: {
+            entities: {
+                events: {
+                    ambient: "mob.hoglin.ambient",
+                    angry: "mob.hoglin.angry",
+                    attack: "mob.hoglin.attack",
+                    death: "mob.hoglin.death",
+                    eat: "",
+                    hurt: "mob.hoglin.hurt",
+                    retreat: "mob.hoglin.retreat",
+                    step: {
+                        pitch: 1.0,
+                        sound: "mob.hoglin.step",
+                        volume: 1.0
+                    },
+                    reflect: {
+                        pitch: 1.0,
+                        sound: "mob.breeze.deflect",
+                        volume: 1.0
+                    },
+                },
+                pitch: [0.80, 1.20],
+                volume: 1.0
+            }
+        }
+    },
 
     // Custom
     {

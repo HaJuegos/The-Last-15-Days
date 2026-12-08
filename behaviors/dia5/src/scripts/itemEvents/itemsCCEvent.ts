@@ -91,7 +91,7 @@ class ItemCustomComponentsManager extends TL15DBaseManager {
                     const sourceEntity = args.source;
                     const entityWorldData = await this.getEntityDataWorld();
                     const totalDeaths = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:death_counter');
-                    const objDeaths = worldToolsSimplified.getOrCreateScorebordObj('ha:list_deaths') as mc.ScoreboardObjective;
+                    const objDeaths = worldToolsSimplified.getOrCreateScoreboardObj('ha:list_deaths') as mc.ScoreboardObjective;
 
                     if (sourceEntity.hasTag('isLinked')) {
                         worldToolsSimplified.setRun(() => {
@@ -167,7 +167,7 @@ class ItemCustomComponentsManager extends TL15DBaseManager {
 
                                     const entityWorldData = await this.getEntityDataWorld();
                                     const participants = objDeaths.getParticipants().map(data => data.displayName);
-                                    const objTotal = worldToolsSimplified.getOrCreateScorebordObj('totalLives', 'ui.scoreboard.obj.title') as mc.ScoreboardObjective;
+                                    const objTotal = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title') as mc.ScoreboardObjective;
 
                                     let targetName;
                                     let targetID;
@@ -293,7 +293,7 @@ class ItemCustomComponentsManager extends TL15DBaseManager {
 
         targetPly.runCommand(`function system/revive_ply_system`);
 
-        const objPendingRevive = worldToolsSimplified.getOrCreateScorebordObj('ha:pending_revive') as mc.ScoreboardObjective;
+        const objPendingRevive = worldToolsSimplified.getOrCreateScoreboardObj('ha:pending_revive') as mc.ScoreboardObjective;
         const participantsRevive = objPendingRevive.getParticipants().map(data => data.displayName);
 
         for (const data of participantsRevive) {

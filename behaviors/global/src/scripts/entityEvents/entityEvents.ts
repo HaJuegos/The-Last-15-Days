@@ -47,6 +47,11 @@ class EntityEventsManager {
                 [vanilla.MinecraftItemTypes.Slime]: 2,
                 [vanilla.MinecraftItemTypes.BlazeRod]: 2,
             }
+        },
+        6: {
+            items: {
+                [vanilla.MinecraftItemTypes.TurtleScute]: 5
+            }
         }
     };
 

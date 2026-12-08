@@ -154,13 +154,13 @@ class PlyEventsManager extends TL15DBaseManager {
             const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
             const entityWorldData = await this.getEntityDataWorld();
 
-            const objLinkeds = worldToolsSimplified.getOrCreateScorebordObj('ha:plys_linkeds') as mc.ScoreboardObjective;
+            const objLinkeds = worldToolsSimplified.getOrCreateScoreboardObj('ha:plys_linkeds') as mc.ScoreboardObjective;
             const participantsDeaths = objLinkeds.getParticipants().map(data => data.displayName);
 
-            const objPendingRevive = worldToolsSimplified.getOrCreateScorebordObj('ha:pending_revive') as mc.ScoreboardObjective;
+            const objPendingRevive = worldToolsSimplified.getOrCreateScoreboardObj('ha:pending_revive') as mc.ScoreboardObjective;
             const participantsRevive = objPendingRevive.getParticipants().map(data => data.displayName);
 
-            const objPendingRemove = worldToolsSimplified.getOrCreateScorebordObj('ha:pending_remove_link') as mc.ScoreboardObjective;
+            const objPendingRemove = worldToolsSimplified.getOrCreateScoreboardObj('ha:pending_remove_link') as mc.ScoreboardObjective;
             const participantsPendingRemove = objPendingRemove.getParticipants().map(data => data.displayName);
 
             this.setCustomRank(ply);
@@ -254,7 +254,7 @@ class PlyEventsManager extends TL15DBaseManager {
             }
 
             if (!ply.hasTag('kit')) {
-                const obj = worldToolsSimplified.getOrCreateScorebordObj('totalLives', 'ui.scoreboard.obj.title');
+                const obj = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title');
                 const plyInv = ply.getComponent(mc.EntityComponentTypes.Inventory)?.container;
 
                 if (!plyInv) return;
@@ -422,7 +422,7 @@ class PlyEventsManager extends TL15DBaseManager {
     private deathEvents(): void {
         afterEventsSimplified.onEntityDie((args) => {
             const plyEntity = args.deadEntity;
-            const obj = worldToolsSimplified.getOrCreateScorebordObj('totalLives', 'ui.scoreboard.obj.title');
+            const obj = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title');
 
             if (!(plyEntity instanceof mc.Player)) return;
 
@@ -527,7 +527,7 @@ class PlyEventsManager extends TL15DBaseManager {
      * @private
      */
     private soulLinkedEvents(ply: mc.Player): void {
-        const objLinkeds = worldToolsSimplified.getOrCreateScorebordObj('ha:plys_linkeds') as mc.ScoreboardObjective;
+        const objLinkeds = worldToolsSimplified.getOrCreateScoreboardObj('ha:plys_linkeds') as mc.ScoreboardObjective;
         const participants = objLinkeds.getParticipants().map(data => data.displayName);
 
         if (participants.length <= 0) return;

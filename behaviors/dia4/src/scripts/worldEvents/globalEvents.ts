@@ -1,7 +1,7 @@
 import * as mc from "@minecraft/server";
 import * as vanilla from "@minecraft/vanilla-data";
 
-import { beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
+import { afterEventsSimplified, beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
 
 /**
  * Clase hijo que se encarga de los eventos globales del mundo.

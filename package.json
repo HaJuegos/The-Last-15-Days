@@ -30,7 +30,7 @@
         "esbuild": "^0.28.2",
         "nodemon": "^3.1.14",
 
-        "simplified-mojang-api": "0.0.71",
+        "simplified-mojang-api": "0.0.72",
         "tsx": "^4.23.15",
         "typescript": "^7.0.2"
     },

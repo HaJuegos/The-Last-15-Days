@@ -1,5 +1,4 @@
 import * as mc from "@minecraft/server";
-import * as vanilla from "@minecraft/vanilla-data";
 
 import { beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
 

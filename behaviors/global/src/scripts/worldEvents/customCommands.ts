@@ -268,7 +268,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                 worldToolsSimplified.setRun(async () => {
                     const entityWorldData = await this.getEntityDataWorld();
                     const totalDeaths = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:death_counter');
-                    const objDeaths = worldToolsSimplified.getOrCreateScorebordObj('ha:list_deaths') as mc.ScoreboardObjective;
+                    const objDeaths = worldToolsSimplified.getOrCreateScoreboardObj('ha:list_deaths') as mc.ScoreboardObjective;
 
                     if (totalDeaths <= 0) {
                         sourcePly.sendMessage({ rawtext: [{ translate: 'ui.form_deaths.no_plys_deaths' }] });
@@ -346,7 +346,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                 worldToolsSimplified.setRun(async () => {
                     const entityWorldData = await this.getEntityDataWorld();
                     const totalDeaths = (() => { return worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:death_counter'); });
-                    const objDeaths = worldToolsSimplified.getOrCreateScorebordObj('ha:list_deaths') as mc.ScoreboardObjective;
+                    const objDeaths = worldToolsSimplified.getOrCreateScoreboardObj('ha:list_deaths') as mc.ScoreboardObjective;
 
                     if (totalDeaths() <= 0) {
                         ply.sendMessage({ rawtext: [{ translate: 'ui.form_deaths.no_plys_deaths' }] });
@@ -441,8 +441,8 @@ class CustomCmdsEvents extends TL15DBaseManager {
             onRunCmd: ((ply, args) => {
                 worldToolsSimplified.setRun(async () => {
                     const entityWorldData = await this.getEntityDataWorld();
-                    const objLinkdes = worldToolsSimplified.getOrCreateScorebordObj('ha:plys_linkeds') as mc.ScoreboardObjective;
-                    const objRevives = worldToolsSimplified.getOrCreateScorebordObj('ha:pending_revive') as mc.ScoreboardObjective;
+                    const objLinkdes = worldToolsSimplified.getOrCreateScoreboardObj('ha:plys_linkeds') as mc.ScoreboardObjective;
+                    const objRevives = worldToolsSimplified.getOrCreateScoreboardObj('ha:pending_revive') as mc.ScoreboardObjective;
 
                     /**
                      * Se utiliza una funcion auxiliar del formulario entero porque se recalcula la veces que se abre este mismo por los botones de cancelar y mantener la informacion actualizada a tiempo real.
@@ -664,7 +664,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                 worldToolsSimplified.setRun(async () => {
                     const targets = (Array.isArray(targetPLys) ? targetPLys : [targetPLys]).filter(p => p && p.isValid);
 
-                    const obj = worldToolsSimplified.getOrCreateScorebordObj('totalLives', 'ui.scoreboard.obj.title');
+                    const obj = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title');
                     const targetNames = targets.map(p => p.name).join(', ');
 
                     for (const target of targets) {
@@ -676,7 +676,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
 
                         try {
                             const entityWorldData = await this.getEntityDataWorld();
-                            const objDeaths = worldToolsSimplified.getOrCreateScorebordObj('ha:list_deaths') as mc.ScoreboardObjective;
+                            const objDeaths = worldToolsSimplified.getOrCreateScoreboardObj('ha:list_deaths') as mc.ScoreboardObjective;
                             const totalDeaths = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:death_counter');
 
                             const deathEntry = objDeaths.getParticipants().find(data => {
@@ -784,7 +784,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                         }
 
                         try {
-                            const objective = worldToolsSimplified.getOrCreateScorebordObj('ha:custom_entity_crystal');
+                            const objective = worldToolsSimplified.getOrCreateScoreboardObj('ha:custom_entity_crystal');
 
                             if (objective) {
                                 const participants = objective.getParticipants();

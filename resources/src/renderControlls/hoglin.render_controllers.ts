@@ -1,11 +1,11 @@
-import {RPRenderControllerTemplates, MoLang} from "simplified-mojang-jsons";
+import { RPRenderControllerTemplates, MoLang } from "simplified-mojang-jsons";
 
 export const HoglinRenderController = RPRenderControllerTemplates.HoglinV2({
     changeRender: {
         "hoglin.v2": {
-            geometry: `${MoLang.isBaby()} ? Geometry.baby : Array.geos[${MoLang.skinId()} == 1 ? 1 : 0]`,
+            geometry: `Array.geos[(${MoLang.skinId()} == 1 ? 2 : 0) + (${MoLang.isBaby()} ? 1 : 0)]`,
             textures: {
-                0: `${MoLang.isBaby()} ? Texture.baby : Array.skins[${MoLang.skinId()} == 1 ? 1 : 0]`
+                0: `Array.skins[(${MoLang.skinId()} == 1 ? 2 : 0) + (${MoLang.isBaby()} ? 1 : 0)]`
             }
         }
     },
@@ -16,16 +16,22 @@ export const HoglinRenderController = RPRenderControllerTemplates.HoglinV2({
                     geometries: {
                         "Array.geos": [
                             "Geometry.default",
-                            "Geometry.new"
+                            "Geometry.baby",
+
+                            "Geometry.new",
+                            "Geometry.new_baby"
                         ]
                     },
                     textures: {
                         "Array.skins": [
                             "Texture.default",
-                            "Texture.new"
+                            "Texture.baby",
+
+                            "Texture.new",
+                            "Texture.new_baby"
                         ]
                     }
-                },
+                }
             }
         }
     ]

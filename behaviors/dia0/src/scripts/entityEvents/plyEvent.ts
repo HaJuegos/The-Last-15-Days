@@ -1,6 +1,6 @@
 import * as vanilla from '@minecraft/vanilla-data';
 
-import { beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
+import { afterEventsSimplified, beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
 
 /**
  * Clase hijo que controla los eventos relacionados con los jugadores.
@@ -25,6 +25,7 @@ class PlyEventsManager {
      */
     constructor () {
         this.blockPortals();
+        this.breakBlocks();
     }
 
     /**
@@ -50,6 +51,29 @@ class PlyEventsManager {
                     ply.playSound('ui.error_sound');
                     ply.sendMessage({ translate: 'chat.system.error_no_perms' });
                 });
+            }
+        });
+    }
+
+    /**
+    * Metodo principal que contiene la logicas de cuando un jugador rompe un bloque en concreto y pasan cosas.
+    * @author HaJuegos - 23-03-2026
+    * @private
+    */
+    private breakBlocks(): void {
+        afterEventsSimplified.onPlyStartBreakBlock((args) => {
+            const { block, dimension: dime } = args;
+            const bannedBlocks: string[] = [
+                vanilla.MinecraftBlockTypes.NetheriteBlock,
+                vanilla.MinecraftBlockTypes.AncientDebris,
+            ];
+
+            if (bannedBlocks.includes(block.typeId)) {
+                const coords = block.location;
+
+                dime.setBlockType(coords, vanilla.MinecraftBlockTypes.Netherrack);
+                dime.spawnParticle('minecraft:trial_spawner_detection', coords);
+                dime.playSound('trial_spawner.spawn_mob', coords);
             }
         });
     }

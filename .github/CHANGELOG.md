@@ -4,6 +4,23 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #8 Cambio] - 2026-12-8
+
+### Lista de Cambios
+
+- Ya no se puede cocinar ancient debris de ninguna manera hasta el Día 6.
+- Al minar ancient debris, este se convertirá en netherrack hasta el Día 6.
+- Ya no se puede generar Wither Boss hasta el Día 5.
+- Varios arreglos de bugs respecto a la actualización de la API SMAPI.
+- Se migra el Día 6 a la nueva lógica.
+- Se elimina el archivo global de ancient debris cocinado.
+- Ahora la nueva variante del Hoglin en el Día 6 tiene su versión RTX y su versión Bebe adaptadas.
+- El colmillo de hoglin ahora tiene su versión RTX.
+- Se añadieron proyectiles faltantes de reflejar en el Hoglin del Día 6.
+- Ahora, cuando un hoglin refleja un proyectil en el Día 6, este hará un sonido.
+- Ahora los silverfish y endermites se enojan en conjunto y hacen grupos en conjunto.
+- Los Wardens generados naturalmente en una Deep Dark despawnean por distancia. También, solo puede haber 5 como máximo spawneados naturalmente.
+
 ## [0.0.13-beta - #7 Cambio] - 2026-12-3
 
 ### Lista de Cambios

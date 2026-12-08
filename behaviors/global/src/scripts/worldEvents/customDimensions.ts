@@ -66,7 +66,7 @@ class CustomDimensionsManager extends TL15DBaseManager {
      * @private
      */
     private async isDimeBuilted(customDime: string): Promise<boolean> {
-        const builtedDimes = worldToolsSimplified.getOrCreateScorebordObj('ha:dimes_createds') as mc.ScoreboardObjective;
+        const builtedDimes = worldToolsSimplified.getOrCreateScoreboardObj('ha:dimes_createds') as mc.ScoreboardObjective;
 
         return builtedDimes.getParticipants().some((p) => p.displayName == customDime);
     }
@@ -84,7 +84,7 @@ class CustomDimensionsManager extends TL15DBaseManager {
             if (!entity.isValid) return;
 
             if (entity.typeId == 'ha:data_world') {
-                const builtedDimes = worldToolsSimplified.getOrCreateScorebordObj('ha:dimes_createds') as mc.ScoreboardObjective;
+                const builtedDimes = worldToolsSimplified.getOrCreateScoreboardObj('ha:dimes_createds') as mc.ScoreboardObjective;
                 const mapDimes = builtedDimes.getParticipants().map(d => d.displayName);
 
                 if (mapDimes.length > 0) {
