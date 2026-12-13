@@ -17,11 +17,11 @@ export class TL15DBaseManager {
     protected static banState: boolean = true;
 
     /**
-   * Los rangos personalizables para usuarios que compraron un Ko-Fi en mi pagina :3
-   * @type {({ namePly: string | string[]; rank: string; colorCode: string; }[])}
-   * @author HaJuegos - 19-03-2026
-   * @protected
-   */
+     * Los rangos personalizables para usuarios que compraron un Ko-Fi en mi pagina :3
+     * @type {({ namePly: string | string[]; rank: string; colorCode: string; }[])}
+     * @author HaJuegos - 19-03-2026
+     * @protected
+    */
     protected customRanks: CustomRankTemplate[] = [
         { plyName: 'BigRoyer', nameRank: ['OWNER', 'DEV'], colorCode: ['§l§e', '§l§g'] },
         { plyName: 'Ha Juegos', nameRank: ['DEV', 'Gay'], colorCode: ['§l§g', '§l§d'] },

@@ -77,7 +77,10 @@ export const GarfieldEntity = createBPEntity({
         ],
         ...Object.fromEntries(timerStepsDialogs.map(timer => [timer.id, [
             new BPEntityComponents.SetTimer({
-                time: [timer.time, timer.time],
+                time: {
+                    min: timer.time,
+                    max: timer.time
+                },
                 looping: true,
                 timeDownEvent: {
                     event: timer.next,

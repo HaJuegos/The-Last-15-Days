@@ -1,6 +1,17 @@
 import { BPEntityComponents, BPEntityTemplates, EntityFilters } from "simplified-mojang-jsons";
 
 export const PiglinEntity = BPEntityTemplates.PiglinTemplate({
+    componentsGroups: {
+        ranged_unit: {
+            "minecraft:shooter": new BPEntityComponents.SetShooter({
+                projectiles: [
+                    {
+                        def: "minecraft:arrow<ha:piglin_arrow>"
+                    }
+                ]
+            }),
+        }
+    },
     add: {
         componentsGroups: {
             "ha:random_equipments": [
@@ -30,7 +41,10 @@ export const PiglinEntity = BPEntityTemplates.PiglinTemplate({
                     ]
                 }),
                 new BPEntityComponents.SetTimer({
-                    time: 0.1,
+                    time: {
+                        min: 0.1,
+                        max: 0.1,
+                    },
                     looping: false,
                     timeDownEvent: {
                         event: "ha:update_attack_mode",

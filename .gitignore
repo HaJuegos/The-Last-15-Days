@@ -3,3 +3,4 @@ manifest.ts
 
 behaviors/.build/
 behaviors/*/.build/
+node_modules

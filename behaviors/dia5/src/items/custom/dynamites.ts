@@ -9,7 +9,7 @@ export const DynamiteOn = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:dynamite_item.name"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(false),
         new BPItemComponents.SetIcon("dynamite_on"),
         new BPItemComponents.SetHandEquipped(true),
@@ -37,7 +37,7 @@ export const DynamiteOff = createBPItem({
         new BPItemComponents.SetBlockPlacer({
             block: "ha:dynamite_block"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetIcon("dynamite_off"),
         new BPItemComponents.SetHandEquipped(true),

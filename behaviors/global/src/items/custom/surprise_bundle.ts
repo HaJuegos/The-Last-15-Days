@@ -10,7 +10,7 @@ export const SurpriseBundleItem = createBPItem({
             value: "item.ha:surprise_bundle"
         }),
         new BPItemComponents.SetCustomComponent('ha:surprise_bundle_events'),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetGlint(true),
         new BPItemComponents.SetIcon('surprise_bundle'),

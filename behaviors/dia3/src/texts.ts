@@ -1,3 +1,3 @@
 import { TextsGeneratorsManager, VariationsAddonsList } from '../../utils/TextsLangsGenerator';
 
-export const texts = new TextsGeneratorsManager(VariationsAddonsList.Day3, "26.63", "0.0.13-beta").buildTxts();
+export const texts = new TextsGeneratorsManager(VariationsAddonsList.Day3, "26.70", "0.0.13-beta").buildTxts();

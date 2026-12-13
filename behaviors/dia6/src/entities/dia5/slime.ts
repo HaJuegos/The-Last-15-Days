@@ -4,10 +4,10 @@ export const SlimeEntity = BPEntityTemplates.SlimeTemplate({
     componentsGroups: {
         "minecraft:slime_aggressive": {
             "minecraft:movement.jump": new BPEntityComponents.SetMovementJump({
-                jump_delay: [
-                    0.1,
-                    0.15
-                ]
+                jumpDelay: {
+                    min: 0.1,
+                    max: 0.15
+                }
             })
         }
     },

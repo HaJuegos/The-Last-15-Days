@@ -55,7 +55,7 @@ export const SkeletonChanges = BPEntityTemplates.SkeletonTemplate({
                     delay: {
                         value: 10
                     },
-                    transformationSound: "convert_to_drowned",
+                    transformationSound: ["convert_to_drowned"],
                     dropEquipment: false,
                     dropInventory: false,
                     preserveEquipment: true
@@ -68,7 +68,7 @@ export const SkeletonChanges = BPEntityTemplates.SkeletonTemplate({
                     delay: {
                         value: 10
                     },
-                    transformationSound: "convert_to_drowned",
+                    transformationSound: ["convert_to_drowned"],
                     dropEquipment: false,
                     dropInventory: false,
                     preserveEquipment: true
@@ -81,7 +81,7 @@ export const SkeletonChanges = BPEntityTemplates.SkeletonTemplate({
                     delay: {
                         value: 10
                     },
-                    transformationSound: "convert_to_drowned",
+                    transformationSound: ["convert_to_drowned"],
                     dropEquipment: false,
                     dropInventory: false,
                     preserveEquipment: true

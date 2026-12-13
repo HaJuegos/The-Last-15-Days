@@ -11,7 +11,20 @@ export const ZombieChanges = BPEntityTemplates.ZombieTemplate({
                     delay: {
                         value: 10
                     },
-                    transformationSound: "convert_to_drowned",
+                    transformationSound: ["convert_to_drowned"],
+                    dropEquipment: false,
+                    dropInventory: false,
+                    preserveEquipment: true
+                })
+            ],
+            "ha:become_to_frostbite": [
+                new BPEntityComponents.SetIsShaking(),
+                new BPEntityComponents.SetTransformation({
+                    into: `${MinecraftEntityTypes.Frostbite}<minecraft:entity_spawned>`,
+                    delay: {
+                        value: 10
+                    },
+                    transformationSound: ["convert_to_drowned"],
                     dropEquipment: false,
                     dropInventory: false,
                     preserveEquipment: true
@@ -77,11 +90,24 @@ export const ZombieChanges = BPEntityTemplates.ZombieTemplate({
                     },
                     {
                         weight: 15,
-                        add: {
-                            componentGroups: [
-                                "ha:become_to_husk"
-                            ]
-                        }
+                        randomize: [
+                            {
+                                weight: 1,
+                                add: {
+                                    componentGroups: [
+                                        "ha:become_to_husk"
+                                    ]
+                                }
+                            },
+                            {
+                                weight: 1,
+                                add: {
+                                    componentGroups: [
+                                        "ha:become_to_frostbite"
+                                    ]
+                                }
+                            }
+                        ]
                     }
                 ]
             },

@@ -30,7 +30,10 @@ export const PiglinBruteEntity = BPEntityTemplates.PiglinBruteTemplate({
                     ]
                 }),
                 new BPEntityComponents.SetTimer({
-                    time: 0.1,
+                    time: {
+                        min: 0.1,
+                        max: 0.1,
+                    },
                     looping: false,
                     timeDownEvent: {
                         event: "ha:update_attack_mode",

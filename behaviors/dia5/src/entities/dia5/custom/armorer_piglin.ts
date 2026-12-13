@@ -14,7 +14,10 @@ export const ArmorerPiglinEntity = createBPEntity({
     componentsGroups: {
         "ha:cooldown_gem": [
             new BPEntityComponents.SetTimer({
-                time: 20,
+                time: {
+                    min: 20,
+                    max: 20,
+                },
                 looping: true,
                 timeDownEvent: {
                     event: "ha:start_gem_event",
@@ -59,7 +62,10 @@ export const ArmorerPiglinEntity = createBPEntity({
             }),
             new BPEntityComponents.SetIsShaking(),
             new BPEntityComponents.SetTimer({
-                time: 15,
+                time: {
+                    min: 15,
+                    max: 15,
+                },
                 looping: false,
                 timeDownEvent: {
                     event: "ha:convert_to_zombie",
@@ -72,7 +78,7 @@ export const ArmorerPiglinEntity = createBPEntity({
                 into: MinecraftEntityTypes.ZombiePigman,
                 keepLevel: true,
                 preserveEquipment: true,
-                transformationSound: "converted_to_zombified"
+                transformationSound: ["converted_to_zombified"]
             })
         ],
 
@@ -90,8 +96,8 @@ export const ArmorerPiglinEntity = createBPEntity({
                 ),
                 angrySoundId: "angry",
                 soundInterval: {
-                    range_min: 2,
-                    range_max: 5
+                    rangeMin: 2,
+                    rangeMax: 5
                 },
                 calmEvent: {
                     event: "ha:chill_event",

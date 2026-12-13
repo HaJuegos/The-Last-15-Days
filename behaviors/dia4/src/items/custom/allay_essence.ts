@@ -9,7 +9,6 @@ export const AllayEssenceItem = createBPItem({
     components: [
         new BPItemComponents.SetCustomComponent("ha:allay_essence_events"),
 
-        new BPItemComponents.SetAllowOffHand(false),
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetFood({
             canAlwaysEat: true,

@@ -143,7 +143,10 @@ export const HoglinEntity = BPEntityTemplates.HoglinTemplate({
                 ]
             }),
             new BPEntityComponents.SetAttack({
-                damage: [9, 15]
+                damage: {
+                    min: 9,
+                    max: 15,
+                }
             }),
             new BPEntityComponents.SetBehaviorMeleeAttack({
                 priority: 0,

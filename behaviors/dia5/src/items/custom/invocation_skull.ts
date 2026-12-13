@@ -9,7 +9,7 @@ export const InvocationSkullItem = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:invocation_skull"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetGlint(true),
         new BPItemComponents.SetIcon("invocation_skull"),

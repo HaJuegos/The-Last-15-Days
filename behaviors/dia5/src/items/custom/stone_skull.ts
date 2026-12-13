@@ -9,7 +9,7 @@ export const StoneSkullItem = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:stone_skull"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetIcon("stone_skull"),
         new BPItemComponents.SetMaxStackSize(16),

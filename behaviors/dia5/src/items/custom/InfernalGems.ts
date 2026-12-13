@@ -16,7 +16,7 @@ export const [
             group: "ha:itemGroup.name.nether_items"
         },
         components: [
-            new BPItemComponents.SetAllowOffHand(false),
+
             new BPItemComponents.SetCanDestroyInCreative(true),
             new BPItemComponents.SetDisplayName({
                 value: `item.ha:infernal_gem_${variant}.name`

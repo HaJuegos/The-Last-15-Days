@@ -10,7 +10,7 @@ export const InfernalCrown = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:infernal_crown"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetFireResistant({
             value: true
@@ -33,7 +33,7 @@ export const InfernalCrownEmpty = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:infernal_crown_empty"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetFireResistant({
             value: true

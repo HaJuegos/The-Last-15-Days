@@ -4,6 +4,18 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #9 Cambio] - 2026-12-13
+
+### Lista de Cambios
+
+- Se actualiza el add-on a la versión de MC 26.70.
+- Todos los ítems custom de TheLast ahora funcionan con la segunda mano. Sin embargo, el PiglinMace no, por falta de compatibilidad con las animaciones, por el momento.
+- Se migra el día 7 a la nueva API.
+- Se elimina definitivamente el fastitem final.
+- El Frostbite tiene nuevos cambios oficiales.
+- Ahora la IronPolly tiene un filtro de sonido personalizado.
+- Se arregló un bug con las texturas.
+
 ## [0.0.13-beta - #8 Cambio] - 2026-12-8
 
 ### Lista de Cambios

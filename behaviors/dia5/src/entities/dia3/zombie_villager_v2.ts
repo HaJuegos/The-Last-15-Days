@@ -4,7 +4,7 @@ export const ZombieVillagerChanges = BPEntityTemplates.ZombieVillagerV2Template(
     componentsGroups: {
         to_villager: {
             "minecraft:transformation": new BPEntityComponents.SetTransformation({
-                beginTransformSound: "remedy",
+                beginTransformSound: ["remedy"],
                 keepLevel: true,
                 delay: {
                     blockAssistChance: 0.01,
@@ -21,7 +21,7 @@ export const ZombieVillagerChanges = BPEntityTemplates.ZombieVillagerV2Template(
                 dropEquipment: false,
                 preserveEquipment: true,
                 into: "minecraft:villager_v2",
-                transformationSound: "unfect"
+                transformationSound: ["unfect"]
             })
         }
     },

@@ -831,7 +831,7 @@ export const SoundsDefs = new MetadataGeneratorManager([
             {
                 loadOnLowMemory: true,
                 is3D: true,
-                name: "sounds/mob/king_wither/start_spirit",
+                name: "sounds/mob/start_explode",
                 stream: false,
                 volume: 3,
                 pitch: 1
@@ -1964,6 +1964,132 @@ export const SoundsDefs = new MetadataGeneratorManager([
                 pitch: 1
             }
         ],
+    },
+    {
+        idData: "mob.iron_sheep.say",
+        typeData: "sound",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.sheep.ambient": "Iron Polly de chill"
+            },
+            english: {
+                "subtitles.entity.sheep.ambient": "Iron Polly beehs"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "neutral",
+        minDistance: null,
+        maxDistance: null,
+        sounds: [
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle1",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            },
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle2",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            },
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle3",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            }
+        ]
+    },
+    {
+        idData: "mob.iron_sheep.hurt",
+        typeData: "sound",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.sheep.hurt": "Iron Polly siendo dañada"
+            },
+            english: {
+                "subtitles.entity.sheep.hurt": "Iron Polly hurts"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "neutral",
+        minDistance: null,
+        maxDistance: 16.0,
+        sounds: [
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle1",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            },
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle2",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            },
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle3",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            }
+        ]
+    },
+    {
+        idData: "mob.iron_sheep.death",
+        typeData: "sound",
+        subtitle: {
+            spanish: {
+                "subtitles.entity.sheep.death": "Iron Polly ha muerto"
+            },
+            english: {
+                "subtitles.entity.sheep.death": "Iron Polly dies"
+            }
+        },
+        "__use_legacy_max_distance": "true",
+        category: "neutral",
+        minDistance: null,
+        maxDistance: 16.0,
+        sounds: [
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle1",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            },
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle2",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            },
+            {
+                loadOnLowMemory: true,
+                name: "sounds/mob/iron_polly/idle3",
+                is3D: true,
+                pitch: 1,
+                volume: 1,
+                stream: false
+            }
+        ]
     },
 
     // Musicas de Discos

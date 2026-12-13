@@ -8,7 +8,7 @@ export const BananaItem = createBPItem({
     },
     components: [
         new BPItemComponents.SetCustomComponent('ha:banana_events'),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetDisplayName({
             value: "item.ha:banana.name"

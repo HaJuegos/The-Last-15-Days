@@ -10,7 +10,7 @@ export const HoglinFangItem = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:hoglin_fang"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(false),
         new BPItemComponents.SetDamage({
             value: 10

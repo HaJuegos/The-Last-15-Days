@@ -29,8 +29,8 @@
 			"10%c - 19px",
 			22
 		],
-		"anchor_from": "bottom_center",
-		"anchor_to": "bottom_center",
+		"anchor_from": "bottom_middle",
+		"anchor_to": "bottom_middle",
 		"controls": [
 			{
 				"numbered_hotbar_1@numbered_hotbar_image": {
@@ -90,8 +90,8 @@
 			"100%",
 			18
 		],
-		"anchor_from": "bottom_center",
-		"anchor_to": "bottom_center",
+		"anchor_from": "center",
+		"anchor_to": "center",
 		"controls": [
 			{
 				"numbered_hotbar_1@numbered_inventory_hotbar_image": {

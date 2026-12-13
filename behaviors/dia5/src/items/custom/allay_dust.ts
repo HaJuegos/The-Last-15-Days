@@ -9,7 +9,7 @@ export const AllayDustItem = createBPItem({
         new BPItemComponents.SetCustomComponent("ha:allay_dust_events"),
 
         new BPItemComponents.SetCanDestroyInCreative(true),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetFood({
             canAlwaysEat: true,
             nutrition: 1,

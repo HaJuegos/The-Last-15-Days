@@ -1,4 +1,4 @@
-import { createRPAttachable } from "simplified-mojang-jsons";
+import { createRPAttachable, MoLang } from "simplified-mojang-jsons";
 
 export const PiglinMaceAttach = createRPAttachable({
     idAttach: "ha:piglin_mace",
@@ -15,17 +15,20 @@ export const PiglinMaceAttach = createRPAttachable({
             enchanted: "textures/misc/enchanted_item_glint"
         },
         animations: {
-            fp_anim: "animation.piglin_mace.fp",
+            "fp_anim.main": "animation.piglin_mace.fp.main",
+            "fp_anim.off": "animation.piglin_mace.fp.off",
             tp_anim: "animation.piglin_mace.tp"
         },
         scripts: {
             animate: [
-                {
-                    fp_anim: "c.is_first_person"
-                },
-                {
-                    tp_anim: "!c.is_first_person"
-                }
+                { "fp_anim.main": `c.is_first_person` },
+                { tp_anim: "!c.is_first_person" }
+                /*{
+                    "fp_anim.main": `c.is_first_person && ${MoLang.isItemNameAny("slot.weapon.mainhand", "ha:piglin_mace")}`
+                },/*
+                /*{
+                    "fp_anim.off": `c.is_first_person && ${MoLang.isItemNameAny("slot.weapon.offhand", "ha:piglin_mace")}`
+                },*/
             ]
         },
         renderControllers: [

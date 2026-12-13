@@ -9,7 +9,6 @@ export const IronAppleItem = createBPItem({
     components: [
         new BPItemComponents.SetCustomComponent("ha:iron_apple_events"),
 
-        new BPItemComponents.SetAllowOffHand(false),
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetIcon("iron_apple"),
         new BPItemComponents.SetMaxStackSize(64),

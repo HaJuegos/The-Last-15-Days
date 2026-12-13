@@ -8,7 +8,6 @@ export const SoulLinkItem = createBPItem({
     components: [
         new BPItemComponents.SetCustomComponent("ha:soul_link_events"),
 
-        new BPItemComponents.SetAllowOffHand(false),
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetDisplayName({
             value: "item.ha:soul_link"

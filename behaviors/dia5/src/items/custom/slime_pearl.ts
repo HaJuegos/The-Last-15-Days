@@ -9,7 +9,7 @@ export const SlimePearlItem = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:slime_pearl"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetIcon("slime_pearl"),
         new BPItemComponents.SetMaxStackSize(16),

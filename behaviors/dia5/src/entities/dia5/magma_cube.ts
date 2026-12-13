@@ -11,10 +11,10 @@ export const MagmaCubeEntity = BPEntityTemplates.MagmaCubeTemplate({
     componentsGroups: {
         "minecraft:slime_aggressive": {
             "minecraft:movement.jump": new BPEntityComponents.SetMovementJump({
-                jump_delay: [
-                    0.05,
-                    0.15
-                ]
+                jumpDelay: {
+                    min: 0.05,
+                    max: 0.15
+                }
             })
         },
         "minecraft:slime_large": {
@@ -104,7 +104,10 @@ export const MagmaCubeEntity = BPEntityTemplates.MagmaCubeTemplate({
                 }),
                 new BPEntityComponents.SetJumpStatic(),
                 new BPEntityComponents.SetMovementJump({
-                    jump_delay: [0.355, 0.775]
+                    jumpDelay: {
+                        min: 0.355,
+                        max: 0.775
+                    }
                 }),
                 new BPEntityComponents.SetNavigationWalk({
                     avoidWater: true,

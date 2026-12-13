@@ -91,7 +91,10 @@ export const MainPlyEntity = BPEntityTemplates.PlayerTemplate({
         componentsGroups: {
             "ha:start_biome_damage_cooldown": [
                 new BPEntityComponents.SetTimer({
-                    time: 300,
+                    time: {
+                        min: 300,
+                        max: 300
+                    },
                     looping: false,
                     timeDownEvent: {
                         event: "ha:start_damage_biome",

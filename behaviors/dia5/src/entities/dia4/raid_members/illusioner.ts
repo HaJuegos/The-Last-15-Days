@@ -126,7 +126,10 @@ export const IllusionerEntity = createBPEntity({
                 ]
             }),
             new BPEntityComponents.SetTimer({
-                time: 0.5,
+                time: {
+                    min: 0.5,
+                    max: 0.5,
+                },
                 timeDownEvent: {
                     target: "self",
                     event: "ha:change_positions",
@@ -262,7 +265,6 @@ export const IllusionerEntity = createBPEntity({
             }),
             new BPEntityComponents.SetBehaviorSendEvent({
                 priority: 0,
-                lookAtTarget: true,
                 eventChoices: [
                     {
                         weight: 1,

@@ -10,7 +10,7 @@ export const SoulFireItem = createBPItem({
         new BPItemComponents.SetDisplayName({
             value: "item.ha:soul_fire.name"
         }),
-        new BPItemComponents.SetAllowOffHand(false),
+
         new BPItemComponents.SetCanDestroyInCreative(true),
         new BPItemComponents.SetFireResistant({
             value: true

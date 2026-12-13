@@ -1,3 +1,4 @@
+import { MoLang } from "simplified-mojang-jsons";
 import { MetadataGeneratorManager } from "../../utils/MetadataGenerator";
 
 export const EntityDefs = new MetadataGeneratorManager([
@@ -138,6 +139,51 @@ export const EntityDefs = new MetadataGeneratorManager([
                         sound: "mob.breeze.deflect",
                         volume: 1.0
                     },
+                },
+                pitch: [0.80, 1.20],
+                volume: 1.0
+            }
+        }
+    },
+    {
+        idData: "sheep",
+        typeData: "entity",
+        texts: {
+            spanish: {},
+            english: {},
+        },
+        entitySounds: {
+            entities: {
+                variants: {
+                    key: `${MoLang.property('ha:custom_variant')}`,
+                    map: {
+                        "iron": {
+                            events: {
+                                ambient: "mob.iron_sheep.say",
+                                death: "mob.iron_sheep.death",
+                                eat: "",
+                                hurt: "mob.iron_sheep.hurt",
+                                step: {
+                                    pitch: 1.0,
+                                    sound: "mob.sheep.step",
+                                    volume: 0.40
+                                }
+                            },
+                            pitch: [0.80, 1.20],
+                            volume: 1.0
+                        }
+                    }
+                },
+                events: {
+                    ambient: "mob.sheep.say",
+                    death: "mob.sheep.death",
+                    eat: "",
+                    hurt: "mob.sheep.hurt",
+                    step: {
+                        pitch: 1.0,
+                        sound: "mob.sheep.step",
+                        volume: 0.40
+                    }
                 },
                 pitch: [0.80, 1.20],
                 volume: 1.0

@@ -63,6 +63,9 @@ class EntityEventsManager {
                     case vanilla.MinecraftEntityTypes.Husk: {
                         hitEntity.addEffect('hunger', worldToolsSimplified.convertSecondsToTicks(30), { amplifier: 3, showParticles: true });
                     } break;
+                    case vanilla.MinecraftEntityTypes.Frostbite: {
+                        hitEntity.addEffect("freezing", worldToolsSimplified.convertSecondsToTicks(600), { amplifier: 3, showParticles: true });
+                    } break;
                 }
             }
         });

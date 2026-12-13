@@ -93,7 +93,10 @@ export const WitherBossEntity = BPEntityTemplates.WitherTemplate({
                     value: 1
                 }),
                 new BPEntityComponents.SetTimer({
-                    time: 5,
+                    time: {
+                        min: 5,
+                        max: 5,
+                    },
                     looping: false,
                     timeDownEvent: {
                         event: "ha:start_cooldown",
@@ -106,7 +109,10 @@ export const WitherBossEntity = BPEntityTemplates.WitherTemplate({
                     value: 3
                 }),
                 new BPEntityComponents.SetTimer({
-                    time: 9,
+                    time: {
+                        min: 9,
+                        max: 9,
+                    },
                     looping: false,
                     timeDownEvent: {
                         event: "ha:start_cooldown",
@@ -119,7 +125,10 @@ export const WitherBossEntity = BPEntityTemplates.WitherTemplate({
                     value: 4
                 }),
                 new BPEntityComponents.SetTimer({
-                    time: 9,
+                    time: {
+                        min: 9,
+                        max: 9,
+                    },
                     looping: false,
                     timeDownEvent: {
                         event: "ha:start_cooldown",
@@ -132,7 +141,10 @@ export const WitherBossEntity = BPEntityTemplates.WitherTemplate({
                     value: 2
                 }),
                 new BPEntityComponents.SetTimer({
-                    time: [9, 15],
+                    time: {
+                        min: 9,
+                        max: 15
+                    },
                     looping: false,
                     timeDownEvent: {
                         event: "ha:start_cooldown",

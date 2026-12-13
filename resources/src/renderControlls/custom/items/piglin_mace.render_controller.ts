@@ -1,4 +1,4 @@
-import {createRPRenderController, MoLang} from "simplified-mojang-jsons";
+import { createRPRenderController, MoLang } from "simplified-mojang-jsons";
 
 export const PiglinMaceRenderController = createRPRenderController({
     renderControllers: [
