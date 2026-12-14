@@ -40,6 +40,6 @@
     "packageManager": "pnpm@12.23.0",
     "dependencies": {
         "@minecraft/vanilla-data": "1.26.70",
-        "simplified-mojang-jsons": "0.0.28"
+        "simplified-mojang-jsons": "0.0.29"
     }
 }

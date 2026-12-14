@@ -52,6 +52,16 @@ class EntityEventsManager {
             items: {
                 [vanilla.MinecraftItemTypes.TurtleScute]: 5
             }
+        },
+        7: {
+            items: {
+                [vanilla.MinecraftItemTypes.TotemOfUndying]: 2
+            }
+        },
+        8: {
+            items: {
+                ["ha:allay_dust"]: 16
+            }
         }
     };
 

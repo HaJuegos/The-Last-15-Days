@@ -4,6 +4,18 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #10 Cambio] - 2026-12-14
+
+### Lista de Cambios
+
+- Se migra el día 8 a nueva API.
+- Se arregla el ítem de la geometría del charco de ácido.
+- Ahora el charco de ácido va mucho más rápido.
+- Ahora hay una explosión visual nuclear cuando el creeper radioactivo explota.
+- Ahora los nuevos mobs de creepers tienen versión RTX.
+- Ahora el charco tiene versión RTX.
+- Faltaba el regalo de RoyerBot NPC en el Día 7.
+
 ## [0.0.13-beta - #9 Cambio] - 2026-12-13
 
 ### Lista de Cambios

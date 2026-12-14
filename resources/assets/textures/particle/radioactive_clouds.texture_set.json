@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "radioactive_clouds",
+		"metalness_emissive_roughness": "radioactive_clouds_mer"
+	}
+}

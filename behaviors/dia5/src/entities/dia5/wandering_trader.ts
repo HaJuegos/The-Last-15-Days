@@ -48,7 +48,10 @@ export const WanderingTrader = BPEntityTemplates.WanderingTraderTemplate({
         },
         components: [
             new BPEntityComponents.SetTimer({
-                time: 1,
+                time: {
+                    min: 1,
+                    max: 1
+                },
                 looping: false,
                 timeDownEvent: {
                     event: "minecraft:entity_spawned",

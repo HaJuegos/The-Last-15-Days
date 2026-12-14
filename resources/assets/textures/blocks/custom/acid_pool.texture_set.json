@@ -1,0 +1,8 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "acid_pool",
+		"metalness_emissive_roughness": "acid_pool_mer",
+		"normal": "acid_pool_normal"
+	}
+}

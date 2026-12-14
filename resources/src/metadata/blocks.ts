@@ -46,7 +46,7 @@ export const BlockDefs = new MetadataGeneratorManager([
                 ]
             }
         },
-        textures: {}
+        textures: "toxic_puddle"
     },
     {
         idData: "ha:generator_mobs_nurse",

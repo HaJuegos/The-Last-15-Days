@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "debuff",
+		"metalness_emissive_roughness": "debuff_mer"
+	}
+}

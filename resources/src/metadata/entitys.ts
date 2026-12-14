@@ -38,6 +38,19 @@ export const EntityDefs = new MetadataGeneratorManager([
                             },
                             pitch: [0.80, 1.20],
                             volume: 1.0
+                        },
+                        is_Rad: {
+                            events: {
+                                death: "mob.creeper.death",
+                                fuse: {
+                                    pitch: 0.50,
+                                    sound: "random.fuse",
+                                    volume: 1.0
+                                },
+                                hurt: "mob.creeper.say"
+                            },
+                            pitch: [0.80, 2],
+                            volume: 5.0
                         }
                     }
                 },
@@ -534,6 +547,18 @@ export const EntityDefs = new MetadataGeneratorManager([
             },
             english: {
                 "entity.ha:data_world.name": "World Data"
+            },
+        }
+    },
+    {
+        idData: "ha:custom_damage_area",
+        typeData: "entity",
+        texts: {
+            spanish: {
+                "entity.ha:custom_damage_area.name": "Una nube tóxica de un Creeper"
+            },
+            english: {
+                "entity.ha:custom_damage_area.name": "A toxic cloud from a Creeper"
             },
         }
     }
