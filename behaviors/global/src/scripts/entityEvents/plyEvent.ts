@@ -167,7 +167,7 @@ class PlyEventsManager extends TL15DBaseManager {
 
             if (participantsPendingRemove.length > 0) {
                 for (const data of participantsPendingRemove) {
-                    const [name, id] = data.split(':');
+                    const [_, id] = data.split(':');
 
                     if (id == ply.id) {
                         ply.removeTag('isLinked');
@@ -211,7 +211,7 @@ class PlyEventsManager extends TL15DBaseManager {
 
                 if (participantsRevive.length > 0) {
                     for (const data of participantsRevive) {
-                        const [name, id] = data.split(':');
+                        const [_, id] = data.split(':');
 
                         if (id == ply.id) {
                             isLinked = true;

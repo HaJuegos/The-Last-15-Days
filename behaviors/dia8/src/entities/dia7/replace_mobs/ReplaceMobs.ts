@@ -1,7 +1,6 @@
 import { BPEntityComponents, BPEntityTemplates } from "simplified-mojang-jsons";
 import { EntityComponentData, EntityExtraData, EntityTemplateParams, MobConfigTypes } from "../../../../../utils/types/ExplosiveMobsGenerator";
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
-import { listEndpoints } from "node:quic";
 
 /**
  * Clase principal que transforma un grupo de mobs con una estructura de componentes fijos a añadir.

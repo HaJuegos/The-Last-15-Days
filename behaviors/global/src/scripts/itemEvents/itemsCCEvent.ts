@@ -1,7 +1,7 @@
 import * as mc from '@minecraft/server';
 
 import { TL15DBaseManager } from "../base";
-import { beforeEventsSimplified, ButtonFormBase, customEventsManager, worldToolsSimplified } from "simplified-mojang-api";
+import { beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
 
 /**
  * Clase hijo que se encarga de los eventos principales de los componentes custom de los items custom.

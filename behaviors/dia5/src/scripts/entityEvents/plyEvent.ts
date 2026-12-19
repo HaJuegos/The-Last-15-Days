@@ -144,31 +144,15 @@ class PlyEventsManager {
             }
         });
 
-        customEventsManager.onEntityUseTotem((entity) => {
-            if (!(entity instanceof mc.Player)) return;
+        worldToolsSimplified.setLoop(() => {
+            const allPlys = worldToolsSimplified.getAllPlysGlobal();
 
-            const dime = entity.dimension;
+            if (!allPlys || allPlys.length <= 0) return;
 
-            setEffecs(entity, dime);
-        });
-
-        afterEventsSimplified.onChangeDimension((args) => {
-            const { toDimension: dime, player: ply } = args;
-
-            setEffecs(ply, dime);
-        });
-
-        afterEventsSimplified.onUseItem((args) => {
-            const { itemStack: item, source: ply } = args;
-
-            if (!(ply instanceof mc.Player)) return;
-
-            const dime = ply.dimension;
-
-            if (item.typeId == vanilla.MinecraftItemTypes.MilkBucket) {
-                setEffecs(ply, dime);
+            for (const ply of allPlys) {
+                setEffecs(ply, ply.dimension);
             }
-        });
+        }, worldToolsSimplified.convertSecondsToTicks(1));
     }
 
     /**

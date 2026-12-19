@@ -271,7 +271,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
             cheatsEnabled: true,
             permsLevel: mc.CommandPermissionLevel.GameDirectors,
             paramsCmd: [],
-            onRunCmd: ((ply, args) => {
+            onRunCmd: ((ply) => {
                 const seed = mc.world.seed;
 
                 worldToolsSimplified.setRun(() => {
@@ -287,7 +287,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
             cheatsEnabled: true,
             permsLevel: mc.CommandPermissionLevel.GameDirectors,
             paramsCmd: [],
-            onRunCmd: ((ply, args) => {
+            onRunCmd: ((ply) => {
                 worldToolsSimplified.setRun(async () => {
                     const entityWorldData = await this.getEntityDataWorld();
                     const totalDeaths = (() => { return worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:death_counter'); });
@@ -383,7 +383,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
             cheatsEnabled: true,
             permsLevel: mc.CommandPermissionLevel.GameDirectors,
             paramsCmd: [],
-            onRunCmd: ((ply, args) => {
+            onRunCmd: ((ply) => {
                 worldToolsSimplified.setRun(async () => {
                     const entityWorldData = await this.getEntityDataWorld();
                     const objLinkdes = worldToolsSimplified.getOrCreateScoreboardObj('ha:plys_linkeds') as mc.ScoreboardObjective;
@@ -570,7 +570,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                             onClose: (ply) => {
                                 ply.playSound('random.chestclosed');
                             },
-                            onClickBtn: (ply, btnI) => {
+                            onClickBtn: (_, btnI) => {
                                 try {
                                     for (const target of targets) {
                                         if (!target.isValid) continue;

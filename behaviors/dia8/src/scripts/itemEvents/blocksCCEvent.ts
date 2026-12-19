@@ -1,7 +1,7 @@
 import * as mc from "@minecraft/server";
 import * as vanilla from "@minecraft/vanilla-data";
 
-import { beforeEventsSimplified, customEventsManager, fakePlysSimplified, worldToolsSimplified } from "simplified-mojang-api";
+import { beforeEventsSimplified, customEventsManager, worldToolsSimplified } from "simplified-mojang-api";
 
 /**
  * Clase hijo encargada de manejar los eventos principales de los componentes custom de bloques.

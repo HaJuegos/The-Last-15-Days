@@ -1,12 +1,10 @@
 import * as mc from "@minecraft/server";
-import * as vanilla from "@minecraft/vanilla-data";
 
-import { afterEventsSimplified, beforeEventsSimplified, customEventsManager, debugToolsSimplified, fakePlysSimplified, worldToolsSimplified } from "simplified-mojang-api";
+import { afterEventsSimplified, customEventsManager, debugToolsSimplified, worldToolsSimplified } from "simplified-mojang-api";
 
 import { TL15DBaseManager } from "../base";
 
 import { CustomDimensionsTypes } from "../customTypes";
-import { MinecraftBiomeTypes } from "@minecraft/vanilla-data";
 
 /**
  * Clase hijo que se encarga de los eventos globales del mundo.

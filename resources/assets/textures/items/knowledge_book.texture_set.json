@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "knowledge_book",
+		"metalness_emissive_roughness": "knowledge_book_mer"
+	}
+}

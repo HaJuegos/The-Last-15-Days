@@ -1,4 +1,4 @@
-import { createRPEntityClient, FormatVersionListEntities, MoLang } from "simplified-mojang-jsons";
+import { createRPEntityClient, FormatVersionListEntities } from "simplified-mojang-jsons";
 
 export const IllusionerClientEntity = createRPEntityClient({
     idEntity: "ha:illusioner",

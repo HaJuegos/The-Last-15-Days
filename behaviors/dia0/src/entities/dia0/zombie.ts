@@ -4,6 +4,10 @@ export const ZombieChanges = BPEntityTemplates.ZombieTemplate({
     add: {
         componentsGroups: {
             "ha:zombie_sieger_leader": [
+                new BPEntityComponents.SetHealth({
+                    value: 40,
+                    max: 40,
+                }),
                 new BPEntityComponents.SetBehaviorSummonEntity({
                     priority: 2,
                     summonChoices: [

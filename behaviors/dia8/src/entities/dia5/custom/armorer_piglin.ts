@@ -1,5 +1,4 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
-import { timerify } from "node:perf_hooks";
 import { BPEntityComponents, createBPEntity, EntityFilters, MoLang, SpawnCategoryEntities } from "simplified-mojang-jsons";
 
 export const ArmorerPiglinEntity = createBPEntity({

@@ -5,7 +5,7 @@ import * as mc from '@minecraft/server';
  * @enum {string}
  * @author HaJuegos - 15-07-2026
  */
-enum CustomDimensionsTypes {
+export enum CustomDimensionsTypes {
     BackRooms = "ha:backrooms"
 }
 
@@ -64,7 +64,6 @@ interface DebuffData {
     eventsEndTimer: (ply: mc.Player) => void;
 }
 
-export {
-    DebuffData,
-    CustomDimensionsTypes
+export type {
+    DebuffData
 };

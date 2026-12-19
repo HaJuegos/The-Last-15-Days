@@ -62,6 +62,11 @@ class EntityEventsManager {
             items: {
                 ["ha:allay_dust"]: 16
             }
+        },
+        9: {
+            items: {
+                ["ha:soul_fire"]: 2
+            }
         }
     };
 

@@ -1,7 +1,7 @@
 import * as mc from '@minecraft/server';
 import * as vanilla from '@minecraft/vanilla-data';
 
-import { afterEventsSimplified, beforeEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
+import { afterEventsSimplified, worldToolsSimplified } from "simplified-mojang-api";
 
 import { TL15DBaseManager } from "../base";
 import { CustomDimensionsTypes } from '../customTypes';

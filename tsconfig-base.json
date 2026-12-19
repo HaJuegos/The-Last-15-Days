@@ -1,27 +1,31 @@
 {
     "compilerOptions": {
-        "target": "ES2020",
-        "module": "ES2020",
-        "moduleResolution": "bundler",
+        "target": "ES2022", // 
+        "module": "esnext", // 
+        "useDefineForClassFields": true, // 
+        "moduleResolution": "bundler", //
         "noEmit": true,
         "paths": {
             "@minecraft/*": [ "./node_modules/@minecraft/*" ],
             "simplified-mojang-api/*": [ "./node_modules/simplified-mojang-api/*" ]
         },
-        "lib": [
-            "ES2020",
-            "dom"
-        ],
+        "lib": [ "ES2022", "dom" ], //
         "strict": true,
         "esModuleInterop": true,
-        "skipLibCheck": true,
+        "skipLibCheck": true, //
         "forceConsistentCasingInFileNames": true,
         "resolveJsonModule": true,
         "declaration": false,
         "allowJs": true,
         "checkJs": true,
         "noImplicitAny": true,
-        "sourceMap": false,
+        "sourceMap": true,
+        "allowImportingTsExtensions": true,
+        "isolatedModules": true,
+        "moduleDetection": "force",
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
         "types": [
             "node"
         ]

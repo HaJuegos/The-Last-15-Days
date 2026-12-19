@@ -297,7 +297,7 @@ class ItemCustomComponentsManager extends TL15DBaseManager {
         const participantsRevive = objPendingRevive.getParticipants().map(data => data.displayName);
 
         for (const data of participantsRevive) {
-            const [name, id] = data.split(':');
+            const [_, id] = data.split(':');
 
             if (id == targetID) {
                 objPendingRevive.removeParticipant(data);

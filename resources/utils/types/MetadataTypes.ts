@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server";
 
-export {
+export type {
     MetadataParams,
 
     LanguagesTextsParams,

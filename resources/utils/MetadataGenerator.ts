@@ -178,7 +178,7 @@ export class MetadataGeneratorManager {
             });
         }
 
-        const { idData, typeData, texts, entitySounds, individualEventSounds } = data;
+        const { idData, texts, entitySounds, individualEventSounds } = data;
 
         const entityListBase = this.finalMetaData.get('entity')!;
 

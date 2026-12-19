@@ -1,5 +1,4 @@
 import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
-import { unlink } from "fs";
 import { BPEntityComponents, createBPEntity, EntityFilters, MoLang, SpawnCategoryEntities } from "simplified-mojang-jsons";
 
 /**

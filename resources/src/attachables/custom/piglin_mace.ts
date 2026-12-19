@@ -1,4 +1,4 @@
-import { createRPAttachable, MoLang } from "simplified-mojang-jsons";
+import { createRPAttachable } from "simplified-mojang-jsons";
 
 export const PiglinMaceAttach = createRPAttachable({
     idAttach: "ha:piglin_mace",
