@@ -7,3 +7,5 @@ execute as @a[m=c,tag=inSurvival] at @s run tag @s remove inSurvival
 execute as @a[m=spectator,tag=inSurvival] at @s run tag @s remove inSurvival
 
 execute as @a at @s run fill ~5 ~5 ~-5 ~-5 ~-5 ~5 air replace end_portal
+
+clear @a ominous_bottle

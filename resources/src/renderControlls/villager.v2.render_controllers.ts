@@ -10,9 +10,9 @@ export const VillagerV2RenderController = RPRenderControllerTemplates.VillagerV3
     },
     changeRender: {
         "villager_v3_base": {
-            textures: {
-                0: `${MoLang.isBaby()} ? Array.baby_skins[${MoLang.property('ha:skin_variant')}] : Array.skins[${MoLang.property('ha:skin_variant')}]`
-            }
+            textures: [
+                `${MoLang.isBaby()} ? Array.babySkins[${MoLang.property('ha:skin_variant')}] : Array.skins[${MoLang.property('ha:skin_variant')}]`
+            ]
         }
     },
     add: [

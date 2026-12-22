@@ -64,7 +64,8 @@ export const WitherSkullEntity = BPEntityTemplates.WitherSkullTemplate({
                     offset: [0, -0.1, 0],
                     shootTarget: true,
                     stopOnHurt: true,
-                    isDangerous: true
+                    isDangerous: true,
+                    isolatedPhysics: false
                 })
             ]
         },

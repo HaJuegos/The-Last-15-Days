@@ -53,6 +53,7 @@ export const MainPlyEntity = BPEntityTemplates.PlayerTemplate({
                 // Sensor de temperatura
                 {
                     filters: EntityFilters.allOf(
+                        EntityFilters.hasTag('hasDamageBiome', 'self', 'not'),
                         EntityFilters.enumProperty('ha:damage_biome', 'none'),
                         EntityFilters.anyOf(
                             EntityFilters.isTemperatureType('cold'),
@@ -64,6 +65,7 @@ export const MainPlyEntity = BPEntityTemplates.PlayerTemplate({
                 },
                 {
                     filters: EntityFilters.allOf(
+                        EntityFilters.hasTag('hasDamageBiome', 'self', 'not'),
                         EntityFilters.enumProperty('ha:damage_biome', 'none'),
                         EntityFilters.anyOf(
                             EntityFilters.isTemperatureType('warm'),
@@ -75,10 +77,13 @@ export const MainPlyEntity = BPEntityTemplates.PlayerTemplate({
                 {
                     filters: EntityFilters.allOf(
                         EntityFilters.enumProperty('ha:damage_biome', 'none', 'self', '!='),
-                        EntityFilters.noneOf(
-                            EntityFilters.isTemperatureType('cold'),
-                            EntityFilters.isTemperatureType('ocean'),
-                            EntityFilters.isTemperatureType('warm'),
+                        EntityFilters.anyOf(
+                            EntityFilters.hasTag('crownInInv', 'self'),
+                            EntityFilters.noneOf(
+                                EntityFilters.isTemperatureType('cold'),
+                                EntityFilters.isTemperatureType('ocean'),
+                                EntityFilters.isTemperatureType('warm'),
+                            )
                         )
                     ),
                     event: "ha:remove_biome_damage",

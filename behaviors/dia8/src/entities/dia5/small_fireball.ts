@@ -12,8 +12,8 @@ export const SmallFireballEntity = BPEntityTemplates.SmallFireballTemplate({
                     applyKnockbackToBlockingTargets: true,
                     catchFire: true,
                     damage: {
-                        min: 10,
-                        max: 10
+                        min: 12,
+                        max: 12
                     },
                     knockback: true
                 },
@@ -25,7 +25,8 @@ export const SmallFireballEntity = BPEntityTemplates.SmallFireballTemplate({
             offset: [0, 0.5, 0],
             reflectOnHurt: true,
             power: 1.3,
-            uncertaintyBase: 10,
+            uncertaintyBase: 0,
+            uncertaintyMultiplier: 0,
             isolatedPhysics: false
         })
     },
@@ -64,8 +65,9 @@ export const SmallFireballEntity = BPEntityTemplates.SmallFireballTemplate({
                     stopOnHurt: true,
                     reflectOnHurt: true,
                     power: 2,
-                    uncertaintyBase: 1,
+                    uncertaintyBase: 0,
                     isolatedPhysics: false,
+                    uncertaintyMultiplier: 0,
                     ignoredEntities: [
                         "blaze",
                         "ha:lord_blaze",

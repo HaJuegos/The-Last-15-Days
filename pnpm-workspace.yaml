@@ -1,5 +1,0 @@
-allowBuilds:
-  esbuild: true
-minimumReleaseAgeExclude:
-  - simplified-mojang-api@0.0.73
-  - simplified-mojang-jsons@0.0.27

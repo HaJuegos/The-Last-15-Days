@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "leggings",
+		"metalness_emissive_roughness": "leggings_mer"
+	}
+}

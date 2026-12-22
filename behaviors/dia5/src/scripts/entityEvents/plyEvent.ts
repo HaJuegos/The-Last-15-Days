@@ -132,14 +132,11 @@ class PlyEventsManager {
             if (entity.hasTag('crownInInv')) {
                 worldToolsSimplified.setRun(() => {
                     if (dime.id == 'minecraft:nether') {
-                        entity.runCommand(`effect @s resistance infinite 1 true`);
-                        entity.runCommand(`effect @s strength infinite 1 true`);
-                    } else {
-                        entity.runCommand(`effect @s clear resistance`);
-                        entity.runCommand(`effect @s clear strength`);
+                        entity.runCommand(`effect @s resistance 12 1 true`);
+                        entity.runCommand(`effect @s strength 12 1 true`);
                     }
 
-                    entity.runCommand(`effect @s fire_resistance infinite 0 true`);
+                    entity.runCommand(`effect @s fire_resistance 12 0 true`);
                 });
             }
         });
@@ -209,7 +206,6 @@ class PlyEventsManager {
 
         afterEventsSimplified.onPlyInvChange((args) => {
             const { player: ply, itemStack: item } = args;
-            const dime = ply.dimension;
             const hasInfernalItem = Object.entries(infernalItems).find(([id]) => id == item?.typeId);
 
             if (hasInfernalItem && !ply.hasTag(hasInfernalItem[1])) {
@@ -239,17 +235,8 @@ class PlyEventsManager {
                     ply.runCommand(`execute as @a at @s run playsound mob.guardian.death`);
                 }
 
-                if (dime.id == 'minecraft:nether') {
-                    ply.runCommand(`effect @s resistance infinite 1 true`);
-                    ply.runCommand(`effect @s strength infinite 1 true`);
-                }
-
                 ply.addTag('crownInInv');
-                ply.runCommand(`effect @s fire_resistance infinite 0 true`);
             } else {
-                ply.runCommand(`effect @s clear resistance`);
-                ply.runCommand(`effect @s clear strength`);
-                ply.runCommand(`effect @s clear fire_resistance`);
                 ply.removeTag('crownInInv');
             }
         });

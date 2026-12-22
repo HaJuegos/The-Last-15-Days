@@ -15,7 +15,7 @@ type ArmorPiecesList = "helmet" | "chest" | "leg" | "boot";
  * @author HaJuegos - 05-11-2026 
  * @export
  */
-export function createGenericArmorAttach(idAttach: string, piece: ArmorPiecesList, txtPatch: string) {
+export function createGenericArmorAttach(idAttach: string, piece: ArmorPiecesList, txtPatch: string, txtPatchBaby: string) {
     const scriptVar = `variable.${piece}_layer_visible = 0.0;`;
     const geometryName = piece == "chest" ? "chestplate" : piece == "leg" ? "leggings" : piece == "boot" ? "boots" : "helmet";
 
@@ -29,16 +29,21 @@ export function createGenericArmorAttach(idAttach: string, piece: ArmorPiecesLis
             },
             textures: {
                 default: txtPatch,
+                baby: txtPatchBaby,
                 enchanted: "textures/misc/enchanted_actor_glint"
             },
             geometry: {
-                default: `geometry.humanoid.armor.${geometryName}`
+                default: `geometry.humanoid.armor.${geometryName}`,
+                baby: `geometry.humanoid.baby.armor.${geometryName}`
             },
             scripts: {
-                parentSetup: scriptVar
+                parentSetup: scriptVar,
+                preAnimation: [
+                    `${MoLang.variable('use_baby_geo')} = ${MoLang.isBaby()} ? true : false;`
+                ]
             },
             renderControllers: [
-                "controller.render.armor"
+                "controller.render.armor.v2"
             ]
         }
     });

@@ -18,7 +18,7 @@ export const ToxicPuddle = createBPBlock({
         }),
         new BPBlockComponents.SetDestructibleByExplosion(false),
         new BPBlockComponents.SetDestructibleByMining({
-            secondsToDestroy: 0
+            baseTimeToDestroy: 0
         }),
         new BPBlockComponents.SetCollisionBox(false),
         new BPBlockComponents.SetSelectionBox({

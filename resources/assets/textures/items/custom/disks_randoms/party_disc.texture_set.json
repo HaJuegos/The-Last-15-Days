@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "party_disc",
+		"metalness_emissive_roughness": "party_disc_mer"
+	}
+}

@@ -100,10 +100,12 @@ export const DynamiteBlock = createBPBlock({
                 faceDimming: true
             }
         }),
-        new BPBlockComponents.SetCollisionBox({
-            origin: [-1.1, 0, -1.1],
-            size: [2.2, 8, 2.2]
-        }),
+        new BPBlockComponents.SetCollisionBox([
+            {
+                min: [-1.1, 0, -1.1],
+                max: [2.2, 8, 2.2]
+            }
+        ]),
         new BPBlockComponents.SetSelectionBox({
             origin: [-1.1, 0, -1.1],
             size: [2.2, 8, 2.2]

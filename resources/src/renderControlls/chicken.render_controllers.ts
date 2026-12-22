@@ -1,4 +1,4 @@
-import {RPRenderControllerTemplates, MoLang} from "simplified-mojang-jsons";
+import { RPRenderControllerTemplates, MoLang } from "simplified-mojang-jsons";
 
 export const ChickenRenderController = RPRenderControllerTemplates.ChickenV3({
     changeRender: {
@@ -10,7 +10,7 @@ export const ChickenRenderController = RPRenderControllerTemplates.ChickenV3({
                 }
             ],
             textures: [
-                `${MoLang.skinId()} == 1 ? Array.skuartu_mode[${MoLang.isBaby()} ? 1 : 0] : (${MoLang.isBaby()} ? Array.baby_textures[${MoLang.variable("index")}] : Array.textures[${MoLang.variable("index")}])`
+                `${MoLang.skinId()} == 1 ? Array.skuartu_mode[${MoLang.isBaby()} ? 1 : 0] : (${MoLang.isBaby()} ? Array.babyTextures[${MoLang.variable("index")}] : Array.textures[${MoLang.variable("index")}])`
             ]
         }
     },

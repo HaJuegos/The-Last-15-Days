@@ -4,6 +4,18 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #12 Cambio] - 2026-12-22
+
+### Lista de Cambios
+
+- Se migra el día 10 a la nueva API.
+- Algunos bugs solucionados debido a nuevos parámetros de Minecraft 26.70.
+- Arreglos de bugs con inconsistencias perdidas del add-on original.
+- La corona ya no da efectos infinitos inconsistentemente.
+- Ya no es posible obtener una botella ominosa debido a que se reintegró el loop que limpia el ítem.
+- Se integraron a varios mobs e ítems, sus versiones RTX. Ya todos los ítems finalmente tienen sus versiones RTX adaptadas.
+- Ahora la armadura falsa de netherite y la armadura cautelosa funcionan en mobs bebés.
+
 ## [0.0.13-beta - #11 Cambio] - 2026-12-19
 
 ### Lista de Cambios
@@ -13,7 +25,6 @@ El formato se basa en [Cómo llevar un registro de cambios](https://keepachangel
 - Los efectos de la corona vuelven a darlo por medio de loops y no por medio de deteccion de items.
 - Se migra el Dia 9 a la nueva API.
 - Nuevos items con variantes RTX.
--
 
 ## [0.0.13-beta - #10 Cambio] - 2026-12-14
 

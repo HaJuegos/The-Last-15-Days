@@ -67,6 +67,11 @@ class EntityEventsManager {
             items: {
                 ["ha:soul_fire"]: 2
             }
+        },
+        10: {
+            items: {
+                ["ha:invocation_skull"]: 2
+            }
         }
     };
 
