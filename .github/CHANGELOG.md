@@ -4,6 +4,13 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #14 Cambio] - 2026-12-23
+
+### Lista de Cambios
+
+- Se migra el día 12 a la nueva API.
+- Ahora el RoyerBotDragon tiene una variante RTX.
+
 ## [0.0.13-beta - #13 Cambio] - 2026-12-23
 
 ### Lista de Cambios
