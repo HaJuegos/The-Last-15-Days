@@ -61,6 +61,6 @@ export const BlockDefs = new MetadataGeneratorManager([
         },
         sound: "stone",
         terrainTextures: {},
-        textures: {}
+        textures: "end_stone"
     }
 ]).finalBuild();

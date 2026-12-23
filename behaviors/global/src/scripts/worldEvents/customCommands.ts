@@ -1,6 +1,6 @@
 import * as mc from "@minecraft/server";
 
-import { beforeEventsSimplified, ButtonFormBase, customEventsManager, debugToolsSimplified, worldToolsSimplified } from "simplified-mojang-api";
+import { beforeEventsSimplified, ButtonFormBase, customEventsManager, debugToolsSimplified, fakePlysSimplified, worldToolsSimplified } from "simplified-mojang-api";
 import { TL15DBaseManager } from "../base";
 import { DebuffData } from "../customTypes";
 
@@ -817,6 +817,37 @@ class CustomCmdsEvents extends TL15DBaseManager {
                     });
                 });
             })
+        },
+        // Comando para generar jugadores falsos
+        {
+            prefixCmd: "ha:summonfakeplys",
+            description: "ui.custom_command.desc.summon_fakes",
+            permsLevel: mc.CommandPermissionLevel.Host,
+            cheatsEnabled: true,
+            paramsCmd: [],
+            optionalParamsCmd: [
+                {
+                    name: "count",
+                    type: mc.CustomCommandParamType.Integer
+                },
+                {
+                    name: "namePlys",
+                    type: mc.CustomCommandParamType.String
+                }
+            ],
+            onRunCmd: (sourcePly, count: number = 1, namePlys: string = "FakePly") => {
+                const dime = sourcePly.dimension;
+                const coords = sourcePly.location;
+
+                worldToolsSimplified.setRun(() => {
+                    for (let i = 0; i < count; i++) {
+                        fakePlysSimplified.createFakePly(`${namePlys}_${i}`, dime, mc.GameMode.Survival, coords);
+                    }
+
+                    sourcePly.sendMessage({ rawtext: [{ translate: "chat.system.spawn_fakes.success", with: { rawtext: [{ text: `${count}` }, { text: `${namePlys}` }] } }] });
+                    sourcePly.playSound('random.screenshot');
+                });
+            }
         }
     ];
 

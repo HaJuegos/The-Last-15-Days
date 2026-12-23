@@ -11,6 +11,9 @@ export const PlayerClientEntity = RPClientEntityTemplates.PlayerEntity({
             bear_trap_ply: "geometry.bear_trap",
         },
         scripts: {
+            preAnimation: [
+                "v.anim_speed = 1.35;",
+            ],
             animate: [
                 { trap_scale: `${MoLang.variant()} == 1` },
                 { trap_spawned: `${MoLang.variant()} == 1` },

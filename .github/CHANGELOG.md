@@ -4,6 +4,19 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #13 Cambio] - 2026-12-23
+
+### Lista de Cambios
+
+- Se migra el día 11 a la nueva API.
+- El nombre del NPC de RoyerBot no aparecía siempre.
+- Ahora el PVP está activo por defecto, pero no funciona hasta el día 9 sin el efecto de furia.
+- Ahora el escupitajo de llama hace 700 de daño y no 100, ya que era evitable el oneshot.
+- Ajustes de loot tables.
+- Se restauró la alerta de que cuando golpeas a un brute, indicaba que no podías darle a melee y también el efecto de furia.
+- Ahora la enfermera brillante tiene su generador custom y su variante RTX.
+- Se añade un nuevo comando.
+
 ## [0.0.13-beta - #12 Cambio] - 2026-12-22
 
 ### Lista de Cambios

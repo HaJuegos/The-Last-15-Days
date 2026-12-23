@@ -683,5 +683,16 @@ export const ItemsDef = new MetadataGeneratorManager([
         textures: [
             "textures/items/custom/spawn_eggs/spawn_egg_socrates_npc"
         ]
+    },
+    {
+        idData: "spawn_egg_nurse",
+        typeData: "item",
+        texts: {
+            spanish: {},
+            english: {}
+        },
+        textures: [
+            "textures/items/custom/spawn_eggs/spawn_egg_nurse"
+        ]
     }
 ]).finalBuild();

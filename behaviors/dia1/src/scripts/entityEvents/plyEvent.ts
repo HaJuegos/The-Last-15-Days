@@ -28,6 +28,7 @@ class PlyEventsManager {
         this.blockPortals();
         this.breakBlocks();
         this.staticEvents();
+        this.blockPVPEarly();
     }
 
     /**
@@ -76,6 +77,23 @@ class PlyEventsManager {
                 dime.setBlockType(coords, vanilla.MinecraftBlockTypes.Netherrack);
                 dime.spawnParticle('minecraft:trial_spawner_detection', coords);
                 dime.playSound('trial_spawner.spawn_mob', coords);
+            }
+        });
+    }
+
+    /**
+     * Metodo auxiliar que controla los eventos relacionados al PVP temprano del add-on.
+     * @returns {void}
+     * @author HaJuegos - 22-12-2026
+     * @private
+     */
+    private blockPVPEarly(): void {
+        beforeEventsSimplified.onEntityHurt((args) => {
+            const { hurtEntity, damageSource: source } = args;
+            const { damagingEntity: sourceEntity } = source;
+
+            if ((hurtEntity instanceof mc.Player) && (sourceEntity instanceof mc.Player)) {
+                args.cancel = true;
             }
         });
     }

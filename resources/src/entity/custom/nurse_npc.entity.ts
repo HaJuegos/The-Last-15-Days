@@ -74,6 +74,9 @@ export const NurseNpcClientEntity = createRPEntityClient({
         renderControllers: [
             "controller.render.default"
         ],
-        enableAttachables: true
+        enableAttachables: true,
+        spawnEgg: {
+            texture: "spawn_egg_nurse"
+        }
     }
 });

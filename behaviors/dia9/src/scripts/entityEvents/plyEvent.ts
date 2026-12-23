@@ -20,6 +20,40 @@ class PlyEventsManager {
         this.parrySystem();
         this.dolphinSystem();
         this.staticEvents();
+        this.onHitSystem();
+    }
+
+    /**
+     * Metodo principal que controla los eventos de onHit en jugadores.
+     * @returns {void}
+     * @private
+     * @author HaJuegos - 28-06-2026
+     */
+    private onHitSystem(): void {
+        afterEventsSimplified.onHitEntity((args) => {
+            const hitEntity = args.hitEntity;
+            const sourceEntity = args.damagingEntity;
+
+            if (!hitEntity.isValid || !sourceEntity.isValid) return;
+
+            if (hitEntity.typeId == vanilla.MinecraftEntityTypes.PiglinBrute && sourceEntity instanceof mc.Player) {
+                sourceEntity.sendMessage({ rawtext: [{ translate: 'chat.system.no_mele_brute' }] });
+                sourceEntity.playSound('ui.error_item');
+            }
+        });
+
+        beforeEventsSimplified.onEntityHurt((args) => {
+            const ply = args.hurtEntity;
+            const sourcePly = args.damageSource.damagingEntity;
+
+            if (ply instanceof mc.Player && (sourcePly && sourcePly instanceof mc.Player)) {
+                const hasFuryTags = sourcePly.getTags().find(tag => tag.startsWith('furyDebuff'));
+
+                if (!hasFuryTags) {
+                    args.cancel = true;
+                }
+            }
+        });
     }
 
     /**

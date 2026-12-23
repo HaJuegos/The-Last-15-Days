@@ -76,14 +76,8 @@ const gearItems = {
 };
 
 export const SpecialJockeyGear = createBPLootTable({
-    pools: [
-        {
-            rolls: 1,
-            entries: gearItems.diamondArmor
-        },
-        {
-            rolls: 1,
-            entries: gearItems.diamondGear
-        }
-    ]
+    pools: Object.values(gearItems).flat().map((entry) => ({
+        rolls: 1,
+        entries: [entry]
+    }))
 });

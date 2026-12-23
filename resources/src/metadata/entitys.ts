@@ -380,10 +380,12 @@ export const EntityDefs = new MetadataGeneratorManager([
         typeData: "entity",
         texts: {
             spanish: {
-                "entity.ha:nurse_npc.name": "Enfermera brillante"
+                "entity.ha:nurse_npc.name": "Enfermera brillante",
+                "item.spawn_egg.entity.ha:nurse_npc.name": "Generador de Enfermera brillante"
             },
             english: {
-                "entity.ha:nurse_npc.name": "Shimmered Nurse"
+                "entity.ha:nurse_npc.name": "Shimmered Nurse",
+                "item.spawn_egg.entity.ha:nurse_npc.name": "Shimmered Nurse Spawn Egg"
             },
         },
         entitySounds: {

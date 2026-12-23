@@ -15,7 +15,7 @@ class EntityEventsManager {
      * @readonly
      * @private
      */
-    private readonly RoyerNPCRecos: Record<number, { items: Record<string | vanilla.MinecraftItemTypes, number>; }> = {
+    private readonly RoyerNPCRecos: Record<number, { items: Record<string | vanilla.MinecraftItemTypes, number>; events?: string[]; }> = {
         0: {
             items: {
                 [vanilla.MinecraftItemTypes.EnchantedGoldenApple]: 1
@@ -72,6 +72,12 @@ class EntityEventsManager {
             items: {
                 ["ha:invocation_skull"]: 2
             }
+        },
+        11: {
+            items: {},
+            events: [
+                "ha:explode"
+            ]
         }
     };
 
@@ -209,6 +215,14 @@ class EntityEventsManager {
                     const totalDialogs = initPly.getDynamicProperty('ha:total_dialogs_royerbot') as number ?? 0;
 
                     initPly.setDynamicProperty('ha:total_dialogs_royerbot', totalDialogs + 1);
+
+                    if (data.events) {
+                        for (const cmd of data.events) {
+                            npcEntity.triggerEvent(cmd);
+                        }
+
+                        return;
+                    }
 
                     npcEntity.runCommand(`dialogue open @s "${initPly.name}" "royerbot_dialogue.dia0.btn1.dialogue"`);
                 }

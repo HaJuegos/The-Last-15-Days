@@ -29,6 +29,7 @@ class PlyEventsManager {
         this.breakBlocks();
         this.itemsSystem();
         this.staticEvents();
+        this.blockPVPEarly();
     }
 
     /**
@@ -54,6 +55,23 @@ class PlyEventsManager {
                     ply.playSound('ui.error_sound');
                     ply.sendMessage({ translate: 'chat.system.error_no_perms' });
                 });
+            }
+        });
+    }
+
+    /**
+     * Metodo auxiliar que controla los eventos relacionados al PVP temprano del add-on.
+     * @returns {void}
+     * @author HaJuegos - 22-12-2026
+     * @private
+     */
+    private blockPVPEarly(): void {
+        beforeEventsSimplified.onEntityHurt((args) => {
+            const { hurtEntity, damageSource: source } = args;
+            const { damagingEntity: sourceEntity } = source;
+
+            if ((hurtEntity instanceof mc.Player) && (sourceEntity instanceof mc.Player)) {
+                args.cancel = true;
             }
         });
     }

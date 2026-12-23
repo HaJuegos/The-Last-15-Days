@@ -4,8 +4,18 @@ import { fileURLToPath } from "node:url";
 
 import { MetadataGeneratorManager } from "../../utils/MetadataGenerator";
 
+/**
+ * Variable que cachea el ultimo commit obtenido del repositorio de forma general.
+ * @type {(string | null)}
+ * @author HaJuegos - 22-12-2026
+ */
 let lastCommit: string | null = null;
 
+/**
+ * Funcion auxiliar que obtiene por medio de NodeJS el ultimo commit realizado en el repositorio como marca de agua.
+ * @returns {string} Devuelve el ID del commit relacionado en concreto.
+ * @author HaJuegos - 22-12-2026
+ */
 function getCommit(): string {
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -300,6 +310,7 @@ export const TextsDef = new MetadataGeneratorManager([
                 "ui.custom_command.desc.tp_spectator": "Comando que permite teletransportarte a un jugador, en modo espectador sin operador.",
                 "ui.custom_command.desc.change_royerbot_fight": "Comando que permite alternar y modificar características de la pelea del RoyerBot del Día 10.",
                 "ui.custom_command.desc.statistics": "Comando que te enseña todas las estadísticas del add-on y el total del add-on completado.",
+                "ui.custom_command.desc.summon_fakes": "Comando que genera una cantidad de jugadores falsos para depuracion personalizada.",
 
                 "ui.form_statistics.title": "§7§oEstadísticas del Add-on§r",
                 "ui.form_statistics.subtitle": "§7§oAquí verás todo lo que llevas completado del add-on. ¿Lograrás llegar al %1?§r",
@@ -392,6 +403,7 @@ export const TextsDef = new MetadataGeneratorManager([
                 "ui.custom_command.desc.tp_spectator": "Command that allows you to teleport to a player in spectator mode without an operator.",
                 "ui.custom_command.desc.change_royerbot_fight": "Command that allows you to toggle and modify the combat characteristics of the Day 10 RoyerBot.",
                 "ui.custom_command.desc.statistics": "Command that shows you all the add-on's statistics and the total progress made in the add-on.",
+                "ui.custom_command.desc.summon_fakes": "Command that generates a number of fake players for custom debugging.",
 
                 "ui.form_statistics.title": "§7§oAdd-on Stats§r",
                 "ui.form_statistics.subtitle": "§7§oHere's your overall progress in the add-on. Will you manage to hit %1?§r",
@@ -526,6 +538,8 @@ export const TextsDef = new MetadataGeneratorManager([
                 "chat.system.change_feature_fight.error.no_valid_entity": "§c>> Esta entidad no está permitida para cambiar; elige otra válida.",
                 "chat.system.change_feature_fight.mob_change": "§7>> La característica %1 fue cambiada por el mob %2 correctamente. ",
 
+                "chat.system.spawn_fakes.success": "§7>> Se han generado %1 jugadores falsos con el nombre \"%2\". ",
+
                 "chat.system.no_mele_brute": "§4§l>> Este mob no puede ser atacado a melee. ¡Usa explosiones en su lugar!",
 
                 "chat.system.death.how_to_use_tp": "§5§l>> ¡Has muerto! Pero no fuiste baneado del servidor debido a que un administrador desactivó esa opción. Usa el comando /tpspectator <nombre> para teletransportarte a un jugador.",
@@ -650,6 +664,8 @@ export const TextsDef = new MetadataGeneratorManager([
                 "chat.system.change_feature_fight.error.missing_entity": "§c>> The entity to be changed is required if you want to modify which mob spawns at EnderCrystals.",
                 "chat.system.change_feature_fight.error.no_valid_entity": "§c>> This entity cannot be changed; please select a valid one.",
                 "chat.system.change_feature_fight.mob_change": "§7>> Feature %1 was successfully changed to mob %2.",
+
+                "chat.system.spawn_fakes.success": "§7>> %1 fake players with the name \"%2\" have been generated.",
 
                 "chat.system.no_mele_brute": "§4§l>> This mob cannot be attacked in melee. Use explosions instead!",
 

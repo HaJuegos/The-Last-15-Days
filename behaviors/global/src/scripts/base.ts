@@ -62,7 +62,7 @@ export class TL15DBaseManager {
         [mc.GameRule.DoWeatherCycle]: true,
         [mc.GameRule.KeepInventory]: true,
         [mc.GameRule.PlayersSleepingPercentage]: 9999,
-        [mc.GameRule.Pvp]: false,
+        [mc.GameRule.Pvp]: true,
         [mc.GameRule.RandomTickSpeed]: 2,
         [mc.GameRule.RecipesUnlock]: true,
         [mc.GameRule.SendCommandFeedback]: false,

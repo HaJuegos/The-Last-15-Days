@@ -134,7 +134,7 @@ armorTriggers.push(
 
 armorEvents["ha:has_full_cautious_armor"] = {
     queueCommand: {
-        command: ["effect @s health_boost 12 6 true"]
+        command: ["effect @s health_boost 12 9 true"]
     }
 };
 
