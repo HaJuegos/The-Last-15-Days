@@ -66,7 +66,7 @@ export class TL15DBaseManager {
         [mc.GameRule.RandomTickSpeed]: 2,
         [mc.GameRule.RecipesUnlock]: true,
         [mc.GameRule.SendCommandFeedback]: false,
-        [mc.GameRule.ShowBorderEffect]: true,
+        [mc.GameRule.ShowBorderEffect]: false,
         [mc.GameRule.ShowCoordinates]: true,
         [mc.GameRule.ShowDaysPlayed]: true,
         [mc.GameRule.ShowRecipeMessages]: true,

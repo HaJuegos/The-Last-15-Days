@@ -208,6 +208,8 @@ class BlocksCustomComponentsManager {
                 const blockLocation = block.location;
 
                 dime.spawnParticle('ha:dynamite_dust', { x: blockLocation.x + 0.5, y: blockLocation.y + 0.65, z: blockLocation.z + 0.5 });
+            } else {
+                worldToolsSimplified.stopLoop(loopID);
             }
         }, worldToolsSimplified.convertSecondsToTicks(0.25));
 

@@ -4,6 +4,19 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #15 Cambio] - 2026-12-23
+
+### Lista de Cambios
+
+- El Armorer Piglin no se spawneaba en el mundo.
+- El daño por temperatura se podía salvar con efectos de pociones.
+- Se arregló un bug de inconsistencias con la hitbox de la dinamita.
+- El magmacopter del día 5 ignoraba las leyes de la física.
+- Un bucle constante de scripts daba mucho lag.
+- Un bucle constante de propiedades perdidas daba muchos logs.
+- Se nerfea la regeneración del wither boss.
+- Se eliminan archivos no relacionados con el add-on.
+
 ## [0.0.13-beta - #14 Cambio] - 2026-12-23
 
 ### Lista de Cambios

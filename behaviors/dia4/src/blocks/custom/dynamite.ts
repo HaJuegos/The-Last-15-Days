@@ -102,8 +102,8 @@ export const DynamiteBlock = createBPBlock({
         }),
         new BPBlockComponents.SetCollisionBox([
             {
-                min: [-1.1, 0, -1.1],
-                max: [2.2, 8, 2.2]
+                min: [6.9, 0, 6.9],
+                max: [9.1, 8, 9.1]
             }
         ]),
         new BPBlockComponents.SetSelectionBox({

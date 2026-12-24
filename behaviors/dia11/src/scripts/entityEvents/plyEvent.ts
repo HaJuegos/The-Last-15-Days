@@ -537,7 +537,7 @@ class PlyEventsManager {
                             }
                         }
 
-                        if (!isRunning) {
+                        if (!isRunning || !ply.isValid) {
                             worldToolsSimplified.stopLoop(loopID);
                         }
                     }, worldToolsSimplified.convertSecondsToTicks(1));

@@ -6,7 +6,7 @@ export const MagmaCubeEntity = BPEntityTemplates.MagmaCubeTemplate({
             type: "bool",
             default: false,
             clientSync: true
-        },
+        }
     },
     componentsGroups: {
         "minecraft:slime_aggressive": {
@@ -159,7 +159,7 @@ export const MagmaCubeEntity = BPEntityTemplates.MagmaCubeTemplate({
                     canWalkInLava: true,
                 }),
                 new BPEntityComponents.SetPhysics({
-                    hasCollision: false,
+                    hasCollision: true,
                     hasGravity: false,
                 })
             ],
@@ -293,7 +293,7 @@ export const MagmaCubeEntity = BPEntityTemplates.MagmaCubeTemplate({
             },
             "ha:set_initial_data": {
                 setProperty: {
-                    "ha:set_initial_data": true
+                    "ha:has_init_data": true
                 },
                 add: {
                     componentGroups: [

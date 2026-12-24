@@ -215,7 +215,8 @@ export const WitherBossEntity = BPEntityTemplates.WitherTemplate({
                                 weight: 1,
                                 queueCommand: {
                                     command: [
-                                        "particle ha:spirit_red_attack ~~1~"
+                                        "particle ha:spirit_red_attack ~~1~",
+                                        "effect @s instant_damage 10 0 true"
                                     ]
                                 },
                                 add: {

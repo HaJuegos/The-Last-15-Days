@@ -155,25 +155,33 @@ class PlyEventsManager {
                     return ply.getProperty(prop) as string | boolean;
                 });
 
+                const isSurvival = (() => {
+                    return ply.getGameMode() == (mc.GameMode.Survival || mc.GameMode.Adventure);
+                });
+
                 const loopID = worldToolsSimplified.setLoop(() => {
                     const damageType = getActualProperty('ha:damage_biome') as string;
                     const isRunning = getActualProperty('ha:start_damage_biome') as boolean;
 
                     if (damageType == "cold") {
                         if (ply.isValid) {
-                            ply.applyDamage(1, { cause: mc.EntityDamageCause.freezing });
+                            const damaged = ply.applyDamage(2, { cause: mc.EntityDamageCause.freezing });
+
+                            if (!damaged) {
+                                ply.applyDamage(1, { cause: mc.EntityDamageCause.override });
+                            }
                         }
                     } else if (damageType == "warm") {
                         if (ply.isValid) {
-                            const applyDamage = ply.setOnFire(3, true);
+                            const damaged = ply.applyDamage(2, { cause: mc.EntityDamageCause.fireTick });
 
-                            if (!applyDamage) {
+                            if (!damaged) {
                                 ply.applyDamage(1, { cause: mc.EntityDamageCause.override });
                             }
                         }
                     }
 
-                    if (!isRunning) {
+                    if (!isRunning || !ply.isValid || !isSurvival) {
                         worldToolsSimplified.stopLoop(loopID);
                     }
                 }, worldToolsSimplified.convertSecondsToTicks(1));

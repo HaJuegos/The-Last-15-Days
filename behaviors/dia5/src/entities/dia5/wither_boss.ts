@@ -78,17 +78,6 @@ export const WitherBossEntity = BPEntityTemplates.WitherTemplate({
             ],
 
             "ha:red_spirit_stuff": [
-                new BPEntityComponents.SetSpellEffects({
-                    addEffects: [
-                        {
-                            effect: "instant_damage",
-                            duration: 1,
-                            ambient: false,
-                            amplifier: 1,
-                            visible: false
-                        }
-                    ]
-                }),
                 new BPEntityComponents.SetVariant({
                     value: 1
                 }),
@@ -215,7 +204,8 @@ export const WitherBossEntity = BPEntityTemplates.WitherTemplate({
                                 weight: 1,
                                 queueCommand: {
                                     command: [
-                                        "particle ha:spirit_red_attack ~~1~"
+                                        "particle ha:spirit_red_attack ~~1~",
+                                        "effect @s instant_damage 10 0 true"
                                     ]
                                 },
                                 add: {

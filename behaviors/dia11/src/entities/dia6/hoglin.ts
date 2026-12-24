@@ -244,17 +244,17 @@ export const HoglinEntity = BPEntityTemplates.HoglinTemplate({
 
             "minecraft:entity_spawned": {
                 setProperty: {
-                    "ha:new_hoglin": true
+                    "ha:is_new_ver": true
                 }
             },
             "minecraft:entity_born": {
                 setProperty: {
-                    "ha:new_hoglin": true
+                    "ha:is_new_ver": true
                 }
             },
             "minecraft:ageable_grow_up": {
                 setProperty: {
-                    "ha:new_hoglin": true
+                    "ha:is_new_ver": true
                 }
             }
         }
