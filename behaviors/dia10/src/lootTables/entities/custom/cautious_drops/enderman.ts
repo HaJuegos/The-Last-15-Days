@@ -5,11 +5,12 @@ export const EndermanArmorDrop = BPLootTableTemplates.Entities.EndermanTemplate(
         pools: [
             {
                 rolls: 1,
+
                 conditions: [
                     {
                         condition: "random_chance_with_looting",
-                        chance: 0.05,
-                        lootingMultiplier: 0.1
+                        chance: 0.1,
+                        lootingMultiplier: 0.02
                     }
                 ],
                 entries: [

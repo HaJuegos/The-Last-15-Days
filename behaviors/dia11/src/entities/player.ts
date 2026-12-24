@@ -73,7 +73,7 @@ debuffsLvls.forEach(lvl => {
 const cautiousArmor: { id: string, domain: Parameters<typeof EntityFilters.hasEquipment>[1], onEquip?: string, onOffEquip?: string; }[] = [
     { id: "helmet", domain: "head" },
     { id: "chestplate", domain: "torso", onEquip: "resistance 12 3", onOffEquip: "weakness 12 1" },
-    { id: "leggings", domain: "leg", onEquip: "haste 12 2", onOffEquip: "mining_fatigue 12 0" },
+    { id: "leggings", domain: "leg", onEquip: "haste 12 2", onOffEquip: "mining_fatigue 12 2" },
     { id: "boots", domain: "feet", onEquip: "speed 12 1", onOffEquip: "slowness 12 1" }
 ] as const;
 

@@ -244,7 +244,7 @@ export const MagmaCubeEntity = BPEntityTemplates.MagmaCubeTemplate({
                             EntityFilters.isFamily('irongolem', 'other'),
                             EntityFilters.isFamily('snowgolem', 'other'),
                         ),
-                        maxDist: 40
+                        maxDist: 15
                     }
                 ]
             }),

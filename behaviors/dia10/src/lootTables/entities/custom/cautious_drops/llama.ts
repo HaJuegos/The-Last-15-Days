@@ -8,8 +8,8 @@ export const LlamaArmorDrop = BPLootTableTemplates.Entities.LlamaTemplate({
                 conditions: [
                     {
                         condition: "random_chance_with_looting",
-                        chance: 0.1,
-                        lootingMultiplier: 0.1
+                        chance: 0.4,
+                        lootingMultiplier: 0.05
                     }
                 ],
                 entries: [

@@ -68,8 +68,8 @@ export const LlamaEntity = BPEntityTemplates.LlamaTemplate({
             new BPEntityComponents.SetBehaviorRangedAttack({
                 priority: 0,
                 attackInterval: {
-                    min: 1,
-                    max: 2
+                    min: 3,
+                    max: 3
                 },
                 attackRange: {
                     min: 0,
@@ -214,8 +214,8 @@ export const LlamaTraderEntity = BPEntityTemplates.TraderLlamaTemplate({
             new BPEntityComponents.SetBehaviorRangedAttack({
                 priority: 0,
                 attackInterval: {
-                    min: 1,
-                    max: 2
+                    min: 3,
+                    max: 3
                 },
                 attackRange: {
                     min: 0,

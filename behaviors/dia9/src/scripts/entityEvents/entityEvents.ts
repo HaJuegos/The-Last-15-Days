@@ -9,6 +9,22 @@ import { afterEventsSimplified, beforeEventsSimplified, customEventsManager, wor
  */
 class EntityEventsManager {
     /**
+     * Variable general que contiene los offsets generales de la slime pearl a teletransportarse.
+     * @type {{ [x: number]: {}; }}
+     * @author HaJuegos - 24-12-2026
+     * @readonly
+     * @private
+     */
+    private readonly offSetsSlimePearl = {
+        [mc.Direction.Up]: [0, 1, 0],
+        [mc.Direction.Down]: [0, -2, 0],
+        [mc.Direction.North]: [0, 0, -1],
+        [mc.Direction.South]: [0, 0, 1],
+        [mc.Direction.East]: [1, 0, 0],
+        [mc.Direction.West]: [-1, 0, 0]
+    };
+
+    /**
      * Eventos iniciales de la clase cuando es llamada o inicializada.
      * @constructor
      */
@@ -142,67 +158,59 @@ class EntityEventsManager {
         });
 
         afterEventsSimplified.onProjectileHitEntity((args) => {
-            const sourceEntity = args.source;
-            const hitEntity = args.getEntityHit().entity;
-            const projectile = args.projectile;
+            try {
+                const { source, projectile } = args;
+                const target = args.getEntityHit()?.entity;
 
-            if (hitEntity && sourceEntity) {
-                switch (sourceEntity.typeId) {
-                    case vanilla.MinecraftEntityTypes.Parched: {
-                        hitEntity.addEffect('weakness', worldToolsSimplified.convertSecondsToTicks(30), { amplifier: 3, showParticles: true });
-                    } break;
-                    case vanilla.MinecraftEntityTypes.Bogged: {
-                        hitEntity.addEffect('poison', worldToolsSimplified.convertSecondsToTicks(30), { amplifier: 3, showParticles: true });
-                    } break;
-                    case vanilla.MinecraftEntityTypes.Stray: {
-                        hitEntity.addEffect('slowness', worldToolsSimplified.convertSecondsToTicks(30), { amplifier: 3, showParticles: true });
-                    } break;
+                if (!source || !target?.isValid) return;
+
+                const arrowEffcs: Record<string, string> = {
+                    [vanilla.MinecraftEntityTypes.Parched]: 'weakness',
+                    [vanilla.MinecraftEntityTypes.Bogged]: 'poison',
+                    [vanilla.MinecraftEntityTypes.Stray]: 'slowness'
+                };
+
+                const effect = arrowEffcs[source.typeId];
+
+                if (effect) {
+                    target.addEffect(effect, worldToolsSimplified.convertSecondsToTicks(30), { amplifier: 3, showParticles: true });
                 }
-            }
 
-            if (projectile.typeId == 'ha:slime_pearl' && sourceEntity && hitEntity) {
-                if (!sourceEntity.isValid || !hitEntity.isValid) return;
+                if (!source.isValid || !projectile?.isValid || projectile.typeId !== 'ha:slime_pearl') return;
 
-                const coords = hitEntity.location;
-                const dime = hitEntity.dimension;
+                const location = target.location;
+                const dimension = target.dimension;
 
-                sourceEntity.tryTeleport(coords, { dimension: dime });
                 projectile.remove();
-                sourceEntity.runCommand(`playsound ui.slime_pearl.hit @a ${coords.x} ${coords.y} ${coords.z}`);
-            }
+
+                if (source.tryTeleport(location, { dimension })) {
+                    dimension.playSound('ui.slime_pearl.hit', location);
+                }
+            } catch { }
         });
 
         afterEventsSimplified.onProjectileHitBlock((args) => {
-            const sourceEntity = args.source;
-            const hitInfo = args.getBlockHit();
-            const projectile = args.projectile;
+            try {
+                const { source, projectile } = args;
 
-            if (projectile.typeId == 'ha:slime_pearl' && sourceEntity && hitInfo) {
-                const hitBlock = args.getBlockHit().block;
+                if (!projectile?.isValid || projectile.typeId != 'ha:slime_pearl') return;
 
-                if (!sourceEntity.isValid || !hitBlock.isValid) return;
+                if (!source?.isValid) {
+                    return projectile.remove();
+                };
 
-                const dime = hitBlock.dimension;
-                const face = hitInfo.face;
+                const hit = args.getBlockHit();
+                const { x, y, z } = hit.block.location;
+                const [dx, dy, dz] = this.offSetsSlimePearl[hit.face];
+                const location = { x: x + 0.5 + dx, y: y + dy, z: z + 0.5 + dz };
+                const dimension = hit.block.dimension;
 
-                let { x, y, z } = hitBlock.location;
-
-                x += 0.5;
-                z += 0.5;
-
-                switch (face) {
-                    case mc.Direction.Up: y += 1.0; break;
-                    case mc.Direction.Down: y -= 2.0; break;
-                    case mc.Direction.North: z -= 1.0; break;
-                    case mc.Direction.South: z += 1.0; break;
-                    case mc.Direction.East: x += 1.0; break;
-                    case mc.Direction.West: x -= 1.0; break;
-                }
-
-                sourceEntity.tryTeleport({ x, y, z }, { dimension: dime });
                 projectile.remove();
-                sourceEntity.runCommand(`playsound ui.slime_pearl.hit @a ${x} ${y} ${z}`);
-            }
+
+                if (source.tryTeleport(location, { dimension })) {
+                    dimension.playSound('ui.slime_pearl.hit', location);
+                }
+            } catch { }
         });
 
         beforeEventsSimplified.onInteractEntity((args) => {

@@ -304,12 +304,29 @@ class PlyEventsManager {
      * @private
      */
     private itemsSystem(): void {
+        /**
+         * Lista de items a obtener para la reliquia.
+         * @type {Record<string, string>}
+         * @author HaJuegos - 24-12-2026
+         */
         const infernalItems: Record<string, string> = {
             'ha:infernal_gem_blaze': 'hasBlaze',
             'ha:infernal_gem_piglin': 'hasPiglin',
             'ha:infernal_gem_magma': 'hasMagma',
             'ha:soul_fire': 'hasGhast',
             'ha:infernal_crown_empty': 'hasWither'
+        };
+
+        /**
+         * Todos los items de la armadura cautelosa a conseguir.
+         * @type {Record<string, string>}
+         * @author HaJuegos - 07-06-2026
+         */
+        const cautiousItems: Record<string, string> = {
+            'ha:cautious_helmet': 'hasCHelmet',
+            'ha:cautious_chestplate': 'hasCChestplate',
+            'ha:cautious_leggings': 'hasCLeggings',
+            'ha:cautious_boots': 'hasCBoots'
         };
 
         beforeEventsSimplified.onUseItem((args) => {
@@ -352,41 +369,63 @@ class PlyEventsManager {
 
         afterEventsSimplified.onPlyInvChange((args) => {
             const { player: ply, itemStack: item } = args;
-            const hasInfernalItem = Object.entries(infernalItems).find(([id]) => id == item?.typeId);
 
-            if (hasInfernalItem && !ply.hasTag(hasInfernalItem[1])) {
-                const score = worldToolsSimplified.changeScoreInObj(ply, 'infernalCount', 'add', 1);
+            if (item) {
+                const id = item.typeId;
 
-                ply.addTag(hasInfernalItem[1]);
+                this.newTotalItemGet(ply, id, (infernalItems as Record<string, string>)[id], 'infernalCount', 'chat.system.get_infernal_item');
+                this.newTotalItemGet(ply, id, (cautiousItems as Record<string, string>)[id], 'cautiousCount', 'chat.system.get_cautious_item');
+            }
+
+            if (!customEventsManager.plyHasItems(ply, 'ha:infernal_crown', true)) {
+                ply.removeTag('crownInInv');
+                return;
+            }
+
+            if (!ply.hasTag('hasCrown')) {
+                ply.addTag('hasCrown');
 
                 worldToolsSimplified.sendMessageGlobal({
                     rawtext: [{
-                        translate: 'chat.system.get_infernal_item', with: {
-                            rawtext: [
-                                { text: `${ply.name}` },
-                                { translate: `item.${item?.typeId}.name` },
-                                { text: `${score}` }
-                            ]
-                        }
+                        translate: 'chat.system.get_infernal_crown',
+                        with: { rawtext: [{ text: ply.name }, { translate: 'item.ha:infernal_crown.name' }] }
                     }]
                 });
 
-                ply.runCommand(`execute as @a at @s run playsound random.orb @s ~~~ 1 0.85`);
+                ply.runCommand(`execute as @a at @s run playsound mob.guardian.death @s ~~~ 1 0.85`);
             }
 
-            if (customEventsManager.plyHasItems(ply, 'ha:infernal_crown', true)) {
-                if (!ply.hasTag('hasCrown')) {
-                    ply.addTag('hasCrown');
-                    worldToolsSimplified.sendMessageGlobal({ rawtext: [{ translate: 'chat.system.get_infernal_crown', with: { rawtext: [{ text: `${ply.name}` }, { translate: `item.ha:infernal_crown.name` }] } }] });
-                    ply.runCommand(`execute as @a at @s run playsound mob.guardian.death`);
-                }
-
-                ply.addTag('crownInInv');
-            } else {
-                ply.removeTag('crownInInv');
-            }
+            ply.addTag('crownInInv');
         });
     }
+
+    /**
+     * Metodo privado auxiliar que controla la logica de registro de un nuevo item total obtenido.
+     * @param {mc.Player} ply Jugador en cuestion a considerar.
+     * @param {string} itemId ID del item a considerar.
+     * @param {(string | undefined)} tag (Opcional) Tag a adicionar en concreto.
+     * @param {string} objective Scoreboard a considerar para el total nuevo.
+     * @param {string} message Mensaje de obtencion del item en concreto.
+     * @returns {void}
+     * @author HaJuegos - 24-12-2026
+     * @private
+     */
+    private newTotalItemGet = (ply: mc.Player, itemId: string, tag: string | undefined, objective: string, message: string) => {
+        if (!tag || ply.hasTag(tag)) return;
+
+        const score = worldToolsSimplified.changeScoreInObj(ply, objective, 'add', 1);
+
+        ply.addTag(tag);
+
+        worldToolsSimplified.sendMessageGlobal({
+            rawtext: [{
+                translate: message,
+                with: { rawtext: [{ text: ply.name }, { translate: `item.${itemId}.name` }, { text: `${score}` }] }
+            }]
+        });
+
+        ply.runCommand(`execute as @a at @s run playsound random.orb @s ~~~ 1 0.85`);
+    };
 
     /**
      * Metodo auxiliar que contiene los eventos estaticos por medio de scriptevents de jugadores.

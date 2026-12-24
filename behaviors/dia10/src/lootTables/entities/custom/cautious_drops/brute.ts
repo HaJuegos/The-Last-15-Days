@@ -8,7 +8,7 @@ export const BruteArmorDrop = createBPLootTable({
             conditions: [
                 {
                     condition: "random_chance",
-                    chance: 0.35
+                    chance: 0.3
                 }
             ],
             entries: [

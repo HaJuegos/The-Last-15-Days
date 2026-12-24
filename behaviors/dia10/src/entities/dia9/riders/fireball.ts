@@ -50,6 +50,7 @@ export const FireballEntity = BPEntityTemplates.FireballTemplate({
                     stopOnHurt: true,
                     uncertaintyBase: 2,
                     uncertaintyMultiplier: 1,
+                    isolatedPhysics: false,
                 })
             ],
             "ha:skeleton_explode": [

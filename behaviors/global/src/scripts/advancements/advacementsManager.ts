@@ -79,6 +79,7 @@ class AdvancementManager extends TL15DBaseManager {
         { textAdv: 'advacement.wax_off', tagAdv: 'advWax', items: [], isRare: false, isAction: true }, // 49
         { textAdv: 'advacement.axolotl', tagAdv: 'advAxolotl', items: vanilla.MinecraftItemTypes.AxolotlBucket, isRare: false }, // 50
         { textAdv: 'advacement.all_frogs', tagAdv: 'advAllFrogs', items: [vanilla.MinecraftItemTypes.OchreFroglight, vanilla.MinecraftItemTypes.VerdantFroglight, vanilla.MinecraftItemTypes.PearlescentFroglight], isRare: true, allItemsRequired: true }, // 51
+
         { textAdv: 'advacement.infernal_crown', tagAdv: 'advInfernalCrown', items: 'ha:infernal_crown', isRare: true, allItemsRequired: true, isCustom: true }, // 52
         { textAdv: 'advacement.hoglin_tusk', tagAdv: 'advHoglinTusk', items: 'ha:hoglin_fang', isRare: true, allItemsRequired: true, isCustom: true }, // 53
         { textAdv: 'advacement.cautious_armor', tagAdv: 'advCautiousArmor', items: ['ha:cautious_helmet', 'ha:cautious_chestplate', 'ha:cautious_leggings', 'ha:cautious_boots'], isRare: true, allItemsRequired: true }, // 54
@@ -88,6 +89,9 @@ class AdvancementManager extends TL15DBaseManager {
         { textAdv: 'advacement.royer', tagAdv: 'advRoyer', items: [], isRare: false, isAction: true, isCustom: true }, // 58
         { textAdv: 'advacement.convex', tagAdv: 'advConvex', items: [], isRare: true, isAction: true, isCustom: true }, // 59
         { textAdv: 'advacement.riding_llama', tagAdv: 'advLlama', items: [], isRare: false, isAction: true, isCustom: true }, // 60
+
+        { textAdv: 'advacement.eye_spy', tagAdv: 'advEyeSpy', items: [], isRare: false, isAction: true }, // 61
+        { textAdv: 'advacement.fortress', tagAdv: 'advFortress', items: [], isRare: false, isAction: true }, // 62
     ];
 
     /**
@@ -209,6 +213,15 @@ class AdvancementManager extends TL15DBaseManager {
      * @private
      */
     private actionAdvancements(): void {
+        /**
+         * Logros que se dan por estar en una estructura.
+         * @author HaJuegos - 24-12-2026
+         */
+        const structureAdvs = [
+            { structure: vanilla.MinecraftFeatureTypes.Stronghold, id: 61, tag: 'advEyeSpy' },
+            { structure: vanilla.MinecraftFeatureTypes.Fortress, id: 62, tag: 'advFortress' }
+        ];
+
         afterEventsSimplified.onPlayerSpawns((args) => {
             const sourcePly = args.player;
             const firstSpawn = args.initialSpawn;
@@ -312,10 +325,8 @@ class AdvancementManager extends TL15DBaseManager {
             const isPlySource = sourceEntity instanceof mc.Player;
             const isArrow = projectile.typeId == vanilla.MinecraftEntityTypes.Arrow;
 
-            if (isArrow && hitEntity instanceof mc.Player && sourceEntity?.id != hitEntity.id) {
-                if (hitEntity.isSneaking && customEventsManager.plyHasItems(hitEntity, vanilla.MinecraftItemTypes.Shield)) {
-                    this.executeAdvan(hitEntity, 6);
-                }
+            if (hitEntity instanceof mc.Player && sourceEntity && sourceEntity.id !== hitEntity.id && this.isBlockingWithShield(hitEntity, sourceEntity)) {
+                this.executeAdvan(hitEntity, 6);
             }
 
             if (!isPlySource) return;
@@ -502,6 +513,26 @@ class AdvancementManager extends TL15DBaseManager {
 
             }
         });
+
+        worldToolsSimplified.setLoop(() => {
+            for (const ply of worldToolsSimplified.getAllPlysGlobal() ?? []) {
+                if (!ply.isValid || !ply) continue;
+
+                const pending = structureAdvs.filter(({ tag }) => !ply.hasTag(tag));
+
+                if (!pending.length) continue;
+
+                try {
+                    const structures: string[] = ply.dimension.getGeneratedStructures(ply.location);
+
+                    for (const { structure, id } of pending) {
+                        if (structures.includes(structure)) {
+                            this.executeAdvan(ply, id);
+                        };
+                    }
+                } catch { }
+            }
+        }, worldToolsSimplified.convertSecondsToTicks(1));
     }
 
     /**
@@ -556,6 +587,29 @@ class AdvancementManager extends TL15DBaseManager {
         const dz = coords2.z - coords1.z;
 
         return Math.sqrt(dx * dx + dy * dy + dz * dz);
+    }
+
+    /**
+     * Metodo auxiliar que detecta si el jugador esta usando un escudo.
+     * @param {mc.Player} ply Jugador en concreto a considerar. 
+     * @param {mc.Entity} attacker Atacante o mob en cuestion a considerar.
+     * @returns {boolean} Devuelve true si realmente esta usando el escudo, false si no.
+     * @author HaJuegos - 24-12-2026
+     * @private
+     */
+    private isBlockingWithShield(ply: mc.Player, attacker: mc.Entity): boolean {
+        const equip = ply.getComponent(mc.EntityComponentTypes.Equippable);
+        const hasShield = [mc.EquipmentSlot.Mainhand, mc.EquipmentSlot.Offhand].some((slot) => equip?.getEquipment(slot)?.typeId == vanilla.MinecraftItemTypes.Shield);
+
+        if (!ply.isSneaking || !hasShield || !attacker.isValid) {
+            return false;
+        };
+
+        const view = ply.getViewDirection();
+        const dx = attacker.location.x - ply.location.x;
+        const dz = attacker.location.z - ply.location.z;
+
+        return view.x * dx + view.z * dz > 0;
     }
 }
 

@@ -112,8 +112,8 @@ export const WitherSkeletonEntity = BPEntityTemplates.WitherSkeletonTemplate({
                 priority: 0,
                 speedMultiplier: 1.25,
                 attackInterval: {
-                    min: 1.05,
-                    max: 1.65,
+                    min: 3,
+                    max: 3,
                 },
                 attackRange: {
                     min: 0,

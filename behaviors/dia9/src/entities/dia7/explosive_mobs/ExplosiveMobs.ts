@@ -402,7 +402,14 @@ const listOfMobs: Record<string, MobConfigTypes> = {
     },
     ZombieHorse: {
         templateEntity: BPEntityTemplates.ZombieHorseTemplate,
-        excludeExplosive: true
+        excludeExplosive: true,
+        extraData: {
+            remove: {
+                components: [
+                    "minecraft:burns_in_daylight"
+                ]
+            }
+        }
     },
     SkeletonHorse: {
         templateEntity: BPEntityTemplates.SkeletonHorseTemplate,

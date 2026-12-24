@@ -779,7 +779,9 @@ export const TextsDef = new MetadataGeneratorManager([
                 "advacement.ha": "¡Hey, es HaJuegos!",
                 "advacement.royer": "¡Pero si es BigRoyer!",
                 "advacement.convex": "Sorprendentemente, ¡ha llegado Convex!",
-                "advacement.riding_llama": "Domando a la bestia"
+                "advacement.riding_llama": "Domando a la bestia",
+                "advacement.eye_spy": "Ojo espía",
+                "advacement.fortress": "Una fortaleza terrible",
             },
             english: {
                 "chat.advan.normal_base": "%1 has made the advancement §a[%2]§r",
@@ -845,7 +847,9 @@ export const TextsDef = new MetadataGeneratorManager([
                 "advacement.ha": "Hey, it's HaJuegos!",
                 "advacement.royer": "Look who it is, BigRoyer!",
                 "advacement.convex": "Shockingly, Convex has arrived!",
-                "advacement.riding_llama": "Taming the Beast"
+                "advacement.riding_llama": "Taming the Beast",
+                "advacement.eye_spy": "Eye Spy",
+                "advacement.fortress": "A Terrible Fortress",
             }
         }
     }

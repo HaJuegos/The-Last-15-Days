@@ -393,7 +393,7 @@ export const PiglinBruteEntity = BPEntityTemplates.PiglinBruteTemplate({
                 new BPEntityComponents.SetBehaviorMeleeAttack({
                     priority: 0,
                     canSpreadOnFire: true,
-                    cooldownTime: 0.65,
+                    cooldownTime: 2,
                     meleeFov: 360,
                     reachMultiplier: 5,
                     trackTarget: true,
@@ -587,8 +587,8 @@ export const PiglinBruteEntity = BPEntityTemplates.PiglinBruteTemplate({
                     targetInSightTime: 0.1,
                     inRangeMovementMode: "follow_target",
                     attackInterval: {
-                        min: 0.35,
-                        max: 1
+                        min: 1.95,
+                        max: 2.35
                     },
                     attackRange: {
                         min: 0,
@@ -626,16 +626,26 @@ export const PiglinBruteEntity = BPEntityTemplates.PiglinBruteTemplate({
                         {
                             priority: 0,
                             filters: EntityFilters.isFamily("player", "other"),
-                            maxDist: 100
+                            maxDist: 100,
+                            mustSee: true
                         },
                         {
                             priority: 1,
+                            filters: EntityFilters.allOf(
+                                EntityFilters.isFamily("player", "other"),
+                                EntityFilters.randomChance(89)
+                            ),
+                            maxDist: 100,
+                            mustSee: false
+                        },
+                        {
+                            priority: 2,
                             filters: EntityFilters.isFamily("player_ghost", "other"),
                             cooldown: 60,
                             maxDist: 100
                         },
                         {
-                            priority: 2,
+                            priority: 3,
                             filters: EntityFilters.allOf(
                                 EntityFilters.distanceToNearestPlayer(25, "self", ">="),
                                 EntityFilters.anyOf(

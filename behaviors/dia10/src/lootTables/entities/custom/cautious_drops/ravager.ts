@@ -8,7 +8,7 @@ export const RavagerArmorDrop = BPLootTableTemplates.Entities.RavagerTemplate({
                 conditions: [
                     {
                         condition: "random_chance_with_looting",
-                        chance: 0.35,
+                        chance: 0.5,
                         lootingMultiplier: 0.1
                     }
                 ],

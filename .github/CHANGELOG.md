@@ -4,6 +4,27 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #16 Cambio] - 2026-12-24
+
+### Lista de Cambios
+
+- Las llamas fueron nerfeadas y ahora lanzan con más tiempo su escupitajo.
+- Había errores de scripts que fueron solucionados y simplificados.
+- Había errores de parámetros de entidades solucionados y simplificados.
+- Los caballos zombis se quemaban por el sol.
+- Los esqueletos fueron nerfeados con sus proyectiles explosivos, haciendo que lo lanzaran más lento.
+- Cambió la probabilidad de dropeo de la armadura sneaky respecto a la llama y el ravager.
+- No había alertas cuando conseguías la armadura sneaky.
+- Había inconsistencias con el efecto de fatiga minera sin la armadura sneaky.
+- Ahora los Endermans no se enojarán en primera instancia contigo y tienen menos rango de detección.
+- Ahora los MagmaCubes tienen menos rango de deteccion.
+- Ahora los Brutes tienen un chance aleatorio de detectarte a través de bloques.
+- Se arregló un bug con el logro del escudo que te lo daba igualmente sin tener el escudo en mano.
+- Se nerfeó el tiempo de disparo de flechas del brute, haciéndolo más lento.
+- Se nerfeó el tiempo de melee normal con hacha del brute, haciéndolo más lento.
+- Se añaden dos nuevos logros: Ojo espía, y una terrible fortaleza.
+- El modulo de Utils del BP hacia falta en el repositorio.
+
 ## [0.0.13-beta - #15 Cambio] - 2026-12-23
 
 ### Lista de Cambios

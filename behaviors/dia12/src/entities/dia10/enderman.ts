@@ -116,7 +116,7 @@ export const EndermanEntity = BPEntityTemplates.EndermanTemplate({
             }),
             new BPEntityComponents.SetBehaviorNearestAttackableTarget({
                 priority: 2,
-                mustSee: false,
+                mustSee: true,
                 reselectTargets: true,
                 entityTypes: [
                     {
@@ -124,7 +124,7 @@ export const EndermanEntity = BPEntityTemplates.EndermanTemplate({
                             EntityFilters.isFamily('player', 'other'),
                             EntityFilters.hasEquipment('ha:cautious_helmet', 'head', 'other', 'not'),
                         ),
-                        maxDist: 40,
+                        maxDist: 20,
                         reevaluateDescription: true
                     },
                     {
@@ -133,7 +133,7 @@ export const EndermanEntity = BPEntityTemplates.EndermanTemplate({
                             EntityFilters.isFamily('snowgolem', 'other'),
                             EntityFilters.isFamily('endermite', 'other')
                         ),
-                        maxDist: 40
+                        maxDist: 20
                     }
                 ]
             }),
