@@ -15,11 +15,11 @@ export class CustomCmdsManager {
      * @author HaJuegos - 08-07-2026
      * @protected
      */
-    protected static listOfFastItems: string[] | vanilla.MinecraftItemTypes[] = [
+    protected static defaultFastItems: string[] | vanilla.MinecraftItemTypes[] = [
         vanilla.MinecraftItemTypes.TotemOfUndying,
         vanilla.MinecraftItemTypes.Shield,
-        'arrow',
-        'firework'
+        vanilla.MinecraftItemTypes.Arrow,
+        vanilla.MinecraftItemTypes.FireworkRocket
     ];
 
     /**
@@ -54,29 +54,8 @@ export class CustomCmdsManager {
             onRunCmd: (sourcePly, method: 'add' | 'replace', ...items: (mc.ItemType | undefined)[]) => {
                 worldToolsSimplified.setRun(() => {
                     const mapItems = items.filter(i => i != undefined).map(i => i!.id);
-                    const listOfItemsLocal = mc.world.getDynamicProperty('ha:fastitems_list') as string | undefined;
-
-                    let currentList: string[] = [];
-
-                    if (listOfItemsLocal) {
-                        try {
-                            currentList = JSON.parse(listOfItemsLocal);
-                        } catch (e) {
-                            currentList = [...CustomCmdsManager.listOfFastItems];
-                        }
-                    } else {
-                        currentList = [...CustomCmdsManager.listOfFastItems];
-                    }
-
-                    let newList: string[] = [];
-
-                    if (method == 'add') {
-                        newList = [... new Set([...currentList, ...mapItems])];
-                    } else if (method == 'replace') {
-                        newList = [... new Set([...mapItems])];
-                    }
-
-                    CustomCmdsManager.listOfFastItems = newList;
+                    const baseList = method == 'add' ? CustomCmdsManager.getFastItems() : [];
+                    const newList = [...new Set([...baseList, ...mapItems])];
 
                     mc.world.setDynamicProperty('ha:fastitems_list', JSON.stringify(newList));
 
@@ -93,6 +72,25 @@ export class CustomCmdsManager {
      */
     constructor () {
         this.registerCmds();
+    }
+
+    /**
+     * Metodo auxiliar publico que obtiene la lista por defecto de los fastitems.
+     * @returns {string[]} Devuelve la lista formateada completa.
+     * @author HaJuegos - 25-12-2026
+     * @protected
+     * @static
+     */
+    protected static getFastItems(): string[] {
+        try {
+            const saved = mc.world.getDynamicProperty('ha:fastitems_list') as string | undefined;
+
+            if (saved) {
+                return JSON.parse(saved);
+            };
+        } catch { }
+
+        return CustomCmdsManager.defaultFastItems;
     }
 
     /**

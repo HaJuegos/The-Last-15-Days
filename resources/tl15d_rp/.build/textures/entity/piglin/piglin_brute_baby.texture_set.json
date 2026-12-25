@@ -1,7 +1,0 @@
-{
-	"format_version": "1.16.100",
-	"minecraft:texture_set": {
-		"color": "piglin_brute_baby",
-		"metalness_emissive_roughness": "piglin_brute_baby_mer"
-	}
-}

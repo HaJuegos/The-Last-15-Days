@@ -1,7 +1,0 @@
-{
-	"format_version": "1.16.100",
-	"minecraft:texture_set": {
-		"color": "void_item",
-		"metalness_emissive_roughness": "void_item_mer"
-	}
-}

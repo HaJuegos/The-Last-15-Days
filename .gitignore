@@ -1,6 +1,14 @@
 manifest.json
 manifest.ts
+**/manifest.json
+**/manifest.ts
 
-behaviors/.build/
-behaviors/*/.build/
+**/.build/
+
+**/*.js
+**/scripts/*.js
+
 node_modules
+
+.DS_Store
+Thumbs.db
