@@ -1,0 +1,31 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.illusioner.clones": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "clonesAnims": "q.property('ha:is_minion')"
+                        }
+                    ]
+                },
+                "clonesAnims": {
+                    "animations": [
+                        "clone_idle"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.property('ha:is_minion')"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

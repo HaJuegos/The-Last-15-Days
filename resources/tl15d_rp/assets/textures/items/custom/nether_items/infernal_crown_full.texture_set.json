@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "infernal_crown_full",
+		"metalness_emissive_roughness": "infernal_crown_full_mer"
+	}
+}

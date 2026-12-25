@@ -1,0 +1,39 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ha:soul_fireball",
+            "materials": {
+                "default": "soul_ghast_brillant"
+            },
+            "geometry": {
+                "default": "geometry.soul_fireball"
+            },
+            "textures": {
+                "default": "textures/entity/soul_ghast/soul_fireball"
+            },
+            "animations": {
+                "loop": "animation.soul_fireball.loop",
+                "particle": "animation.soul_fireball.particle",
+                "scale": "animation.soul_fireball.scale"
+            },
+            "render_controllers": [
+                "controller.render.soul_fireball"
+            ],
+            "particle_effects": {
+                "loop": "ha:soul_fireball_particle_large"
+            },
+            "scripts": {
+                "animate": [
+                    "loop",
+                    "particle",
+                    "scale"
+                ]
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

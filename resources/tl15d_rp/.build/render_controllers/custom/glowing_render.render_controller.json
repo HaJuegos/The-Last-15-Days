@@ -1,0 +1,69 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.entity_glowing": {
+            "geometry": "Geometry.glowing",
+            "materials": [
+                {
+                    "*": "Material.glowing"
+                }
+            ],
+            "textures": [
+                "Texture.glowing"
+            ],
+            "ignore_lighting": true,
+            "on_fire_color": {
+                "r": "1.0",
+                "g": "1.0",
+                "b": "0.75",
+                "a": "0.55 + 0.55 * Math.pow(1.0 - Math.mod(q.life_time, 3) / 3, 0.5)"
+            },
+            "is_hurt_color": {
+                "r": "1.0",
+                "g": "1.0",
+                "b": "0.75",
+                "a": "0.55 + 0.55 * Math.pow(1.0 - Math.mod(q.life_time, 3) / 3, 0.5)"
+            },
+            "overlay_color": {
+                "r": "1.0",
+                "g": "1.0",
+                "b": "0.75",
+                "a": "0.55 + 0.55 * Math.pow(1.0 - Math.mod(q.life_time, 3) / 3, 0.5)"
+            }
+        },
+        "controller.render.entity_glowing.vex": {
+            "geometry": "Geometry.glowing",
+            "materials": [
+                {
+                    "*": "Material.glowing"
+                }
+            ],
+            "textures": [
+                "q.is_charging ? Texture.glowing_charged : Texture.glowing"
+            ],
+            "ignore_lighting": true,
+            "on_fire_color": {
+                "r": "1.0",
+                "g": "1.0",
+                "b": "0.75",
+                "a": "0.55 + 0.55 * Math.pow(1.0 - Math.mod(q.life_time, 3) / 3, 0.5)"
+            },
+            "is_hurt_color": {
+                "r": "1.0",
+                "g": "1.0",
+                "b": "0.75",
+                "a": "0.55 + 0.55 * Math.pow(1.0 - Math.mod(q.life_time, 3) / 3, 0.5)"
+            },
+            "overlay_color": {
+                "r": "1.0",
+                "g": "1.0",
+                "b": "0.75",
+                "a": "0.55 + 0.55 * Math.pow(1.0 - Math.mod(q.life_time, 3) / 3, 0.5)"
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

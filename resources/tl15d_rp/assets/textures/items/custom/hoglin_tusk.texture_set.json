@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "hoglin_tusk",
+		"metalness_emissive_roughness": "hoglin_tusk_mer"
+	}
+}

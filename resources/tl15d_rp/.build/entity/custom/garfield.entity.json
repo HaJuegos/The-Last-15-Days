@@ -1,0 +1,52 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ha:garfield",
+            "materials": {
+                "default": "cat"
+            },
+            "textures": {
+                "default": "textures/entity/cat/garfield/normal",
+                "angry": "textures/entity/cat/garfield/angry"
+            },
+            "geometry": {
+                "default": "geometry.cat_garfield",
+                "angry": "geometry.cat_supremacy_garfield"
+            },
+            "animations": {
+                "look_at_target_controller": "controller.animation.cat.look_at_target",
+                "move_controller": "controller.animation.cat.move",
+                "sneak": "animation.garfield.sneak",
+                "walk": "animation.garfield.walk",
+                "sprint": "animation.garfield.sprint",
+                "sit": "animation.garfield.sit",
+                "look_at_target": "animation.common.look_at_target",
+                "baby_transform": "animation.garfield.baby_transform",
+                "lie_down": "animation.garfield.lie_down",
+                "baby_lie_down": "animation.cat.baby_lie_down",
+                "baby_sit": "animation.cat.baby_sit",
+                "baby_walk": "animation.cat.baby_walk",
+                "baby_sprint": "animation.cat.baby_sprint",
+                "baby_sneak": "animation.cat.baby_sneak"
+            },
+            "render_controllers": [
+                "controller.render.garfield"
+            ],
+            "scripts": {
+                "scale": "q.is_baby ? (1 / 0.4) : 1.0",
+                "animate": [
+                    "look_at_target_controller",
+                    "move_controller"
+                ]
+            },
+            "spawn_egg": {
+                "texture": "spawn_egg_garfield"
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

@@ -1,0 +1,121 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.evoker.general": {
+            "initial_state": "default",
+            "states": {
+                "casting": {
+                    "animations": [
+                        "look_at_target",
+                        "casting",
+                        "controller_riding"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.is_casting"
+                        }
+                    ],
+                    "particle_effects": [
+                        {
+                            "effect": "spell",
+                            "locator": "left_hand"
+                        },
+                        {
+                            "effect": "spell",
+                            "locator": "right_hand"
+                        }
+                    ]
+                },
+                "celebrating": {
+                    "animations": [
+                        "celebrating",
+                        "controller_riding"
+                    ],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "default": "!q.is_celebrating"
+                        }
+                    ]
+                },
+                "default": {
+                    "animations": [
+                        "look_at_target",
+                        "general",
+                        "controller_riding"
+                    ],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "casting": "q.is_casting"
+                        },
+                        {
+                            "celebrating": "q.is_celebrating"
+                        },
+                        {
+                            "ranged": "q.facing_target_to_range_attack"
+                        }
+                    ]
+                },
+                "ranged": {
+                    "animations": [
+                        "look_at_target",
+                        "ranged_attack",
+                        "holding",
+                        "controller_riding"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.facing_target_to_range_attack"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.evoker.general.v1.0": {
+            "initial_state": "default",
+            "states": {
+                "casting": {
+                    "animations": [
+                        "look_at_target",
+                        "casting",
+                        "controller_riding"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.is_casting"
+                        }
+                    ],
+                    "particle_effects": [
+                        {
+                            "effect": "spell",
+                            "locator": "left_hand"
+                        },
+                        {
+                            "effect": "spell",
+                            "locator": "right_hand"
+                        }
+                    ]
+                },
+                "default": {
+                    "animations": [
+                        "look_at_target",
+                        "general",
+                        "controller_riding"
+                    ],
+                    "transitions": [
+                        {
+                            "casting": "q.is_casting"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

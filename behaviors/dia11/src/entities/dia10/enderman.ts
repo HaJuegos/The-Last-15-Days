@@ -124,7 +124,7 @@ export const EndermanEntity = BPEntityTemplates.EndermanTemplate({
                             EntityFilters.isFamily('player', 'other'),
                             EntityFilters.hasEquipment('ha:cautious_helmet', 'head', 'other', 'not'),
                         ),
-                        maxDist: 20,
+                        maxDist: 50,
                         reevaluateDescription: true
                     },
                     {

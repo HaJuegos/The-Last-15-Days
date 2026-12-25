@@ -19,6 +19,7 @@ enum VariationsLanguagesList {
  */
 enum VariationsAddonsList {
     Global = 13,
+
     Day0 = 0,
     Day1 = 1,
     Day2 = 2,
@@ -31,7 +32,10 @@ enum VariationsAddonsList {
     Day9 = 9,
     Day10 = 10,
     Day11 = 11,
-    Day12 = 12
+    Day12 = 12,
+
+    Events = 14,
+    FastItems = 15,
 }
 
 /**
@@ -61,6 +65,12 @@ const dayList: Record<VariationsAddonsList, Record<string, string>> =
                 switch (dayNum) {
                     case 13: {
                         finalTxt = langEnum == VariationsLanguagesList.Spanish ? `Eventos Generales` : `Global Events`;
+                    } break;
+                    case 14: {
+                        finalTxt = langEnum == VariationsLanguagesList.Spanish ? `Add-on para eventos` : `Event Add-on`;
+                    } break;
+                    case 15: {
+                        finalTxt = langEnum == VariationsLanguagesList.Spanish ? `Mecanica del Fast-Items` : `Fast Items Mechanics`;
                     } break;
                     default: {
                         finalTxt = langEnum == VariationsLanguagesList.Spanish ? `Día ${dayNum}` : `Day ${dayNum}`;

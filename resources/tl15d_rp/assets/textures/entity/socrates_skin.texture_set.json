@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "socrates_skin",
+		"metalness_emissive_roughness": "socrates_skin_mer"
+	}
+}

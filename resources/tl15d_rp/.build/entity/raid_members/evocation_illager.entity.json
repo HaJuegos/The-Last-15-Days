@@ -1,0 +1,66 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "minecraft:evocation_illager",
+            "min_engine_version": "1.8.0",
+            "materials": {
+                "default": "raid_base",
+                "glowing": "raid_glow"
+            },
+            "textures": {
+                "default": "textures/entity/illager/evoker",
+                "glowing": "textures/entity/glowing/evoker/glow_evoker"
+            },
+            "geometry": {
+                "default": "geometry.evoker.v1.8",
+                "glowing": "geometry.evoker.v1.8.glow"
+            },
+            "animations": {
+                "general": "animation.evoker.general",
+                "casting": "animation.evoker.casting",
+                "look_at_target": "animation.common.look_at_target",
+                "move": "animation.evoker.move",
+                "celebrating": "animation.humanoid.celebrating",
+                "controller_general": "controller.animation.evoker.general",
+                "controller_move": "controller.animation.villager.move",
+                "riding.legs": "animation.humanoid.riding.legs",
+                "controller_riding": "controller.animation.humanoid.riding_legs_only",
+                "riding.body": "animation.humanoid.riding.body",
+                "glowing_scale": "animation.entity_glow.glowing_scale",
+                "ranged_attack": "animation.evoker.ranged_attack",
+                "holding": "animation.humanoid.holding"
+            },
+            "particle_effects": {
+                "spell": "minecraft:evoker_spell"
+            },
+            "render_controllers": [
+                "controller.render.evoker",
+                {
+                    "controller.render.entity_glowing": "q.property('ha:is_glow')"
+                }
+            ],
+            "enable_attachables": true,
+            "scripts": {
+                "scale": "0.9375",
+                "animate": [
+                    "controller_general",
+                    "controller_move",
+                    "glowing_scale"
+                ],
+                "pre_animation": [
+                    "v.riding_y_offset_with_respect_to_player = 1.25;",
+                    "v.riding_y_offset_on_vehicle_where_other_entites_can_stand = q.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat') ? -3.0 : 0.0;",
+                    "v.riding_y_offset = v.riding_y_offset_with_respect_to_player + v.riding_y_offset_on_vehicle_where_other_entites_can_stand;"
+                ]
+            },
+            "spawn_egg": {
+                "texture": "spawn_egg_evoker"
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

@@ -1,0 +1,85 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "animations": {
+        "animation.dynamite.fly": {
+            "loop": true,
+            "bones": {
+                "bone": {
+                    "relative_to": {
+                        "rotation": "entity"
+                    },
+                    "rotation": {
+                        "0.0": {
+                            "post": [
+                                0,
+                                "q.is_on_ground ? (-q.target_y_rotation) : 0",
+                                0
+                            ],
+                            "lerp_mode": "catmullrom"
+                        }
+                    },
+                    "position": {
+                        "0.0": {
+                            "post": [
+                                0,
+                                "q.is_on_ground ? -3.7 : 0",
+                                "q.is_on_ground ? -4 : 0"
+                            ],
+                            "lerp_mode": "catmullrom"
+                        }
+                    }
+                },
+                "bone2": {
+                    "rotation": {
+                        "0.0": {
+                            "post": [
+                                "q.is_on_ground ? -180 : 0",
+                                "q.is_on_ground ? 0 : (-q.target_x_rotation)",
+                                "q.is_on_ground ? 90 : (q.life_time * 300)"
+                            ],
+                            "lerp_mode": "catmullrom"
+                        }
+                    },
+                    "position": {
+                        "0.0": {
+                            "post": [
+                                "q.is_on_ground ? -3 : 0",
+                                0,
+                                0
+                            ],
+                            "lerp_mode": "catmullrom"
+                        }
+                    }
+                },
+                "bone3": {
+                    "position": {
+                        "0.0": {
+                            "post": [
+                                "math.sin(q.life_time * 500) * -1",
+                                "math.sin(q.life_time * 500) * -0.5",
+                                0
+                            ],
+                            "lerp_mode": "catmullrom"
+                        }
+                    }
+                }
+            }
+        },
+        "animation.dynamite.particle": {
+            "loop": true,
+            "animation_length": 0.55,
+            "particle_effects": {
+                "0.0": [
+                    {
+                        "effect": "dust",
+                        "locator": "particle"
+                    }
+                ]
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "hammer_piglin",
+		"metalness_emissive_roughness": "hammer_piglin_mer"
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "king_wither_boss",
+		"metalness_emissive_roughness": "king_wither_boss_mer"
+	}
+}

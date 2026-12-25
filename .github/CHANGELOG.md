@@ -8,6 +8,17 @@ El formato se basa en [Cómo llevar un registro de cambios](https://keepachangel
 
 ### Lista de Cambios
 
+- Se crea una variante del add-on para eventos personalizados prefabricados.
+- Se crea una variante del add-on para utilizar el fastitems legacy por aparte.
+- Se bufea el enderman un poco respecto al rango de deteccion.
+- Se arregla un bug respecto a la slime pearl.
+- Se nerfea el zorro del end para que ataque a 2 segundos por hit.
+- Se añade un nuevo rango personalizado para loading.
+
+## [0.0.13-beta - #16 Cambio] - 2026-12-24
+
+### Lista de Cambios
+
 - Las llamas fueron nerfeadas y ahora lanzan con más tiempo su escupitajo.
 - Había errores de scripts que fueron solucionados y simplificados.
 - Había errores de parámetros de entidades solucionados y simplificados.

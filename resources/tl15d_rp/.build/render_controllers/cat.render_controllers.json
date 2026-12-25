@@ -1,0 +1,82 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.cat.v2": {
+            "arrays": {
+                "textures": {
+                    "Array.skins": [
+                        "Texture.white",
+                        "Texture.black",
+                        "Texture.red",
+                        "Texture.siamese",
+                        "Texture.british",
+                        "Texture.calico",
+                        "Texture.persian",
+                        "Texture.ragdoll",
+                        "Texture.tabby",
+                        "Texture.all_black",
+                        "Texture.jellie"
+                    ],
+                    "Array.babySkins": [
+                        "Texture.baby_white",
+                        "Texture.baby_black",
+                        "Texture.baby_red",
+                        "Texture.baby_siamese",
+                        "Texture.baby_british",
+                        "Texture.baby_calico",
+                        "Texture.baby_persian",
+                        "Texture.baby_ragdoll",
+                        "Texture.baby_tabby",
+                        "Texture.baby_all_black",
+                        "Texture.baby_jellie"
+                    ],
+                    "Array.tame": [
+                        "Texture.white_tame",
+                        "Texture.black_tame",
+                        "Texture.red_tame",
+                        "Texture.siamese_tame",
+                        "Texture.british_tame",
+                        "Texture.calico_tame",
+                        "Texture.persian_tame",
+                        "Texture.ragdoll_tame",
+                        "Texture.tabby_tame",
+                        "Texture.all_black_tame",
+                        "Texture.jellie_tame"
+                    ],
+                    "Array.babyTame": [
+                        "Texture.baby_white_tame",
+                        "Texture.baby_black_tame",
+                        "Texture.baby_red_tame",
+                        "Texture.baby_siamese_tame",
+                        "Texture.baby_british_tame",
+                        "Texture.baby_calico_tame",
+                        "Texture.baby_persian_tame",
+                        "Texture.baby_ragdoll_tame",
+                        "Texture.baby_tabby_tame",
+                        "Texture.baby_all_black_tame",
+                        "Texture.baby_jellie_tame"
+                    ],
+                    "Array.member": [
+                        "Texture.member_cat",
+                        "Texture.member_cat_baby",
+                        "Texture.tamed_member_cat",
+                        "Texture.tamed_member_cat_baby"
+                    ]
+                }
+            },
+            "geometry": "q.is_baby ? Geometry.baby : Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "(q.is_name_any('miembro de la comunidad', 'Miembro de la Comunidad', 'Miembro De La Comunidad')) ? Array.member[(q.is_tamed ? 2 : 0) + (q.is_baby ? 1 : 0)] : (q.is_tamed ? (q.is_baby ? Array.babyTame[q.variant] : Array.tame[q.variant]) : (q.is_baby ? Array.babySkins[q.variant] : Array.skins[q.variant]))"
+            ]
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

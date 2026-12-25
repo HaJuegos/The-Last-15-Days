@@ -1,0 +1,95 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "animation_controllers": {
+        "controller.animation.pillager_bomber.root": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "animations": [
+                        "controller_humanoid_base_pose",
+                        "controller_look_at_target",
+                        "controller_move",
+                        "controller_riding",
+                        "controller_attack",
+                        "controller_bob"
+                    ],
+                    "transitions": [
+                        {
+                            "celebrating": "q.is_celebrating"
+                        }
+                    ]
+                },
+                "celebrating": {
+                    "animations": [
+                        "celebrating",
+                        {
+                            "riding.legs": "q.is_riding"
+                        }
+                    ],
+                    "blend_transition": 0.2,
+                    "blend_via_shortest_path": true,
+                    "transitions": [
+                        {
+                            "default": "!q.is_celebrating"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.pillager_bomber.start_fase": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "suicide": "q.property('ha:in_melee_mode')"
+                        }
+                    ]
+                },
+                "suicide": {
+                    "animations": [
+                        "fase"
+                    ]
+                }
+            }
+        },
+        "controller.animation.pillager_bomber.shooting": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "transitions": [
+                        {
+                            "shoot": "q.is_charged"
+                        }
+                    ]
+                },
+                "shoot": {
+                    "animations": [
+                        "shoot"
+                    ],
+                    "transitions": [
+                        {
+                            "default": "!q.is_charged && q.all_animations_finished"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.pillager_bomber.particles": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        "particle"
+                    ]
+                }
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

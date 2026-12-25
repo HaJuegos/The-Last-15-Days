@@ -46,7 +46,8 @@ export class TL15DBaseManager {
         { plyName: 'CloudMrcZ', nameRank: ['Sobreviviente', 'CloudTester'], colorCode: ['§l§4', '§9'] },
         { plyName: ['KyzaxxLL', 'pwsZax', 'ChangoZax'], nameRank: 'Pelowisos', colorCode: '§l§d' },
         { plyName: 'Emiliocrack1355', nameRank: 'El Furro', colorCode: '§c§l' },
-        { plyName: 'AlternativeGWG', nameRank: 'Cataclysm', colorCode: '§p§l' }
+        { plyName: 'AlternativeGWG', nameRank: 'Cataclysm', colorCode: '§p§l' },
+        { plyName: 'Loadingod9367', nameRank: 'The Last Hater', colorCode: '§u' },
     ];
 
     /**

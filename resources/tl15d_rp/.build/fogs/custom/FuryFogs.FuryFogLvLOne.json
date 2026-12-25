@@ -1,0 +1,47 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.21.90",
+    "minecraft:fog_settings": {
+        "description": {
+            "identifier": "ha:fury_fog_lvl_one"
+        },
+        "distance": {
+            "air": {
+                "fog_start": 0.05,
+                "fog_end": 0.8,
+                "fog_color": "#2B0202",
+                "render_distance_type": "render"
+            },
+            "water": {
+                "fog_start": 2,
+                "fog_end": 25,
+                "fog_color": "#1A0101",
+                "render_distance_type": "fixed"
+            },
+            "weather": {
+                "fog_start": 0.02,
+                "fog_end": 0.65,
+                "fog_color": "#1F0101",
+                "render_distance_type": "render"
+            }
+        },
+        "volumetric": {
+            "density": {
+                "air": {
+                    "max_density": 0.05,
+                    "max_density_height": 15,
+                    "zero_density_height": 70
+                }
+            },
+            "media_coefficients": {
+                "air": {
+                    "scattering": "#2B0202",
+                    "absorption": "#2B0202"
+                }
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

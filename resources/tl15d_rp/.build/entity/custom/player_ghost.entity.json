@@ -1,0 +1,34 @@
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "ha:player_ghost",
+            "materials": {
+                "default": "player_ghost"
+            },
+            "geometry": {
+                "default": "geometry.player_ghost"
+            },
+            "textures": {
+                "default": "textures/entity/player_ghost/player_ghost"
+            },
+            "animations": {
+                "idle": "animation.player_ghost.idle"
+            },
+            "render_controllers": [
+                "controller.render.player_ghost"
+            ],
+            "enable_attachables": false,
+            "scripts": {
+                "scale": "1.15",
+                "animate": [
+                    "idle"
+                ]
+            }
+        }
+    }
+}
+// Este archivo fue generado automáticamente usando la API: https://github.com/HaJuegos/simplified-mojang-JSONs. Si tienes alguna duda, pregunta o reporte de bugs. Por favor, crea un issue en la página mencionada. Autor(es): HaJuegos, Convex!!
+// This file was automatically generated using the API: https://github.com/HaJuegos/simplified-mojang-JSONs. If you have any questions, concerns, or bug reports, please create an issue on the page mentioned above. Author(s): HaJuegos, Convex!!

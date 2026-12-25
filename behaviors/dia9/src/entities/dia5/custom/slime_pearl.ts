@@ -43,7 +43,6 @@ export const SlimePearlEntity = createBPEntity({
                     firstSpawnChance: 0.35,
                     spawnDefinition: MinecraftEntityTypes.Slime
                 },
-                removeOnHit: {},
                 stickInGround: {}
             },
             angleOffset: 0,

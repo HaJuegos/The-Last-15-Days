@@ -1,0 +1,53 @@
+{
+	"namespace": "pause",
+
+	"menu_background/button_panel": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "store_button_panel"
+			},
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "store_button_panel_padding"
+			}
+		]
+	},
+
+	"smaller_buttons_panel/stacked_column": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "small_achievements_button"
+			},
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "small_achievements_padding"
+			},
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "small_how_to_play_button"
+			},
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "small_how_to_play_padding"
+			},
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "small_store_button"
+			},
+			{
+				"array_name": "controls",
+				"operation": "remove",
+				"control_name": "small_store_padding"
+			}
+		]
+	}
+}

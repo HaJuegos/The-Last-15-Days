@@ -258,6 +258,15 @@ export const FoxEntity = BPEntityTemplates.FoxTemplate({
             ],
 
             "ha:spawned_from_end": [
+                new BPEntityComponents.SetBehaviorMeleeBoxAttack({
+                    priority: 0,
+                    canSpreadOnFire: true,
+                    cooldownTime: 2,
+                    horizontalReach: 1.3,
+                    meleeFov: 360,
+                    trackTarget: true,
+                    speedMultiplier: 1.15
+                }),
                 new BPEntityComponents.SetLeashable({
                     presets: [
                         {
