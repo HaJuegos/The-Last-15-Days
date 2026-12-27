@@ -7,8 +7,8 @@ export const LlamaSpitEntity = BPEntityTemplates.LlamaSpitTemplate({
                 impactDamage: {
                     applyKnockbackToBlockingTargets: true,
                     damage: {
-                        min: 700,
-                        max: 700
+                        min: 850,
+                        max: 850
                     },
                     knockback: false
                 },
@@ -25,7 +25,7 @@ export const LlamaSpitEntity = BPEntityTemplates.LlamaSpitTemplate({
             multipleTargets: true,
             shouldBounce: "no",
             stopOnHurt: true,
-            power: 3,
+            power: 6,
             uncertaintyBase: 0,
             uncertaintyMultiplier: 0
         })

@@ -30,19 +30,23 @@ class CustomCommandsManager {
             armorItems: [
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteHelmet,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteChestplate,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteLeggings,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteBoots,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.TotemOfUndying,
@@ -102,6 +106,7 @@ class CustomCommandsManager {
                         { item: vanilla.MinecraftItemTypes.EnderChest, count: 64 },
                         { item: "ha:banana", count: 1 },
                         { item: "ha:lasagna", count: 16 },
+                        { item: vanilla.MinecraftItemTypes.WitherSkeletonSkull, count: 64 },
                     ]
                 },
                 {
@@ -131,9 +136,15 @@ class CustomCommandsManager {
                 {
                     shulkerColor: 0,
                     shulkerName: "§aBloques§r",
-                    countShulkers: 2,
                     items: [
                         { item: vanilla.MinecraftBlockTypes.OakLeaves, fillShulkerWithThisItem: true, count: 64 }
+                    ]
+                },
+                {
+                    shulkerColor: 0,
+                    shulkerName: "§aBloques 2§r",
+                    items: [
+                        { item: vanilla.MinecraftBlockTypes.Obsidian, fillShulkerWithThisItem: true, count: 64 }
                     ]
                 }
             ]
@@ -143,19 +154,23 @@ class CustomCommandsManager {
             armorItems: [
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteHelmet,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteChestplate,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteLeggings,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.NetheriteBoots,
-                    setAllValidEnchants: true
+                    setAllValidEnchants: true,
+                    isUnbreaking: true
                 },
                 {
                     item: vanilla.MinecraftItemTypes.TotemOfUndying,
@@ -453,6 +468,7 @@ class CustomCommandsManager {
      * @private
      */
     private readonly listOfCmds: CustomCmdTemplate[] = [
+        // Comando para cargar el kit a los jugadores seleccionados.
         {
             prefixCmd: "ha:givekit",
             description: "ui.custom_command.desc.givekits",
@@ -495,6 +511,7 @@ class CustomCommandsManager {
                 return undefined;
             }
         },
+        // Comando para permitir encantar la armadura automaticamente.
         {
             prefixCmd: "ha:activateenchantarmor",
             description: "ui.custom_command.desc.activateenchantarmor",
@@ -517,6 +534,7 @@ class CustomCommandsManager {
                 return undefined;
             }
         },
+        // Comando para encantar la armadura automaticamente.
         {
             prefixCmd: "ha:enchantarmor",
             description: "ui.custom_command.desc.enchantarmor",
@@ -595,11 +613,15 @@ class CustomCommandsManager {
 
         const give = (item?: mc.ItemStack) => {
             const rest = item && inv.addItem(item);
-            if (rest) ply.dimension.spawnItem(rest, ply.location);
+
+            if (rest) {
+                ply.dimension.spawnItem(rest, ply.location);
+            };
         };
 
         const equipItem = (slot: mc.EquipmentSlot, item: mc.ItemStack) => {
             give(equip.getEquipment(slot));
+
             equip.setEquipment(slot, item);
         };
 
@@ -672,7 +694,6 @@ class CustomCommandsManager {
         }
 
         if (!base) {
-            console.warn(`Kit: no se pudo crear ${nbt?.IDStructure ?? template.item}`);
             return items;
         }
 
@@ -683,6 +704,15 @@ class CustomCommandsManager {
             left -= item.amount;
 
             this.enchantItem(item, template);
+
+            if (template.isUnbreaking) {
+                const durability = item.getComponent(mc.ItemComponentTypes.Durability);
+
+                if (durability) {
+                    durability.unbreakable = true;
+                };
+            }
+
             items.push(item);
         }
 

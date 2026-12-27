@@ -60,7 +60,8 @@ export const DynamiteProyectileEntity = createBPEntity({
                     "pillager",
                     "ravager",
                     "witch",
-                    "vex"
+                    "vex",
+                    "ha:dynamite",
                 ]
             })
         ],
@@ -104,7 +105,9 @@ export const DynamiteProyectileEntity = createBPEntity({
                 ignoredEntities: [
                     "boat",
                     "chest_boat",
-                    "minecart"
+                    "minecart",
+                    "ha:dynamite",
+                    "player"
                 ]
             })
         ],

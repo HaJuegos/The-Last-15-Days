@@ -839,9 +839,9 @@ class CustomCmdsEvents extends TL15DBaseManager {
                 const dime = sourcePly.dimension;
                 const coords = sourcePly.location;
 
-                worldToolsSimplified.setRun(() => {
+                worldToolsSimplified.setRun(async () => {
                     for (let i = 0; i < count; i++) {
-                        fakePlysSimplified.createFakePly(`${namePlys}_${i}`, dime, mc.GameMode.Survival, coords);
+                        await fakePlysSimplified.createFakePly(`${namePlys}_${i}`, dime, mc.GameMode.Survival, coords);
                     }
 
                     sourcePly.sendMessage({ rawtext: [{ translate: "chat.system.spawn_fakes.success", with: { rawtext: [{ text: `${count}` }, { text: `${namePlys}` }] } }] });

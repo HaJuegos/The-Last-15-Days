@@ -174,6 +174,12 @@ declare global {
          * @type {?boolean}
          */
         fillShulkerWithThisItem?: boolean;
+
+        /**
+         * (Opcional) Si se establece, se añade el tag de que es irrompible y no se rompera jamas el item.
+         * @type {?boolean}
+         */
+        isUnbreaking?: boolean;
     }
 
     /**

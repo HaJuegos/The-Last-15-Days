@@ -541,6 +541,8 @@ class PlyEventsManager {
      * @private
      */
     private staticEvents(): void {
+        const activeLoops = new Set<string>();
+
         worldToolsSimplified.listenerScriptEvents((args) => {
             const id = args.id;
             const ply = args.sourceEntity as mc.Player;
@@ -554,30 +556,26 @@ class PlyEventsManager {
                     }
                 } break;
                 case "ha:start_damage_biome": {
-                    const getActualProperty = ((prop: string) => {
-                        return ply.getProperty(prop) as string | boolean;
-                    });
+                    const playerId = ply.id;
+
+                    if (activeLoops.has(playerId)) return;
+
+                    activeLoops.add(playerId);
 
                     const loopID = worldToolsSimplified.setLoop(() => {
-                        const damageType = getActualProperty('ha:damage_biome') as string;
-                        const isRunning = getActualProperty('ha:start_damage_biome') as boolean;
+                        const canContinue = ply.isValid && ply.getProperty("ha:start_damage_biome") == true && [mc.GameMode.Survival, mc.GameMode.Adventure].includes(ply.getGameMode());
 
-                        if (damageType == "cold") {
-                            if (ply.isValid) {
-                                ply.applyDamage(8, { cause: mc.EntityDamageCause.freezing });
-                            }
-                        } else if (damageType == "warm") {
-                            if (ply.isValid) {
-                                const applyDamage = ply.setOnFire(3, true);
-
-                                if (!applyDamage) {
-                                    ply.applyDamage(8, { cause: mc.EntityDamageCause.override });
-                                }
-                            }
+                        if (!canContinue) {
+                            worldToolsSimplified.stopLoop(loopID);
+                            activeLoops.delete(playerId);
+                            return;
                         }
 
-                        if (!isRunning || !ply.isValid) {
-                            worldToolsSimplified.stopLoop(loopID);
+                        const biome = ply.getProperty("ha:damage_biome");
+                        const cause = biome === "cold" ? mc.EntityDamageCause.freezing : biome === "warm" ? mc.EntityDamageCause.fireTick : undefined;
+
+                        if (cause && !ply.applyDamage(2, { cause })) {
+                            ply.applyDamage(2, { cause: mc.EntityDamageCause.override });
                         }
                     }, worldToolsSimplified.convertSecondsToTicks(1));
                 } break;

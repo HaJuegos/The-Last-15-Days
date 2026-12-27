@@ -151,6 +151,21 @@ class EntityEventsManager extends TL15DBaseManager {
                         hitEntity.addEffect('slowness', worldToolsSimplified.convertSecondsToTicks(60), { amplifier: 9 });
                     } break;
                 }
+
+                switch (hitEntity.typeId) {
+                    case vanilla.MinecraftEntityTypes.EnderCrystal: {
+                        const variant = hitEntity.getComponent(mc.EntityComponentTypes.Variant);
+
+                        if (!variant) return;
+
+                        if (variant.value == 1 && (sourceEntity instanceof mc.Player)) {
+                            hitEntity.triggerEvent('ha:crystal_explode_end');
+                        } else {
+                            hitEntity.triggerEvent('minecraft:crystal_explode');
+                        }
+
+                    } break;
+                }
             }
         });
 

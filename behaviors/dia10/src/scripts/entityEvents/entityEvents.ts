@@ -49,7 +49,6 @@ class EntityEventsManager extends TL15DBaseManager {
             const hitEntity = args.hitEntity;
             const sourceEntity = args.damagingEntity;
 
-
             if (hitEntity && sourceEntity) {
                 switch (sourceEntity.typeId) {
                     case vanilla.MinecraftEntityTypes.Fox: {
@@ -135,6 +134,12 @@ class EntityEventsManager extends TL15DBaseManager {
                             dime.playSound('game.player.attack.critical', coords);
                             dime.spawnParticle('minecraft:critical_hit_emitter', { x: coords.x, y: coords.y + 2, z: coords.z });
                         };
+                    } break;
+                }
+
+                switch (hitEntity.typeId) {
+                    case vanilla.MinecraftEntityTypes.EnderCrystal: {
+                        hitEntity.triggerEvent('minecraft:crystal_explode');
                     } break;
                 }
             }
