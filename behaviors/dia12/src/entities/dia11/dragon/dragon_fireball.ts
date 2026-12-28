@@ -35,7 +35,7 @@ const enragedFireballs: typeof normalFireballs = [
     { id: "conduit", spawn: "ha:debuff_timer<ha:spawn_nauseas_debuff>" },
     { id: "items", spawn: "ha:debuff_timer<ha:spawn_items_debuff>" },
     { id: "brute", spawn: "minecraft:piglin_brute<minecraft:entity_spawned>" },
-    { id: "polly", spawn: "minecraft:sheep<ha:become_iron>", count: 3 }
+    { id: "polly", spawn: "minecraft:sheep<ha:spawned_from_end>", count: 3 }
 ];
 
 /**

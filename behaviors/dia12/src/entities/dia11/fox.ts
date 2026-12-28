@@ -258,6 +258,9 @@ export const FoxEntity = BPEntityTemplates.FoxTemplate({
             ],
 
             "ha:spawned_from_end": [
+                new BPEntityComponents.SetDespawn({
+                    despawnFromDistance: {}
+                }),
                 new BPEntityComponents.SetBehaviorMeleeBoxAttack({
                     priority: 0,
                     canSpreadOnFire: true,
@@ -319,6 +322,15 @@ export const FoxEntity = BPEntityTemplates.FoxTemplate({
                             maxDist: 12
                         }
                     ]
+                }),
+                new BPEntityComponents.SetBehaviorHurtByTarget({
+                    priority: 1,
+                    hurtOwner: true,
+                    entityTypes: {
+                        filters: EntityFilters.noneOf(
+                            EntityFilters.isFamily('dragon', 'other')
+                        )
+                    }
                 })
             ],
         },

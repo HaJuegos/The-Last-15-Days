@@ -4,7 +4,6 @@ import * as vanilla from '@minecraft/vanilla-data';
 import { afterEventsSimplified, beforeEventsSimplified, customEventsManager, worldToolsSimplified } from 'simplified-mojang-api';
 
 import { TL15DBaseManager } from "../base";
-import { CustomDimensionsTypes } from '../customTypes';
 
 /**
  * Clase hijo que controla los eventos relacionados con los jugadores.
@@ -19,6 +18,15 @@ class PlyEventsManager extends TL15DBaseManager {
      * @private
      */
     private dataDeath = new Map<string, { coords: mc.Vector3, dime: mc.Dimension; viewCoords: mc.Vector3; }>;
+
+    /**
+     * Variable principal que cachea los waypoints del NPC de RoyerBOT.
+     * @type {Map<string, { entityId: string, point: mc.LocationWaypoint; }>}
+     * @author HaJuegos - 27-12-2026
+     * @readonly
+     * @private
+     */
+    private readonly royerPoints = new Map<string, { entityId: string, point: mc.LocationWaypoint; }>();
 
     /**
      * Lista estatica de los slots de la armadura vanilla de forma tipica.
@@ -147,12 +155,38 @@ class PlyEventsManager extends TL15DBaseManager {
      * @private
      */
     private plySpawnEvents(): void {
+        afterEventsSimplified.onPlayerLeavesWorld(({ playerId }) => {
+            const entry = this.royerPoints.get(playerId);
+
+            this.royerPoints.delete(playerId);
+
+            if (entry?.point.isValid) {
+                entry.point.isEnabled = false;
+            };
+        });
+
+        beforeEventsSimplified.onEntityRemoved(({ removedEntity }) => {
+            const id = removedEntity.id;
+
+            if (removedEntity.typeId != vanilla.MinecraftEntityTypes.Npc) return;
+
+            worldToolsSimplified.setRun(() => {
+                for (const [playerId, entry] of this.royerPoints) {
+                    if (entry.entityId != id) continue;
+
+                    this.royerPoints.delete(playerId);
+
+                    if (entry.point.isValid) {
+                        entry.point.isEnabled = false;
+                    };
+                }
+            });
+        });
+
         afterEventsSimplified.onPlayerSpawns(async (args) => {
             const ply = args.player;
             const firstSpawn = args.initialSpawn;
-            const dime = ply.dimension;
             const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
-            const entityWorldData = await this.getEntityDataWorld();
 
             const objLinkeds = worldToolsSimplified.getOrCreateScoreboardObj('ha:plys_linkeds') as mc.ScoreboardObjective;
             const participantsDeaths = objLinkeds.getParticipants().map(data => data.displayName);
@@ -283,62 +317,69 @@ class PlyEventsManager extends TL15DBaseManager {
                 obj?.addScore('ui.scoreboard.scores.lives', 1);
             }
 
-            if ((dime.id == CustomDimensionsTypes.BackRooms && firstSpawn) || ply.hasTag('inCutSceneBackrooms')) {
-                if (ply.playerPermissionLevel == mc.PlayerPermissionLevel.Operator) return;
-
-                let spawnAgain!: { coords: mc.Vector3, dime: mc.Dimension; } | undefined;
+            if (firstSpawn) {
+                if (ply.getDynamicProperty('ha:login_time') == undefined) {
+                    ply.setDynamicProperty('ha:login_time', Date.now());
+                }
 
                 try {
-                    const plySpawn = ply.getSpawnPoint();
+                    const data = await this.getEntityDataWorld();
 
-                    if (plySpawn) {
-                        spawnAgain = { coords: { x: plySpawn.x, y: plySpawn.y, z: plySpawn.z }, dime: plySpawn.dimension };
-                    } else {
-                        const topBlock = over.getTopmostBlock({ x: 0, z: 0 });
+                    if (!ply.isValid || !data.isValid) return;
 
-                        if (topBlock) {
-                            spawnAgain = { coords: { x: topBlock.location.x, y: topBlock.location.y + 1, z: topBlock.location.z }, dime: over };
-                        }
-                    }
-                } catch {
-                    spawnAgain = { coords: { x: 0, y: 100, z: 0 }, dime: over };
-                }
-
-                if (spawnAgain) {
-                    ply.tryTeleport(spawnAgain.coords, { dimension: spawnAgain.dime });
-                } else {
-                    ply.tryTeleport(mc.world.getDefaultSpawnLocation(), { dimension: over });
-                    ply.runCommand(`spreadplayers ~ ~ 0 10 @s ~`);
-                }
-
-                ply.removeTag('inCutSceneBackrooms');
-                ply.removeEffect('fatal_poison');
-                ply.setGameMode(mc.GameMode.Survival);
-                ply.camera.clear();
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Movement, true);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Camera, true);
+                    this.closeRoyerBot(ply, data, over);
+                } catch (e) { }
             }
 
-            if (firstSpawn) {
-                const loginTime = Date.now();
-                const hasSaved = ply.getDynamicProperty('ha:login_time') as number | undefined;
-
-                if (!hasSaved) {
-                    ply.setDynamicProperty('ha:login_time', loginTime);
-                }
-            }
-
-            const royerBotSpawned = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:royerbot_spawned');
-
-            if (royerBotSpawned == 0) {
-                ply.runCommand(`structure load ha:royerbot ${ply.location.x} ${ply.location.y} ${ply.location.z}`);
-                worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:royerbot_spawned', 'set', 1);
-            }
-
-            this.createPointRoyerBot(ply);
-            this.getEntityDataWorld();
+            if (ply.isValid) {
+                this.createPointRoyerBot(ply);
+            };
         });
     };
+
+    /**
+     * Metodo auxiliar que comprueba si debe buscarse al NPC de RoyerBot para evitar duplicados.
+     * @param {mc.Dimension} over Dimension a comprobar.
+     * @returns {(mc.Entity | undefined)} Devuelve undefined si no se encuentra.
+     * @author HaJuegos - 27-12-2026
+     * @private
+     */
+    private findRoyerBot(over: mc.Dimension): mc.Entity | undefined {
+        return over.getEntities({ type: vanilla.MinecraftEntityTypes.Npc }).find(e => e.getComponent(mc.EntityComponentTypes.SkinId)?.value == 1);
+    }
+
+    /**
+     * Metodo auxiliar que carga una vez a RoyerBot NPC para evitar duplicados.
+     * @param {mc.Player} ply Jugador en concreto a considerar.
+     * @param {mc.Entity} data Datos de las entidad a considerar.
+     * @param {mc.Dimension} over Dimension a considerar.
+     * @returns {void}
+     * @author HaJuegos - 27-12-2026 
+     * @private
+     */
+    private closeRoyerBot(ply: mc.Player, data: mc.Entity, over: mc.Dimension): void {
+        const key = 'ha:royerbot_spawned';
+
+        if (mc.world.getDynamicProperty(key) == true) return;
+
+        const objective = mc.world.scoreboard.getObjective(key);
+        const recorded = objective?.getScores().some(row => row.score > 0);
+
+        if (!recorded && !this.findRoyerBot(over)) {
+            if (ply.dimension.id !== over.id) return;
+
+            const { x, y, z } = ply.location;
+
+            const result = over.runCommand(`structure load ha:royerbot ${x} ${y} ${z}`);
+
+            if (result.successCount <= 0) {
+                return;
+            }
+        }
+
+        mc.world.setDynamicProperty(key, true);
+        worldToolsSimplified.changeScoreInObj(data, key, 'set', 1);
+    }
 
     /**
      * Metodo auxiliar que crea un waypoint custom en la locator bar para el NPC de RoyerBot.
@@ -349,13 +390,16 @@ class PlyEventsManager extends TL15DBaseManager {
      */
     private createPointRoyerBot(ply: mc.Player): void {
         const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
-        const npcsEntities = over.getEntities({ type: vanilla.MinecraftEntityTypes.Npc });
-
-        if (!npcsEntities || npcsEntities.length == 0) return;
-
-        const royerEntity = npcsEntities.find((e) => e.getComponent(mc.EntityComponentTypes.SkinId)?.value == 1);
+        const royerEntity = this.findRoyerBot(over);
 
         if (royerEntity) {
+            const previous = this.royerPoints.get(ply.id);
+
+            if (previous?.point.isValid) {
+                if (previous.entityId == royerEntity.id && previous.point.isEnabled) return;
+
+                previous.point.isEnabled = false;
+            }
             const coords = royerEntity.location;
 
             const finalPoint = customEventsManager.createCustomWayPoint({
@@ -396,19 +440,7 @@ class PlyEventsManager extends TL15DBaseManager {
 
             if (!finalPoint) return;
 
-            beforeEventsSimplified.onEntityRemoved((args) => {
-                const entity = args.removedEntity;
-
-                if (entity.typeId == vanilla.MinecraftEntityTypes.Npc) {
-                    const variant = entity.getComponent(mc.EntityComponentTypes.SkinId);
-
-                    if (variant && variant.value == 1) {
-                        worldToolsSimplified.setRun(() => {
-                            finalPoint.isEnabled = false;
-                        });
-                    }
-                }
-            });
+            this.royerPoints.set(ply.id, { entityId: royerEntity.id, point: finalPoint });
         }
     }
 
@@ -459,7 +491,7 @@ class PlyEventsManager extends TL15DBaseManager {
                 }
 
                 this.spawnInventory(plyEntity as mc.Player, plyEntity.location, plyEntity.dimension);
-                this.savePlyID(plyEntity as mc.Player);
+                this.savePlyID(plyEntity as mc.Player).catch();
 
                 if (plyEntity.hasTag('isLinked')) {
                     this.soulLinkedEvents(plyEntity as mc.Player);

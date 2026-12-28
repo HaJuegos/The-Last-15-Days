@@ -314,7 +314,7 @@ export const TextsDef = new MetadataGeneratorManager([
 
                 "ui.form_statistics.title": "§7§oEstadísticas del Add-on§r",
                 "ui.form_statistics.subtitle": "§7§oAquí verás todo lo que llevas completado del add-on. ¿Lograrás llegar al %1?§r",
-                "ui.form_statistics.dynamic_stats": "§a§l- Progreso Total: §n%2§r%1%1§7§o- Tiempo jugado: %3§r%1%1§e§l- Logros Vanilla completados: §n%4/50§r%1%1§g§l- Logros Custom completados: §n%5/9§r%1%1§6§l- Regalos de RoyerBot: §n%6/10§r%1%1",
+                "ui.form_statistics.dynamic_stats": "§a§l- Progreso Total: §n%2§r%1%1§7§o- Tiempo jugado: %3§r%1%1§e§l- Logros Vanilla completados: §n%4/52§r%1%1§g§l- Logros Custom completados: §n%5/10§r%1%1§6§l- Regalos de RoyerBot: §n%6/10§r%1%1",
 
                 "ui.watermak.dev_version": `Versión pública no publicada (${getCommit()})`,
             },
@@ -407,7 +407,7 @@ export const TextsDef = new MetadataGeneratorManager([
 
                 "ui.form_statistics.title": "§7§oAdd-on Stats§r",
                 "ui.form_statistics.subtitle": "§7§oHere's your overall progress in the add-on. Will you manage to hit %1?§r",
-                "ui.form_statistics.dynamic_stats": "§a§l- Total Progress: §n%2§r%1%1§7§o- Playtime: %3§r%1%1§e§l- Vanilla Achievements: §n%4/50§r%1%1§g§l- Custom Achievements: §n%5/9§r%1%1§6§l- RoyerBot Gifts: §n%6/10§r%1%1",
+                "ui.form_statistics.dynamic_stats": "§a§l- Total Progress: §n%2§r%1%1§7§o- Playtime: %3§r%1%1§e§l- Vanilla Achievements: §n%4/52§r%1%1§g§l- Custom Achievements: §n%5/10§r%1%1§6§l- RoyerBot Gifts: §n%6/10§r%1%1",
 
                 "ui.watermak.dev_version": `Public Unpublished version (${getCommit()})`,
             }
@@ -782,6 +782,7 @@ export const TextsDef = new MetadataGeneratorManager([
                 "advacement.riding_llama": "Domando a la bestia",
                 "advacement.eye_spy": "Ojo espía",
                 "advacement.fortress": "Una fortaleza terrible",
+                "advacement.all_disc": "El poder de la música con copyright",
             },
             english: {
                 "chat.advan.normal_base": "%1 has made the advancement §a[%2]§r",
@@ -850,6 +851,7 @@ export const TextsDef = new MetadataGeneratorManager([
                 "advacement.riding_llama": "Taming the Beast",
                 "advacement.eye_spy": "Eye Spy",
                 "advacement.fortress": "A Terrible Fortress",
+                "advacement.all_disc": "The Power of Copyrighted Music"
             }
         }
     }

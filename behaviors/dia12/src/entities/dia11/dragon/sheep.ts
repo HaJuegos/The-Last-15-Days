@@ -31,6 +31,9 @@ export const SheepEntity = BPEntityTemplates.SheepTemplate({
     },
     add: {
         componentsGroups: {
+            "ha:set_persist": [
+                new BPEntityComponents.SetPersistent()
+            ],
             "ha:is_baby": [
                 new BPEntityComponents.SetColor({
                     value: 15
@@ -321,6 +324,14 @@ export const SheepEntity = BPEntityTemplates.SheepTemplate({
                 add: {
                     componentGroups: [
                         "ha:is_baby"
+                    ]
+                }
+            },
+            "ha:spawned_from_end": {
+                trigger: "ha:become_iron",
+                add: {
+                    componentGroups: [
+                        "ha:set_persist"
                     ]
                 }
             },

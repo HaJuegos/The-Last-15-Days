@@ -92,6 +92,8 @@ class AdvancementManager extends TL15DBaseManager {
 
         { textAdv: 'advacement.eye_spy', tagAdv: 'advEyeSpy', items: [], isRare: false, isAction: true }, // 61
         { textAdv: 'advacement.fortress', tagAdv: 'advFortress', items: [], isRare: false, isAction: true }, // 62
+
+        { textAdv: 'advacement.all_disc', tagAdv: 'advAllDisc', items: ["ha:party_disc", "ha:silla_disc", "ha:dragon_disc", "ha:final_disc"], isRare: true, isAction: false, allItemsRequired: true }, // 62
     ];
 
     /**

@@ -9,6 +9,24 @@ import { worldToolsSimplified } from 'simplified-mojang-api';
  */
 export class TL15DBaseManager {
     /**
+     * Variache cache que almacena las entidades principales a generar.
+     * @type {?mc.Entity}
+     * @author HaJuegos - 27-12-2026
+     * @private
+     * @static
+     */
+    private static cachedData?: mc.Entity;
+
+    /**
+     * Variable cache que almacena los datos pendientes a generar.
+     * @type {?Promise<mc.Entity>}
+     * @author HaJuegos - 27-12-2026
+     * @private
+     * @static
+     */
+    private static pendingData?: Promise<mc.Entity>;
+
+    /**
      * Variable que controla el estado del baneo automatico del servidor.
      * @type {boolean}
      * @author HaJuegos - 07-07-2026
@@ -204,41 +222,68 @@ export class TL15DBaseManager {
      * @protected
      */
     protected getEntityDataWorld(): Promise<mc.Entity> {
-        return new Promise((r) => {
-            worldToolsSimplified.setRun(() => {
-                const over = worldToolsSimplified.getDimension(vanilla.MinecraftDimensionTypes.Overworld) as mc.Dimension;
-                const findWorldData = over.getEntities({ type: 'ha:data_world' });
-                const plys = over.getPlayers();
+        if (TL15DBaseManager.cachedData?.isValid) {
+            return Promise.resolve(TL15DBaseManager.cachedData);
+        }
 
-                let finalEntity: mc.Entity;
+        return TL15DBaseManager.pendingData ??= this.loadWorldData().then(entity => {
+            TL15DBaseManager.cachedData = entity;
 
-                if (!findWorldData || findWorldData.length == 0) {
-                    const spawnLoc = plys.length > 0 ? plys[0].location : { x: 0, y: 0, z: 0 };
-
-                    finalEntity = over.spawnEntity('ha:data_world' as mc.VanillaEntityIdentifier, spawnLoc);
-
-                    worldToolsSimplified.changeScoreInObj(finalEntity, 'ha:debuffs_state', 'set', 1);
-                    worldToolsSimplified.getOrCreateTickingArea('ha:spawn_area', {
-                        dimension: over,
-                        from: spawnLoc,
-                        to: spawnLoc,
-                    });
-                } else {
-                    finalEntity = findWorldData[0];
-
-                    if (findWorldData.length > 1) {
-                        for (let i = 1; i < findWorldData.length; i++) {
-                            const duplicate = findWorldData[i];
-
-                            if (duplicate.isValid) {
-                                duplicate.remove();
-                            };
-                        }
-                    }
-                }
-
-                r(finalEntity);
-            });
+            return entity;
+        }).finally(() => {
+            TL15DBaseManager.pendingData = undefined;
         });
+    }
+
+    /**
+     * Metodo auxiliar principal que carga la entidad de datos principales de o mas bien, la entidad principal encargada de guardar todos los datos persistentes del mundo.
+     * @returns {Promise<mc.Entity>} Es asincrono porque espera todas las acciones iniciales.
+     * @author HaJuegos - 27-12-2026 
+     * @private
+     * @async
+     */
+    private async loadWorldData(): Promise<mc.Entity> {
+        await mc.system.waitTicks(1);
+
+        const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
+        const key = 'ha:data_world_location';
+        const saved = mc.world.getDynamicProperty(key) as mc.Vector3 | undefined;
+
+        const existing = over.getEntities({ type: 'ha:data_world' });
+        const spawnLoc = saved ?? existing[0]?.location ?? over.getPlayers()[0]?.location ?? { x: 0, y: 0, z: 0 };
+
+        const area = await worldToolsSimplified.getOrCreateTickingArea('ha:spawn_area', {
+            dimension: over,
+            from: spawnLoc,
+            to: spawnLoc
+        });
+
+        if (!area) {
+            throw new Error();
+        }
+
+        await mc.system.waitTicks(5);
+
+        const entities = over.getEntities({ type: 'ha:data_world' });
+
+        if (entities.length > 0) {
+            const entity = entities[0];
+
+            mc.world.setDynamicProperty(key, entity.location);
+
+            return entity;
+        }
+
+        if (saved) {
+            throw new Error();
+        }
+
+        const entity = over.spawnEntity('ha:data_world' as mc.VanillaEntityIdentifier, spawnLoc);
+
+        mc.world.setDynamicProperty(key, entity.location);
+
+        worldToolsSimplified.changeScoreInObj(entity, 'ha:debuffs_state', 'set', 1);
+
+        return entity;
     }
 }

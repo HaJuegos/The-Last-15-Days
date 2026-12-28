@@ -2217,7 +2217,7 @@ export const SoundsDefs = new MetadataGeneratorManager([
             {
                 loadOnLowMemory: true,
                 is3D: false,
-                stream: true,
+                stream: false,
                 name: "sounds/mob/garfield/ambient_boss",
                 volume: 0.75,
                 pitch: 1
@@ -2242,7 +2242,7 @@ export const SoundsDefs = new MetadataGeneratorManager([
             {
                 loadOnLowMemory: true,
                 is3D: false,
-                stream: true,
+                stream: false,
                 name: "sounds/music/athazagoraphobia",
                 volume: 0.75,
                 pitch: 1

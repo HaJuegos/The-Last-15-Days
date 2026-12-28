@@ -60,6 +60,15 @@ export const WardenEntity = BPEntityTemplates.WardenTemplate({
                     chargeSound: "sonic_charge",
                     attackRangeVertical: 150,
                     attackRangeHorizontal: 150,
+                }),
+                new BPEntityComponents.SetBehaviorHurtByTarget({
+                    priority: 1,
+                    hurtOwner: true,
+                    entityTypes: {
+                        filters: EntityFilters.noneOf(
+                            EntityFilters.isFamily('dragon', 'other')
+                        )
+                    }
                 })
             ],
 

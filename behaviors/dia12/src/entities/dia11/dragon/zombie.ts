@@ -51,6 +51,7 @@ export const ZombieChanges = BPEntityTemplates.ZombieTemplate({
                 })
             ],
             "ha:jockey_zombie_end": [
+                new BPEntityComponents.SetPersistent(),
                 new BPEntityComponents.SetEquipment({
                     table: "loot_tables/entities/custom/special_jockey_gear.json"
                 }),

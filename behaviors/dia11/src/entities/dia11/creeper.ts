@@ -443,6 +443,15 @@ export const CreeperEntity = BPEntityTemplates.CreeperTemplate({
                             singleUse: true
                         }
                     ]
+                }),
+                new BPEntityComponents.SetBehaviorHurtByTarget({
+                    priority: 1,
+                    hurtOwner: true,
+                    entityTypes: {
+                        filters: EntityFilters.noneOf(
+                            EntityFilters.isFamily('dragon', 'other')
+                        )
+                    }
                 })
             ]
         },
