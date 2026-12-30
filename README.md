@@ -6,7 +6,8 @@
 </p>
 
 <p align="center">
-	<a href="https://t.me/hacattoshub"><img src="https://img.shields.io/badge/Comunidad%20de%20Telegram-Cattos%20Hub-26A5E4?style=plastic&logo=telegram&logoColor=white" alt="Comunidad de Telegram"/></a>
+	<a href="https://t.me/hacattoshub"><img src="https://img.shields.io/badge/Comunidad%20de%20Telegram-Cattos%20Hub-26A5E4?style=plastic&logo=telegram&logoColor=white" alt="Comunidad de Telegram" /></a>
+	<a href="https://discord.gg/mqEUfKbShg"><img src="https://img.shields.io/badge/Discord%20Alternativo-Cattos%20Hub-5865F2?style=plastic&logo=discord&logoColor=white" alt="Discord Alternativo a Telegram" /></a>
 	<a href="https://ko-fi.com/hajuegos0710"><img src="https://img.shields.io/badge/Donaciones-Ko--fi-FF5E5B?style=plastic&logo=kofi&logoColor=white" alt="Donaciones"/></a>
 	<a href="https://github.com/HaJuegos/The-Last-15-Days"><img src="https://img.shields.io/github/stars/HaJuegos/The-Last-15-Days?label=Estrellas%20de%20GitHub&style=plastic&logo=github&color=blueviolet" alt="Estrellas"/></a>
 </p>
@@ -17,7 +18,7 @@
 	<a href="https://twitter.com/Ha_Juegos"><img src="https://img.shields.io/twitter/follow/Ha_Juegos?style=plastic&logo=x&logoColor=white&color=00acee&label=HaJuegos%20Twitter" alt="Twitter HaJuegos"/></a>
 </p>
 
-## COLABORADORES INVOLUCRADOS
+## COLABORADORES Y/O INVOLUCRADOS
 
 #### Nota: Aunque el add-on sea de código abierto y libre para todos los creadores permitido por RosherRandom, igualmente nos gustaría la acreditación del mismo y el trabajo que se realizó.
 
@@ -38,6 +39,10 @@
 		<tr>
 			<td align="center" width="200px"><img src="https://raw.githubusercontent.com/HaJuegos/The-Last-15-Days/refs/heads/main/.github/icon_template/astral.png" width="100px" alt="Astral302"/><br /><sub><b>Artista</b></sub></td>
 			<td><strong>Astral302:</strong> Colaborador principal en mejorar y crear el estilo artístico del add-on.</td>
+		</tr>
+		<tr>
+			<td align="center" width="200px"><img src="https://raw.githubusercontent.com/HaJuegos/The-Last-15-Days/refs/heads/main/.github/icon_template/chedow.png" width="100px" alt="ShedowElFurro"/><br /><sub><b>Beta Tester</b></sub></td>
+			<td><strong>ShedowElFurro:</strong> Beta tester principal del add-on en sus versiones mas recientes.</td>
 		</tr>
 		<tr>
 			<td align="center" width="200px"><img src="https://raw.githubusercontent.com/HaJuegos/The-Last-15-Days/refs/heads/main/.github/icon_template/fundy.jpg" width="100px" alt="Fundy"/><br /><sub><b>Idea Original de Garfield</b></sub></td>

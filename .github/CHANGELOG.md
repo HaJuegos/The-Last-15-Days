@@ -4,6 +4,15 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #20 Cambio] - 2026-12-30
+
+### Lista de Cambios
+
+- Se añade el nuevo Discord en la página principal del repositorio.
+- Se añade a Shedow en los créditos del add-on.
+- Se actualiza la wiki con información más reciente y coherente al desarrollo del add-on actual.
+- Se suben nuevas imágenes actualizadas.
+
 ## [0.0.13-beta - #19 Cambio] - 2026-12-27
 
 ### Lista de Cambios
