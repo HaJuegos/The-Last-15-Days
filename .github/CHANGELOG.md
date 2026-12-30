@@ -4,6 +4,12 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #21 Cambio] - 2026-12-30
+
+### Lista de Cambios
+
+- Se añade más información a la wiki respecto a los add-ons DLCS.
+
 ## [0.0.13-beta - #20 Cambio] - 2026-12-30
 
 ### Lista de Cambios
