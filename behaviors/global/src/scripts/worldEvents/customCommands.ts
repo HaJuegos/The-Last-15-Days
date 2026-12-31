@@ -2,7 +2,8 @@ import * as mc from "@minecraft/server";
 
 import { beforeEventsSimplified, ButtonFormBase, customEventsManager, debugToolsSimplified, fakePlysSimplified, worldToolsSimplified } from "simplified-mojang-api";
 import { TL15DBaseManager } from "../base";
-import { DebuffData } from "../customTypes";
+import { DebuffData, DebuffId } from "../customTypes";
+import { globalTimersTL15D } from "./globalTimers";
 
 /**
  * Clase principal que controla los comandos personalizados del add-on a base de scripts.
@@ -354,6 +355,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                                                         objDeaths.removeParticipant(linkedFix ? finalDataOld : finalDataNormal);
 
                                                         worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:death_counter', 'set', totalDeaths() == 0 ? 0 : totalDeaths() - 1);
+                                                        this.backupWorldData(entityWorldData);
 
                                                         ply.sendMessage({ rawtext: [{ translate: 'chat.system.form_deaths_deleted.success', with: { rawtext: [{ text: `${selectData.plyName}` }] } }] });
                                                         ply.playSound('random.levelup');
@@ -486,6 +488,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                                                     };
 
                                                     worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:linkeds_counter', 'add', -1);
+                                                    this.backupWorldData(entityWorldData);
 
                                                     ply.sendMessage({ rawtext: [{ translate: 'chat.system.remove_linked.success', with: { rawtext: [{ text: `${target.ply1Name}` }, { text: `${target.ply2Name}` }] } }] });
                                                     ply.playSound('random.levelup');
@@ -525,6 +528,10 @@ class CustomCmdsEvents extends TL15DBaseManager {
                 worldToolsSimplified.setRun(async () => {
                     const entityWorldData = await this.getEntityDataWorld();
 
+                    worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:debuffs_state', 'set', newState ? 1 : 0);
+
+                    this.backupWorldData(entityWorldData);
+
                     if (newState) {
                         ply.sendMessage({ rawtext: [{ translate: 'chat.system.change_debuffs.enabled' }] });
                         mc.system.sendScriptEvent('ha:reload_debuffs', '');
@@ -532,7 +539,6 @@ class CustomCmdsEvents extends TL15DBaseManager {
                         ply.sendMessage({ rawtext: [{ translate: 'chat.system.change_debuffs.disabled' }] });
                     }
 
-                    worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:debuffs_state', 'set', newState ? 1 : 0);
                     ply.playSound('random.screenshot');
                 });
             })
@@ -610,12 +616,26 @@ class CustomCmdsEvents extends TL15DBaseManager {
                     const targets = (Array.isArray(targetPLys) ? targetPLys : [targetPLys]).filter(p => p && p.isValid);
 
                     const obj = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title');
-                    const targetNames = targets.map(p => p.name).join(', ');
+                    const revivedNames: string[] = [];
 
                     for (const target of targets) {
                         if (!target.isValid) continue;
 
+                        const pending = mc.world.scoreboard.getObjective('ha:pending_revive');
+                        const hasPending = pending?.getParticipants().some(entry => entry.displayName.split(':')[1] === target.id);
+
+                        if (hasPending) {
+                            sourcePly.sendMessage({ rawtext: [{ translate: "chat.system.soul_link.peding_revival", with: { rawtext: [{ text: `${target.name}` }] } }] });
+                            sourcePly.playSound('ui.error_item');
+                            continue;
+                        }
+
                         target.runCommand(`function system/revive_ply`);
+
+                        if (target.getGameMode() !== mc.GameMode.Survival) continue;
+
+                        revivedNames.push(target.name);
+
                         obj?.addScore('ui.scoreboard.scores.lives', 1);
                         obj?.addScore('ui.scoreboard.scores.deaths', -1);
 
@@ -633,12 +653,17 @@ class CustomCmdsEvents extends TL15DBaseManager {
                             if (deathEntry != undefined) {
                                 objDeaths.removeParticipant(deathEntry.displayName);
                                 worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:death_counter', 'set', totalDeaths <= 0 ? 0 : totalDeaths - 1);
+                                this.backupWorldData(entityWorldData);
                             }
                         } catch (e) {
                             sourcePly.sendMessage({ rawtext: [{ translate: 'chat.system.form_revival_ply.success_but.player_revive', with: { rawtext: [{ text: `${target.name}` }] } }] });
                             sourcePly.playSound('ui.error_item');
                         }
                     }
+
+                    if (!revivedNames.length) return;
+
+                    const targetNames = revivedNames.join(', ');
 
                     worldToolsSimplified.sendMessageGlobal({ rawtext: [{ translate: 'chat.system.form_revival_ply.success.player_revive', with: { rawtext: [{ text: `${targetNames}` }] } }] });
                     sourcePly.playSound('random.levelup');
@@ -741,6 +766,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                         } catch { }
 
                         worldToolsSimplified.changeScoreInObj(worldData, `ha:${featureSelected}`, 'set', newState);
+                        this.backupWorldData(worldData);
 
                         if (newState == 1) {
                             worldToolsSimplified.changeScoreInObj(mobSelected.id, `ha:custom_entity_crystal`, 'set', newState);
@@ -750,6 +776,7 @@ class CustomCmdsEvents extends TL15DBaseManager {
                         sourcePly.playSound('random.screenshot');
                     } else {
                         worldToolsSimplified.changeScoreInObj(worldData, `ha:${featureSelected}`, 'set', newState);
+                        this.backupWorldData(worldData);
 
                         sourcePly.sendMessage({ rawtext: [{ translate: 'chat.system.change_feature_fight', with: { rawtext: [{ text: `${featureSelected}` }, { translate: `chat.system.change_feature_fight.args.${rawNewState}` }] } }] });
                         sourcePly.playSound('random.screenshot');
@@ -848,6 +875,36 @@ class CustomCmdsEvents extends TL15DBaseManager {
                     sourcePly.playSound('random.screenshot');
                 });
             }
+        },
+        // Comando para forzar la entrada a los backrooms
+        {
+            prefixCmd: "ha:forcegobackrooms",
+            description: "ui.custom_command.desc.forcegobackrooms",
+            permsLevel: mc.CommandPermissionLevel.Host,
+            cheatsEnabled: true,
+            paramsCmd: [
+                {
+                    name: "targetPlys",
+                    type: mc.CustomCommandParamType.PlayerSelector
+                }
+            ],
+            onRunCmd: (sourcePly, targetPlys: mc.Player[]) => {
+                worldToolsSimplified.setRun(() => {
+                    const listOfNames: string[] = [];
+
+                    for (const targetPly of targetPlys) {
+                        if (!targetPly?.isValid) continue;
+
+                        targetPly.runCommand("scriptevent ha:force_backrooms");
+                        listOfNames.push(targetPly.name);
+                    }
+
+                    if (!listOfNames.length) return;
+
+                    sourcePly.sendMessage({ rawtext: [{ translate: "chat.system.send_to_back.plys", with: { rawtext: [{ text: `${listOfNames.join(", ")}` }] } }] });
+                    sourcePly.playSound('random.screenshot');
+                });
+            }
         }
     ];
 
@@ -870,17 +927,13 @@ class CustomCmdsEvents extends TL15DBaseManager {
      * @private
      */
     private clearDebuff(ply: mc.Player, debuff: DebuffData): void {
-        debuff.eventsEndTimer(ply);
+        if (!ply.isValid) return;
 
-        ply.sendMessage({ rawtext: [{ translate: 'chat.system.debuff_end_timer', with: { rawtext: [{ translate: `${debuff.translationKey}` }] } }] });
-        ply.playSound('mob.guardian.death');
+        const id = debuff.id as DebuffId;
 
-        const syncScore = `ha:${debuff.timerScoreboard}_sync_ply`;
+        globalTimersTL15D.removeTimer(ply, `debuff_${id}`);
 
-        worldToolsSimplified.changeScoreInObj(ply, debuff.timerScoreboard, 'set', 0);
-        worldToolsSimplified.changeScoreInObj(ply, debuff.comboScoreboard, 'set', 0);
-        worldToolsSimplified.changeScoreInObj(ply, syncScore, 'set', 0);
-        ply.setDynamicProperty(`ha:debuff_timer_${debuff.id}`, undefined);
+        ply.addTag(`ha:clear_debuff_${id}`);
     }
 
     /**

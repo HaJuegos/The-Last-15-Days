@@ -17,9 +17,54 @@ class GlobalWorldEventsManager extends TL15DBaseManager {
     constructor () {
         super();
 
+        this.keepWorldDataAlive();
         this.checkBanState();
         this.checkHitboxesState();
         this.staticEvents();
+    }
+
+    /**
+     * Metodo auxiliar que mantiene un check constante para mantener los datos del mundo activos y vivos.
+     * @returns {void}
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private keepWorldDataAlive(): void {
+        const check = async () => {
+            try {
+                const entity = await this.getEntityDataWorld();
+
+                if (entity.isValid) {
+                    this.backupWorldData(entity);
+                }
+            } catch (e) {
+                console.warn('[CATLOG] Error: No se pudo recuperar worlddata. Reintentando...', e);
+            }
+        };
+
+        worldToolsSimplified.setRun(() => {
+            void check();
+        });
+
+        worldToolsSimplified.setLoop(() => {
+            void check();
+        }, worldToolsSimplified.convertSecondsToTicks(5));
+
+        mc.world.afterEvents.entityRemove.subscribe(({ typeId }) => {
+            if (typeId !== 'ha:data_world') return;
+
+            worldToolsSimplified.setDelay(() => {
+                void check();
+            }, 5);
+        });
+
+        worldToolsSimplified.listenerScriptEvents(({ id, sourceEntity }) => {
+            if (id !== 'ha:backup_worlddata') return;
+            if (!sourceEntity?.isValid) return;
+            if (sourceEntity.typeId !== 'ha:data_world') return;
+
+            this.backupWorldData(sourceEntity);
+        });
     }
 
     /**

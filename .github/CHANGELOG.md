@@ -4,6 +4,20 @@ Todos los cambios importantes de este proyecto se documentarán en este archivo.
 
 El formato se basa en [Cómo llevar un registro de cambios](https://keepachangelog.com/en/1.0.0/), y este proyecto sigue las normas de [Versión semántica](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.13-beta - #22 Cambio] - 2026-12-30
+
+### Lista de Cambios
+
+- Varios arreglos de bugs relacionados con el bug request #59. (https://github.com/HaJuegos/The-Last-15-Days/issues/59)
+- Se hizo una refacturación masiva sobre los timers persistentes de los debuffs, el timer del delfín y el timer de la trampa de oso para que no haya más problemas relacionados con los timers perdidos.
+- Se hizo una refacturación masiva sobre el soul link para revivir correctamente a los jugadores y mantener coherencias de datos.
+- Se hizo refacturación masiva sobre la generación de los backrooms.
+- Se añade el comando /forcegobackrooms.
+- Se centraliza la lógica de los timers en el add-on global para mantener persistencia de timers por día.
+- Se hizo una estructura sólida sobre cómo se maneja world data; en caso de perderse, hace copia de datos, restaura la entidad y vuelve a la normalidad.
+- Los backrooms ya no se generan infinitamente para revisar si están bien y se limitan a 3 pasadas de generación máximas.
+- Cualquier día anterior al día 9, y pasar nuevamente al día 9, ya no desactiva por defecto los debuffs.
+
 ## [0.0.13-beta - #21 Cambio] - 2026-12-30
 
 ### Lista de Cambios

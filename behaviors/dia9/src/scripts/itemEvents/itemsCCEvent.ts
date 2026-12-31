@@ -1,5 +1,4 @@
 import * as mc from "@minecraft/server";
-import * as vanilla from "@minecraft/vanilla-data";
 
 import { afterEventsSimplified, beforeEventsSimplified, ButtonFormBase, customEventsManager, worldToolsSimplified } from "simplified-mojang-api";
 import { TL15DBaseManager } from "../base";
@@ -157,67 +156,110 @@ class ItemCustomComponentsManager extends TL15DBaseManager {
                                 const targetPlayerId = btnInds[btn];
 
                                 worldToolsSimplified.setRun(async () => {
-                                    const dime = ply.dimension;
-                                    const coords = ply.location;
-                                    const inv = ply.getComponent(mc.EntityComponentTypes.Inventory)?.container as mc.Container;
-                                    const selectSlot = ply.selectedSlotIndex;
-                                    const healthPly = ply.getComponent(mc.EntityComponentTypes.Health) as mc.EntityHealthComponent;
-                                    const currentHealth = healthPly.currentValue;
-                                    const damageAmount = Math.floor(currentHealth / 2);
+                                    try {
+                                        if (!ply.isValid || !targetPlayerId) return;
 
-                                    const entityWorldData = await this.getEntityDataWorld();
-                                    const participants = objDeaths.getParticipants().map(data => data.displayName);
-                                    const objTotal = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title') as mc.ScoreboardObjective;
+                                        const entityWorldData = await this.getEntityDataWorld();
 
-                                    let targetName;
-                                    let targetID;
-                                    let targetLink;
+                                        if (!ply.isValid) return;
 
-                                    for (const data of participants) {
-                                        const [name, id, linked] = data.split(':');
-                                        const bugLink = linked == undefined;
+                                        const inv = ply.getComponent(mc.EntityComponentTypes.Inventory)?.container;
+                                        const health = ply.getComponent(mc.EntityComponentTypes.Health);
 
-                                        if (id == targetPlayerId) {
-                                            targetName = name;
-                                            targetID = id;
-                                            targetLink = bugLink ? ':false' : linked;
-                                            break;
+                                        if (!inv || !health) return;
+
+                                        const slot = ply.selectedSlotIndex;
+                                        const item = inv.getItem(slot);
+
+                                        if (item?.typeId != 'ha:soul_link') {
+                                            ply.playSound('ui.error_item');
+                                            return;
+                                        }
+
+                                        if (ply.hasTag('isLinked')) {
+                                            ply.sendMessage({ rawtext: [{ translate: 'chat.system.soul_link.alr_used' }] });
+                                            ply.playSound('ui.error_item');
+                                            return;
+                                        }
+
+                                        const deathEntry = objDeaths.getParticipants().find(entry => {
+                                            const [, id, linked] = entry.displayName.split(':');
+
+                                            return id === targetPlayerId && (linked === 'false' || linked === undefined);
+                                        });
+
+                                        if (!deathEntry) {
+                                            ply.sendMessage({ rawtext: [{ translate: 'chat.system.soul_link.no_plys_deaths' }] });
+                                            ply.playSound('ui.error_item');
+                                            return;
+                                        }
+
+                                        const [targetName, targetID] = deathEntry.displayName.split(':');
+
+                                        if (!targetName || !targetID || targetID === ply.id) return;
+
+                                        const pending = worldToolsSimplified.getOrCreateScoreboardObj('ha:pending_revive') as mc.ScoreboardObjective;
+                                        const alreadyPending = pending.getParticipants().some(entry => entry.displayName.split(':')[1] === targetID);
+
+                                        if (alreadyPending) {
+                                            ply.playSound('ui.error_item');
+                                            return;
+                                        }
+
+                                        const objTotal = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title') as mc.ScoreboardObjective;
+                                        const currentLinkeds = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:linkeds_counter');
+                                        const newLinkeds = Math.max(0, currentLinkeds) + 1;
+                                        const currentDeaths = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:death_counter');
+                                        const linkEntry = `${targetName}:${targetID}:false:${ply.name}:${ply.id}:false`;
+                                        const links = worldToolsSimplified.getOrCreateScoreboardObj('ha:plys_linkeds') as mc.ScoreboardObjective;
+                                        const previousDeathScore = objDeaths.getScore(deathEntry);
+
+                                        if (!objDeaths.removeParticipant(deathEntry)) return;
+
+                                        try {
+                                            links.setScore(linkEntry, newLinkeds);
+                                            pending.setScore(`${targetName}:${targetID}`, newLinkeds);
+                                        } catch (e) {
+                                            links.removeParticipant(linkEntry);
+                                            objDeaths.setScore(deathEntry.displayName, previousDeathScore ?? 1);
+
+                                            throw e;
+                                        }
+
+                                        ply.addTag('isLinked');
+                                        inv.setItem(slot, undefined);
+                                        worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:linkeds_counter', 'set', newLinkeds);
+                                        worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:death_counter', 'set', Math.max(0, currentDeaths - 1));
+                                        objTotal.addScore('ui.scoreboard.scores.deaths', -1);
+                                        entityWorldData.runCommand('scriptevent ha:backup_worlddata');
+
+                                        const coords = ply.location;
+                                        const dime = ply.dimension;
+
+                                        const newHealth = Math.max(1, Math.floor(health.currentValue / 2));
+
+                                        health.setCurrentValue(newHealth);
+
+                                        ply.spawnParticle('ha:totem_link_particle', coords);
+                                        ply.spawnParticle('minecraft:totem_particle', coords);
+
+                                        ply.playSound('ui.soul_linked_used');
+                                        ply.playSound('random.totem', { volume: 0.35 });
+
+                                        worldToolsSimplified.sendMessageGlobal({ rawtext: [{ translate: 'chat.system.soul_link.select_player', with: { rawtext: [{ text: targetName }, { text: ply.name }] } }] });
+                                        dime.runCommand(`playsound ui.soul_linked_used @a ${coords.x} ${coords.y} ${coords.z}`);
+                                        dime.runCommand(`playsound random.totem @a ${coords.x} ${coords.y} ${coords.z} 0.35`);
+                                    } catch (e) {
+                                        if (ply.isValid) {
+                                            ply.playSound('ui.error_item');
+                                        }
+                                    } finally {
+                                        if (ply.isValid) {
+                                            ply.stopSound('ambient.soul_link');
+                                            ply.removeEffect('slowness');
+                                            ply.runCommand('fog @s remove soullink');
                                         }
                                     }
-
-                                    const actualLinkeds = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:linkeds_counter');
-                                    const newLinkeds = (actualLinkeds <= 0) ? 1 : actualLinkeds + 1;
-
-                                    objDeaths.removeParticipant(`${targetName}:${targetID}:${targetLink}`);
-
-                                    objTotal.addScore('ui.scoreboard.scores.deaths', -1);
-
-                                    worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:linkeds_counter', 'add', 1);
-                                    worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:death_counter', 'add', -1);
-
-                                    worldToolsSimplified.changeScoreInObj(`${targetName}:${targetID}`, 'ha:pending_revive', 'set', newLinkeds);
-                                    worldToolsSimplified.changeScoreInObj(`${targetName}:${targetID}:false:${ply.name}:${ply.id}:false`, 'ha:plys_linkeds', 'set', newLinkeds);
-
-                                    if (targetID) {
-                                        this.reviveInSpectator(targetID);
-                                    }
-
-                                    ply.addTag('isLinked');
-                                    inv.setItem(selectSlot, undefined);
-                                    ply.spawnParticle('ha:totem_link_particle', coords);
-                                    ply.spawnParticle('minecraft:totem_particle', coords);
-                                    ply.runCommand(`damage @s 0 override `);
-                                    healthPly.setCurrentValue(damageAmount);
-                                    ply.playSound('ui.soul_linked_used');
-                                    ply.playSound('random.totem', { volume: 0.35 });
-
-                                    worldToolsSimplified.sendMessageGlobal({ rawtext: [{ translate: 'chat.system.soul_link.select_player', with: { rawtext: [{ text: `${targetName}` }, { text: `${ply.name}` }] } }] });
-                                    dime.runCommand(`playsound ui.soul_linked_used @a ${coords.x} ${coords.y} ${coords.z}`);
-                                    dime.runCommand(`playsound random.totem @a ${coords.x} ${coords.y} ${coords.z} 0.35`);
-
-                                    ply.stopSound('ambient.soul_link');
-                                    ply.removeEffect('slowness');
-                                    ply.runCommand(`fog @s remove soullink`);
                                 });
                             },
                             onClose: (ply) => {
@@ -255,15 +297,13 @@ class ItemCustomComponentsManager extends TL15DBaseManager {
 
                     for (let i = 0; i < debuffIds.length; i++) {
                         const debuffID = debuffIds[i];
-                        const endTime = ply.getDynamicProperty(`ha:debuff_timer_${debuffID}`) as number | undefined;
 
-                        if (endTime == undefined) continue;
+                        if (ply.hasTag(`ha:clear_debuff_${debuffID}`)) continue;
 
-                        const remainMs = endTime - Date.now();
+                        const totalS = worldToolsSimplified.getScoreInObj(ply, `ha:${debuffID}_s`);
 
-                        if (remainMs <= 0) continue;
+                        if (totalS <= 0) continue;
 
-                        const totalS = Math.floor(remainMs / 1000);
                         const minutes = Math.floor(totalS / 60);
                         const seconds = totalS % 60;
                         const mStr = minutes.toString().padStart(2, '0');
@@ -352,67 +392,6 @@ class ItemCustomComponentsManager extends TL15DBaseManager {
                 inv.setItem(slot, newItem);
             }
         }));
-    }
-
-    /**
-     * Metodo auxiliar que revisa y revive a jugadores que esten vinculados y ya esten dentro del servidor sin necesidad de relogear.
-     * @param {string} targetID ID del jugador en concreto a considerar.
-     * @returns {void}
-     * @author HaJuegos - 24-08-2026
-     * @private
-     */
-    private reviveInSpectator(targetID: string): void {
-        const plys = mc.world.getPlayers();
-        const targetPly = plys.find((p) => p.id == targetID);
-
-        if (!targetPly || !targetPly.isValid) return;
-
-        const over = worldToolsSimplified.getDimension(vanilla.MinecraftDimensionTypes.Overworld) as mc.Dimension;
-
-        let reviveData!: { coords: mc.Vector3, dime: mc.Dimension; } | undefined;
-
-        try {
-            const plySpawn = targetPly.getSpawnPoint();
-
-            if (plySpawn) {
-                reviveData = {
-                    coords: { x: plySpawn.x, y: plySpawn.y, z: plySpawn.z },
-                    dime: plySpawn.dimension
-                };
-            } else {
-                const topBlock = over.getTopmostBlock({ x: 0, z: 0 });
-
-                if (topBlock) {
-                    reviveData = {
-                        coords: { x: topBlock.x, y: topBlock.y, z: topBlock.z },
-                        dime: topBlock.dimension
-                    };
-                }
-            }
-        } catch {
-            reviveData = { coords: { x: 0, y: 70, z: 0 }, dime: over };
-        }
-
-        if (reviveData) {
-            targetPly.tryTeleport(reviveData.coords, { dimension: reviveData.dime });
-        } else {
-            targetPly.tryTeleport(mc.world.getDefaultSpawnLocation(), { dimension: over });
-            targetPly.runCommand(`spreadplayers ~ ~ 0 10 @s ~`);
-        }
-
-        targetPly.runCommand(`function system/revive_ply_system`);
-
-        const objPendingRevive = worldToolsSimplified.getOrCreateScoreboardObj('ha:pending_revive') as mc.ScoreboardObjective;
-        const participantsRevive = objPendingRevive.getParticipants().map(data => data.displayName);
-
-        for (const data of participantsRevive) {
-            const [_, id] = data.split(':');
-
-            if (id == targetID) {
-                objPendingRevive.removeParticipant(data);
-                break;
-            }
-        }
     }
 
     /**

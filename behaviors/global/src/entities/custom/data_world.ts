@@ -43,12 +43,6 @@ export const DataWorldEntity = createBPEntity({
         new BPEntityComponents.SetPersistent()
     ],
     events: {
-        "minecraft:entity_spawned": {
-            queueCommand: {
-                command: [
-                    "tickingarea add circle ~~~ 4 data"
-                ]
-            }
-        }
+        "minecraft:entity_spawned": {}
     }
 });

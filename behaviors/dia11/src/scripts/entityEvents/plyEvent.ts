@@ -122,70 +122,6 @@ class PlyEventsManager {
     }
 
     /**
-     * Timer que controla el tiempo de estadia de una trampa de oso pegada a un jugador y sus respectivos eventos.
-     * @returns {void}
-     * @author HaJuegos - 09-06-2026
-     * @private
-     */
-    private bearTrapSystem(): void {
-        afterEventsSimplified.onPlayerSpawns((args) => {
-            const ply = args.player;
-            const scnds = (worldToolsSimplified.getScoreInObj(ply, 'timerBearTrap') as number ?? 0);
-
-            if (scnds > 0) {
-                this.timerBearTrap(ply, scnds, false);
-            }
-        });
-
-        worldToolsSimplified.setLoop(() => {
-            const plys = mc.world.getAllPlayers();
-
-            for (const ply of plys) {
-                if (ply.hasTag('hasBearTrap')) {
-                    ply.removeTag('hasBearTrap');
-                    ply.setDynamicProperty('ha:timer_bear_trap', undefined);
-
-                    const scnds = (worldToolsSimplified.getScoreInObj(ply, 'timerBearTrap') as number ?? 0);
-
-                    this.timerBearTrap(ply, scnds, true);
-                }
-            }
-        }, worldToolsSimplified.convertSecondsToTicks(1));
-    }
-
-    /**
-     * Metodo principal que controla los eventos del timer del delfin en caso de ser necesario.
-     * @author HaJuegos - 05-04-2026
-     * @private
-     */
-    private dolphinSystem(): void {
-        afterEventsSimplified.onPlayerSpawns((args) => {
-            const ply = args.player;
-            const mns = (worldToolsSimplified.getScoreInObj(ply, 'dolphinTimer') as number ?? 0);
-
-            if (mns > 0) {
-                this.timerDolphinSystem(ply, mns, false);
-            }
-        });
-
-        worldToolsSimplified.setLoop(() => {
-            const plys = mc.world.getAllPlayers();
-
-            for (const ply of plys) {
-                if (ply.hasTag('hasDolphinDamage')) {
-
-                    ply.removeTag('hasDolphinDamage');
-                    ply.setDynamicProperty('ha:timer_dolphin', undefined);
-
-                    const mns = (worldToolsSimplified.getScoreInObj(ply, 'dolphinTimer') as number ?? 0);
-
-                    this.timerDolphinSystem(ply, mns, true);
-                }
-            }
-        }, worldToolsSimplified.convertSecondsToTicks(1));
-    }
-
-    /**
      * Metodo auxiliar que controla los mensajes randoms que envia el piglin brute al matar a un jugador.
      * @returns {void}
      * @author HaJuegos - 07-08-2026
@@ -220,43 +156,38 @@ class PlyEventsManager {
     }
 
     /**
-     * Metodo auxiliar que controla la logica del timer del delfin en estado de loop para cada jugador.
-     * @param {mc.Player} ply Jugador en concreto a analizar.
-     * @param {number} mns Minutos a tener en cuenta.
-     * @param {boolean} restart Si requiere o no un reinicio forzado para empezar desde un nuevo punto de partida.
-     * @returns {void}
+     * Metodo principal que controla los eventos del timer del delfin en caso de ser necesario.
+     * @author HaJuegos - 05-04-2026
      * @private
-     * @author HaJuegos - 26-06-2026
      */
-    private timerDolphinSystem(ply: mc.Player, mns: number, restart: boolean): void {
-        customEventsManager.startTimerLocal({
-            sourcePly: ply,
-            timerId: 'ha:timer_dolphin',
-            initialMns: mns,
-            forceRestart: restart,
-            onTimerStarts: (ply) => {
-                ply.sendMessage({ rawtext: [{ translate: 'chat.system.hit_by_dolphin', with: { rawtext: [{ text: `${mns}` }] } }] });
-            },
-            onSecondPass: (ply, timer) => {
-                ply.onScreenDisplay.setActionBar({
-                    rawtext: [
-                        {
-                            translate: 'ui.system.dolphin_timer',
-                            with: { rawtext: [{ text: `${timer}` }] }
-                        }
-                    ]
-                });
+    private dolphinSystem(): void {
+        worldToolsSimplified.setLoop(() => {
+            for (const ply of mc.world.getAllPlayers()) {
+                const seconds = worldToolsSimplified.getScoreInObj(ply, 'ha:dolphin_s');
 
+                if (seconds <= 0) {
+                    if (ply.hasTag('ha:dolphin_active')) {
+                        ply.removeTag('ha:dolphin_active');
+                        ply.triggerEvent('ha:set_normal_breath');
+                    }
+
+                    continue;
+                }
+
+                if (!ply.hasTag('ha:dolphin_active')) {
+                    ply.addTag('ha:dolphin_active');
+                }
+
+                const minutes = Math.floor(seconds / 60);
+                const scnds = seconds % 60;
+                const mStr = minutes.toString().padStart(2, '0');
+                const sStr = scnds.toString().padStart(2, '0');
+
+                ply.onScreenDisplay.setActionBar({ rawtext: [{ translate: 'ui.system.dolphin_timer', with: { rawtext: [{ text: `${mStr}:${sStr}` }] } }] });
                 ply.playSound('random.click', { pitch: 1.5 });
                 ply.triggerEvent('ha:set_remove_breath');
-            },
-            onMinutePass: (ply) => {
-                worldToolsSimplified.changeScoreInObj(ply, 'dolphinTimer', 'add', -1);
-            },
-            onTimerEnds: (ply) => {
-                ply.triggerEvent('ha:set_normal_breath');
             }
-        });
+        }, worldToolsSimplified.convertSecondsToTicks(1));
     }
 
     /**
@@ -491,47 +422,49 @@ class PlyEventsManager {
     }
 
     /**
-     * Metodo auxiliar que controla la logica de los timers de la trampa de oso.
-     * @param {mc.Player} ply Jugador en concreto al cual sera afectado.
-     * @param {number} scnds Los segundos a conciderar para iniciar el timer.
-     * @param {boolean} restart Si es necesario un reinicio forzado para iniciar desde un nuevo punto de partida.
-     * @returns {void} 
-     * @private
-     * @author HaJuegos - 26-06-2026
-     */
-    private timerBearTrap(ply: mc.Player, scnds: number, restart: boolean): void {
-        customEventsManager.startTimerLocal({
-            timerId: 'ha:timer_bear_trap',
-            sourcePly: ply,
-            initialScnds: scnds,
-            forceRestart: restart,
-            onTimerStarts: (ply) => {
-                ply.sendMessage({ translate: 'chat.system.timer_bear_trap.starts', with: { rawtext: [{ text: `${scnds}` }] } });
-                ply.triggerEvent('ha:set_in_trap_mode');
+    * Timer que controla el tiempo de estadia de una trampa de oso pegada a un jugador y sus respectivos eventos.
+    * @returns {void}
+    * @author HaJuegos - 09-06-2026
+    * @private
+    */
+    private bearTrapSystem(): void {
+        afterEventsSimplified.onPlayerSpawns(({ player: ply }) => {
+            if (!ply.isValid) return;
 
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Movement, false);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Sneak, false);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Mount, false);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Jump, false);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Dismount, false);
-            },
-            onSecondPass: (ply) => {
-                ply.playSound('random.click', { pitch: 1.5 });
-                ply.applyDamage(2, { cause: mc.EntityDamageCause.thorns, damagingEntity: ply });
-
-                worldToolsSimplified.changeScoreInObj(ply, 'timerBearTrap', 'add', -1);
-            },
-            onTimerEnds: (ply) => {
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Movement, true);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Sneak, true);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Mount, true);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Jump, true);
-                ply.inputPermissions.setPermissionCategory(mc.InputPermissionCategory.Dismount, true);
-
-                ply.playSound('mob.guardian.death');
-                ply.triggerEvent('ha:remove_in_trap_mode');
-            }
+            ply.removeTag('ha:bear_trap_applied');
         });
+
+        worldToolsSimplified.setLoop(() => {
+            for (const ply of mc.world.getAllPlayers()) {
+                const active = ply.hasTag('ha:bear_trap_active');
+                const applied = ply.hasTag('ha:bear_trap_applied');
+
+                if (!active) {
+                    if (applied || ply.hasTag('ha:bear_trap_clear')) {
+                        ply.removeTag('ha:bear_trap_applied');
+                        ply.removeTag('ha:bear_trap_clear');
+
+                        ply.triggerEvent('ha:remove_in_trap_mode');
+                        ply.playSound('mob.guardian.death');
+                    }
+
+                    continue;
+                }
+
+                if (!applied) {
+                    ply.triggerEvent('ha:set_in_trap_mode');
+                    ply.addTag('ha:bear_trap_applied');
+                }
+
+                if (ply.hasTag('ha:bear_trap_notify')) {
+                    ply.removeTag('ha:bear_trap_notify');
+
+                    const seconds = worldToolsSimplified.getScoreInObj(ply, 'timerBearTrap');
+
+                    ply.sendMessage({ translate: 'chat.system.timer_bear_trap.starts', with: { rawtext: [{ text: `${seconds}` }] } });
+                }
+            }
+        }, 2);
     }
 
     /**

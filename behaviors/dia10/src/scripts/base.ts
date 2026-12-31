@@ -51,14 +51,19 @@ export class TL15DBaseManager {
      * @author HaJuegos - 12-07-2026
      * @protected
      */
-    protected getEntityDataWorld(): Promise<mc.Entity> {
-        return new Promise((r) => {
-            worldToolsSimplified.setRun(() => {
-                const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
-                const entity = over.getEntities({ type: 'ha:data_world' })[0];
+    protected async getEntityDataWorld(): Promise<mc.Entity> {
+        await mc.system.waitTicks(1);
 
-                r(entity);
-            });
-        });
+        const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
+
+        for (let i = 0; i < 40; i++) {
+            const entity = over.getEntities({ type: 'ha:data_world' }).find(entity => entity.isValid);
+
+            if (entity) return entity;
+
+            await mc.system.waitTicks(5);
+        }
+
+        throw new Error('[CATLOG] Error: No se pudo obtener worlddata después de 10 segundos.');
     }
 }

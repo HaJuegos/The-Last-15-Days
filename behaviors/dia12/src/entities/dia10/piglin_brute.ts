@@ -1210,7 +1210,7 @@ export const PiglinBruteEntity = BPEntityTemplates.PiglinBruteTemplate({
             }),
             new BPEntityComponents.SetIsHiddenWhenInvisible(),
             new BPEntityComponents.SetLoot({
-                table: "loot_tables/entities/custom/cautious_drops/piglin_brute.json"
+                table: "loot_tables/entities/custom/cautious_drops/brute.json"
             }),
             new BPEntityComponents.SetMovement({
                 value: 0.35

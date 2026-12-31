@@ -8,14 +8,13 @@ export const BruteArmorDrop = createBPLootTable({
             conditions: [
                 {
                     condition: "random_chance",
-                    chance: 0.3
+                    chance: 0.4
                 }
             ],
             entries: [
                 {
                     type: "item",
-                    name: "ha:cautious_chestplate",
-                    weight: 1
+                    name: "ha:cautious_chestplate"
                 }
             ]
         },
@@ -30,8 +29,7 @@ export const BruteArmorDrop = createBPLootTable({
             entries: [
                 {
                     type: "item",
-                    name: MinecraftItemTypes.EnchantedGoldenApple,
-                    weight: 1
+                    name: MinecraftItemTypes.EnchantedGoldenApple
                 }
             ]
         }

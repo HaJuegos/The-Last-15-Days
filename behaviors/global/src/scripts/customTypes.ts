@@ -14,7 +14,7 @@ export enum CustomDimensionsTypes {
  * @interface DebuffData
  * @author HaJuegos - 20-05-2026
  */
-interface DebuffData {
+export interface DebuffData {
     /**
      * El ID del debuff en concreto.
      * @type {string}
@@ -64,6 +64,50 @@ interface DebuffData {
     eventsEndTimer: (ply: mc.Player) => void;
 }
 
-export type {
-    DebuffData
-};
+/**
+ * Lista de timers persistentes a considerar sobre los debuffs.
+ * @typedef {DebuffId}
+ * @author HaJuegos - 30-12-2026
+ * @export
+ */
+export type DebuffId = 'abyssal' | 'colossus' | 'hunger' | 'shadows' | 'soul' | 'fury' | 'void';
+
+/**
+ * Lista de timers persistentes finales a considerar.
+ * @typedef {PersistentTimerId}
+ * @author HaJuegos - 30-12-2026
+ * @export
+ */
+export type PersistentTimerId = 'dolphin' | 'bear_trap' | `debuff_${DebuffId}`;
+
+/**
+ * Parametros en concreto a considerar para los parametros de un nuevo timer persistente a crear o modificar o eliminar.
+ * @interface PersistentTimerData
+ * @author HaJuegos - 30-12-2026
+ * @export
+ */
+export interface PersistentTimerData {
+    /**
+     * Tiempo muerto del timer a añadir.
+     * @type {number}
+     */
+    deadline: number;
+
+    /**
+     * (Opcional) Combo adiccional a añadir al timer.
+     * @type {?number}
+     */
+    combo?: number;
+
+    /**
+     * (Opcional) Lista de permisos a ejecutar el timer por medio de bools.
+     * @type {?boolean[]}
+     */
+    permissions?: boolean[];
+
+    /**
+     * (Opcional) Ultimo daño a considerar del timer ejecutando.
+     * @type {?number}
+     */
+    lastDamage?: number;
+}

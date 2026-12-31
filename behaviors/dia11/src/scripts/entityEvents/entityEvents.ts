@@ -87,8 +87,7 @@ class EntityEventsManager extends TL15DBaseManager {
                     } break;
                     case vanilla.MinecraftEntityTypes.Dolphin: {
                         if (hitEntity instanceof mc.Player) {
-                            worldToolsSimplified.changeScoreInObj(hitEntity, 'dolphinTimer', 'add', 3);
-                            hitEntity.addTag('hasDolphinDamage');
+                            hitEntity.runCommand('scriptevent ha:timer_dolphin_add');
                         }
                     } break;
                     case vanilla.MinecraftEntityTypes.ZombieHorse:
@@ -200,12 +199,11 @@ class EntityEventsManager extends TL15DBaseManager {
                         }
                     } break;
                     case 'ha:bear_trap': {
+                        if (!(hitEntity instanceof mc.Player)) break;
+
                         sourceEntity.triggerEvent('ha:start_despawn');
 
-                        worldToolsSimplified.changeScoreInObj(hitEntity as mc.Player, 'timerBearTrap', 'add', 5);
-
-                        hitEntity.triggerEvent('ha:set_in_trap_mode');
-                        hitEntity.addTag('hasBearTrap');
+                        hitEntity.runCommand('scriptevent ha:timer_bear_trap_add');
                     } break;
                 }
             }

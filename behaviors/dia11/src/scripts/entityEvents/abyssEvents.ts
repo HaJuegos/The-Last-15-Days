@@ -547,24 +547,22 @@ class AbbysDebuffsEvents extends TL15DBaseManager {
     constructor () {
         super();
 
-        // Eventos loops de los debuffs
-
-        worldToolsSimplified.setRun(() => {
-            for (const ply of mc.world.getAllPlayers()) {
-                this.loopTimersDebuff(ply, true);
-            }
-        });
-
         this.loopsSystem();
+        this.syncPendingDebuffs();
 
         // Eventos para asignar y detectar los debuffs.
 
         afterEventsSimplified.onEntityDie(async (args) => {
             const ply = args.deadEntity;
-            const entityWorldData = await this.getEntityDataWorld();
 
-            if (ply instanceof mc.Player) {
+            if (!(ply instanceof mc.Player)) return;
+
+            try {
+                const entityWorldData = await this.getEntityDataWorld();
+
                 this.changeTotalDebuff(entityWorldData);
+            } catch (e) {
+                console.warn('[CATLOG] Error: No se pudo registrar el debuff global.', e);
             }
         });
 
@@ -574,7 +572,8 @@ class AbbysDebuffsEvents extends TL15DBaseManager {
 
             if (!ply.hasTag('death')) {
                 worldToolsSimplified.setDelay(() => {
-                    this.checkDebuffsOnJoin(ply);
+                    if (!ply.isValid || ply.hasTag('death')) return;
+
                     this.checkPendingDebuffs(entityWorldData, ply);
                 }, worldToolsSimplified.convertSecondsToTicks(3));
             }
@@ -629,33 +628,23 @@ class AbbysDebuffsEvents extends TL15DBaseManager {
     }
 
     /**
-     * Metodo auxiliar que revisa los debuffs de un jugador en concreto a relogear el mundo para limpiarle los datos al mismo.
-     * @param {mc.Player} ply Jugador en concreto a limpiar.
+     * Metodo auxiliar que evalua y comprueba despues de 5 segundos si hay debuffs pendientes al inicializar el mundo.
      * @returns {void}
-     * @author HaJuegos - 04-08-2026
+     * @author HaJuegos - 30-12-2026
      * @private
      */
-    private checkDebuffsOnJoin(ply: mc.Player): void {
-        for (const debuff of this.possibleDebuffs) {
-            const totalMinutes = worldToolsSimplified.getScoreInObj(ply, debuff.timerScoreboard);
-            const currentCombo = worldToolsSimplified.getScoreInObj(ply, debuff.comboScoreboard);
-            const syncScore = `ha:${debuff.timerScoreboard}_sync_ply`;
+    private syncPendingDebuffs(): void {
+        worldToolsSimplified.setDelay(async () => {
+            try {
+                const entityWorldData = await this.getEntityDataWorld();
 
-            if (totalMinutes <= 0 || currentCombo <= 0) {
-                debuff.eventsEndTimer(ply);
-                worldToolsSimplified.changeScoreInObj(ply, debuff.timerScoreboard, 'set', 0);
-                worldToolsSimplified.changeScoreInObj(ply, debuff.comboScoreboard, 'set', 0);
-                worldToolsSimplified.changeScoreInObj(ply, syncScore, 'set', 0);
-                ply.setDynamicProperty(`ha:debuff_timer_${debuff.id}`, undefined);
-            } else {
-                debuff.eventsEndTimer(ply);
-                const debuffEvent = debuff.eventsCombo.find(ev => ev.specificCombo == currentCombo || (ev.minRangeCombo && currentCombo >= ev.minRangeCombo)) ?? debuff.eventsCombo[debuff.eventsCombo.length - 1];
+                for (const ply of mc.world.getAllPlayers()) {
+                    if (!ply.isValid || ply.hasTag('death')) continue;
 
-                debuffEvent.events(ply);
-            }
-        }
-
-        this.loopTimersDebuff(ply, true);
+                    this.checkPendingDebuffs(entityWorldData, ply);
+                }
+            } catch { }
+        }, worldToolsSimplified.convertSecondsToTicks(5));
     }
 
     /**
@@ -668,82 +657,27 @@ class AbbysDebuffsEvents extends TL15DBaseManager {
         let tickCount = 0;
 
         worldToolsSimplified.setLoop(() => {
+            tickCount = (tickCount + 1) % 10;
+
             const plys = mc.world.getAllPlayers();
 
             for (const ply of plys) {
+                for (const debuff of this.possibleDebuffs) {
+                    try {
+                        this.processDebuffState(ply, debuff);
+                    } catch { }
+                }
+
                 const tags = ply.getTags();
 
                 this.checkNetheriteArmor(ply, tags);
                 this.shadowsSystem(ply, tags);
 
-                if (tickCount % 10 == 0) {
+                if (tickCount == 0) {
                     this.hungerSystem(ply, tags);
                 }
             }
         }, worldToolsSimplified.convertSecondsToTicks(1));
-    }
-
-    /**
-     * Metodo principal encargado de los timers locales de los debuffs por jugador para ir restandolos poco a poco.
-     * @param {mc.Player} ply Jugador en concreto afectado.
-     * @returns {void}
-     * @author HaJuegos - 20-05-2026
-     * @private
-     */
-    private loopTimersDebuff(ply: mc.Player, forceRegister: boolean = false): void {
-        for (const debuff of this.possibleDebuffs) {
-            const totalMinutes = worldToolsSimplified.getScoreInObj(ply, debuff.timerScoreboard);
-            const currentCombo = worldToolsSimplified.getScoreInObj(ply, debuff.comboScoreboard);
-            const syncScore = `ha:${debuff.timerScoreboard}_sync_ply`;
-
-            if (totalMinutes <= 0) {
-                if (currentCombo > 0) {
-                    worldToolsSimplified.changeScoreInObj(ply, syncScore, 'set', 0);
-                    ply.setDynamicProperty(`ha:debuff_timer_${debuff.id}`, undefined);
-                    debuff.eventsEndTimer(ply);
-                    worldToolsSimplified.changeScoreInObj(ply, debuff.timerScoreboard, 'set', 0);
-                    worldToolsSimplified.changeScoreInObj(ply, debuff.comboScoreboard, 'set', 0);
-                }
-
-                continue;
-            }
-
-            if (!forceRegister) {
-                let lastRegister = worldToolsSimplified.getScoreInObj(ply, syncScore);
-
-                if (lastRegister == totalMinutes) continue;
-            }
-
-            worldToolsSimplified.changeScoreInObj(ply, syncScore, 'set', totalMinutes);
-            ply.setDynamicProperty(`ha:debuff_timer_${debuff.id}`, Date.now() + totalMinutes * 60000);
-
-            customEventsManager.startTimerLocal({
-                timerId: `ha:debuff_timer_${debuff.id}_${ply.id}`,
-                sourcePly: ply,
-                initialMns: totalMinutes,
-                forceRestart: true,
-                onMinutePass: (ply) => {
-                    const actualTime = worldToolsSimplified.getScoreInObj(ply, debuff.timerScoreboard);
-
-                    if (actualTime > 0) {
-                        worldToolsSimplified.changeScoreInObj(ply, debuff.timerScoreboard, 'add', -1);
-                        worldToolsSimplified.changeScoreInObj(ply, syncScore, 'add', -1);
-                    }
-                },
-                onTimerEnds: (ply) => {
-                    worldToolsSimplified.changeScoreInObj(ply, syncScore, 'set', 0);
-                    ply.setDynamicProperty(`ha:debuff_timer_${debuff.id}`, undefined);
-
-                    debuff.eventsEndTimer(ply);
-
-                    worldToolsSimplified.changeScoreInObj(ply, debuff.timerScoreboard, 'set', 0);
-                    worldToolsSimplified.changeScoreInObj(ply, debuff.comboScoreboard, 'set', 0);
-
-                    ply.sendMessage({ rawtext: [{ translate: 'chat.system.debuff_end_timer', with: { rawtext: [{ translate: `${debuff.translationKey}` }] } }] });
-                    ply.playSound('mob.guardian.death');
-                }
-            });
-        }
     }
 
     /**
@@ -763,6 +697,8 @@ class AbbysDebuffsEvents extends TL15DBaseManager {
             worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:stack_debuffs', 'set', 1);
         }
 
+        entityWorldData.runCommand('scriptevent ha:backup_worlddata');
+
         for (const ply of plys) {
             this.checkPendingDebuffs(entityWorldData, ply);
         }
@@ -777,47 +713,113 @@ class AbbysDebuffsEvents extends TL15DBaseManager {
      * @private
      */
     private checkPendingDebuffs(entityWorldData: mc.Entity, ply: mc.Player): void {
+        if (!ply.isValid || ply.hasTag('death')) return;
+
         const debuffsState = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:debuffs_state');
         const totalDebuffsGlobal = worldToolsSimplified.getScoreInObj(entityWorldData, 'ha:stack_debuffs');
         const totalDebuffsPly = worldToolsSimplified.getScoreInObj(ply, 'ha:stack_debuffs');
 
         if (debuffsState == 0) return;
+        if (totalDebuffsGlobal <= totalDebuffsPly) return;
 
-        if (totalDebuffsGlobal == 0 || (totalDebuffsGlobal == totalDebuffsPly)) {
-            this.loopTimersDebuff(ply, true);
-            return;
-        };
+        const pending = totalDebuffsGlobal - totalDebuffsPly;
 
-        const totalNewDebuffs = totalDebuffsGlobal - totalDebuffsPly;
+        for (let i = 0; i < pending; i++) {
+            const index = Math.floor(Math.random() * this.possibleDebuffs.length);
+            const debuff = this.possibleDebuffs[index];
+            const assignment = totalDebuffsPly + i + 1;
 
-        worldToolsSimplified.changeScoreInObj(ply, 'ha:stack_debuffs', 'set', totalDebuffsGlobal);
+            ply.runCommand(`scriptevent ha:timer_debuff_add ${debuff.id} ${assignment}`);
+        }
+    }
 
-        for (let i = 1; i <= totalNewDebuffs; i++) {
-            const randomDebuffI = Math.floor(Math.random() * this.possibleDebuffs.length);
-            const randomDebuff = this.possibleDebuffs[randomDebuffI];
-            const rawCombo = worldToolsSimplified.changeScoreInObj(ply, randomDebuff.comboScoreboard, 'add', 1) as number;
-            const finalCombo = Math.min(rawCombo, 6);
+    /**
+     * Metodo auxiliar principal que lee y asigna los debuffs pendientes de un jugador en concreto. 
+     * @param {mc.Player} ply Jugador en concreto. 
+     * @param {DebuffData} debuff Debuff a considerar.
+     * @returns {void}
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private processDebuffState(ply: mc.Player, debuff: DebuffData): void {
+        const id = debuff.id;
+        const clearTag = `ha:clear_debuff_${id}`;
+        const restoreTag = `ha:restore_debuff_${id}`;
+        const applyTag = `ha:apply_debuff_${id}`;
 
-            if (rawCombo > 6) {
-                worldToolsSimplified.changeScoreInObj(ply, randomDebuff.comboScoreboard, 'set', 6);
+        if (ply.hasTag(clearTag)) {
+            debuff.eventsEndTimer(ply);
+
+            ply.removeTag(clearTag);
+
+            if (ply.hasTag(applyTag) || ply.hasTag(restoreTag)) {
+                return;
             }
 
-            worldToolsSimplified.changeScoreInObj(ply, randomDebuff.timerScoreboard, 'add', 10);
-
-            const baseDelay = worldToolsSimplified.convertSecondsToTicks(1);
-            const constantDelay = i == 1 ? baseDelay : baseDelay + worldToolsSimplified.convertSecondsToTicks(i - 1);
-
-            worldToolsSimplified.setDelay(() => {
-                ply.playSound('ui.abyss_attack.start');
-                ply.onScreenDisplay.setTitle(`${randomDebuff.idTitleUI}${(finalCombo >= 6) ? 6 : finalCombo}`);
-
-                worldToolsSimplified.setDelay(() => {
-                    this.setDebuffEvents(ply, randomDebuff, finalCombo);
-                }, worldToolsSimplified.convertSecondsToTicks(1));
-            }, constantDelay);
+            ply.sendMessage({ rawtext: [{ translate: 'chat.system.debuff_end_timer', with: { rawtext: [{ translate: debuff.translationKey }] } }] });
+            ply.playSound('mob.guardian.death');
+            return;
         }
 
-        this.loopTimersDebuff(ply);
+        if (ply.hasTag('death')) return;
+
+        const apply = ply.hasTag(applyTag);
+        const restore = ply.hasTag(restoreTag);
+
+        if (!apply && !restore) return;
+
+        const combo = worldToolsSimplified.getScoreInObj(ply, debuff.comboScoreboard);
+        const seconds = worldToolsSimplified.getScoreInObj(ply, `ha:${id}_s`);
+
+        if (combo <= 0 || seconds <= 0) return;
+
+        ply.removeTag(applyTag);
+        ply.removeTag(restoreTag);
+
+        if (apply) {
+            this.scheduleDebuffEffects(ply, debuff, combo);
+            return;
+        }
+
+        debuff.eventsEndTimer(ply);
+
+        const event = debuff.eventsCombo.find(ev => ev.specificCombo === combo || (ev.minRangeCombo && combo >= ev.minRangeCombo)) ?? debuff.eventsCombo[debuff.eventsCombo.length - 1];
+
+        event?.events(ply);
+    }
+
+    /**
+     * Metodo auxiliar que procesa los debuffs los debuffs pendientes al jugador en concreto.
+     * @param {mc.Player} ply Jugador en concreto a considerar.
+     * @param {DebuffData} debuff Debuff a considerar.
+     * @param {number} combo Combo alcanzado del debuff.
+     * @returns {void}
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private scheduleDebuffEffects(ply: mc.Player, debuff: DebuffData, combo: number): void {
+        const revisionScore = `ha:${debuff.id}_rev`;
+        const revision = worldToolsSimplified.getScoreInObj(ply, revisionScore);
+
+        /**
+         * Funcion auxiliar que comprueba si el juador es valido para mostrar la alerta de debuffs y si este mismo esta activo.
+         * @returns {boolean} Devuelve bool dependiendo el caso.
+         * @author HaJuegos - 30-12-2026
+        */
+        const isActive = (): boolean => {
+            return ply.isValid && !ply.hasTag('death') && !ply.hasTag(`ha:clear_debuff_${debuff.id}`) && worldToolsSimplified.getScoreInObj(ply, revisionScore) === revision && worldToolsSimplified.getScoreInObj(ply, `ha:${debuff.id}_s`) > 0;
+        };
+
+        if (!isActive()) return;
+
+        ply.playSound('ui.abyss_attack.start');
+        ply.onScreenDisplay.setTitle(`${debuff.idTitleUI}${combo}`);
+
+        worldToolsSimplified.setDelay(() => {
+            if (!isActive()) return;
+
+            this.setDebuffEvents(ply, debuff, combo);
+        }, worldToolsSimplified.convertSecondsToTicks(1));
     }
 
     /**
@@ -1081,6 +1083,7 @@ class AbbysDebuffsEvents extends TL15DBaseManager {
      * @private
      */
     private furySystem(ply: mc.Player, tags: string[], onlyEffect: boolean = false, affectArmor: boolean = true): void {
+        if (!ply.isValid || ply.hasTag('ha:clear_debuff_fury')) return;
         if (this.globalFurySystem.has(ply.id)) return;
 
         this.globalFurySystem.add(ply.id);

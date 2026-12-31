@@ -311,6 +311,7 @@ export const TextsDef = new MetadataGeneratorManager([
                 "ui.custom_command.desc.change_royerbot_fight": "Comando que permite alternar y modificar características de la pelea del RoyerBot del Día 10.",
                 "ui.custom_command.desc.statistics": "Comando que te enseña todas las estadísticas del add-on y el total del add-on completado.",
                 "ui.custom_command.desc.summon_fakes": "Comando que genera una cantidad de jugadores falsos para depuracion personalizada.",
+                "ui.custom_command.desc.forcegobackrooms": "Comando que fuerza a los jugadores a ir a la dimensión de los backrooms.",
 
                 "ui.form_statistics.title": "§7§oEstadísticas del Add-on§r",
                 "ui.form_statistics.subtitle": "§7§oAquí verás todo lo que llevas completado del add-on. ¿Lograrás llegar al %1?§r",
@@ -404,6 +405,7 @@ export const TextsDef = new MetadataGeneratorManager([
                 "ui.custom_command.desc.change_royerbot_fight": "Command that allows you to toggle and modify the combat characteristics of the Day 10 RoyerBot.",
                 "ui.custom_command.desc.statistics": "Command that shows you all the add-on's statistics and the total progress made in the add-on.",
                 "ui.custom_command.desc.summon_fakes": "Command that generates a number of fake players for custom debugging.",
+                "ui.custom_command.desc.forcegobackrooms": "Command that forces players to go to the backrooms dimension.",
 
                 "ui.form_statistics.title": "§7§oAdd-on Stats§r",
                 "ui.form_statistics.subtitle": "§7§oHere's your overall progress in the add-on. Will you manage to hit %1?§r",
@@ -544,7 +546,10 @@ export const TextsDef = new MetadataGeneratorManager([
 
                 "chat.system.death.how_to_use_tp": "§5§l>> ¡Has muerto! Pero no fuiste baneado del servidor debido a que un administrador desactivó esa opción. Usa el comando /tpspectator <nombre> para teletransportarte a un jugador.",
 
-                "chat.system.error.noplaceblock_center_end": "§c§l>> No tienes permitido poner bloques en el centro de la isla. ¡No te pases de listo!"
+                "chat.system.error.noplaceblock_center_end": "§c§l>> No tienes permitido poner bloques en el centro de la isla. ¡No te pases de listo!",
+
+                "chat.system.send_to_back.plys": "§7>> Has enviado a %1 a la dimensión de los backrooms forzadamente",
+                "chat.system.soul_link.peding_revival": "§4>> No se puede revivir a %1 debido a que ya tiene una revivida pendiente",
             },
             english: {
                 "chat.system.resquicio_start": "§c§l>>§r§c ¡%1 caused a §4§lHellish Rift§r!",
@@ -671,7 +676,10 @@ export const TextsDef = new MetadataGeneratorManager([
 
                 "chat.system.death.how_to_use_tp": "§5§l>> You've died! But you weren't banned from the server because an administrator disabled that option. Use the command /tpspectator <name> to teleport to a player.",
 
-                "chat.system.error.noplaceblock_center_end": "§c§l>> You're not allowed to place blocks in the center of the island. Don't get too clever!"
+                "chat.system.error.noplaceblock_center_end": "§c§l>> You're not allowed to place blocks in the center of the island. Don't get too clever!",
+
+                "chat.system.send_to_back.plys": "§7>> You have forcibly sent %1 to the Backrooms dimension",
+                "chat.system.soul_link.peding_revival": "§4>> %1 cannot be revived because they already have a pending revival",
             }
         }
     },

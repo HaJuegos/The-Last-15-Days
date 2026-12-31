@@ -95,6 +95,15 @@ export class TL15DBaseManager {
     };
 
     /**
+     * Variable general donde se va a almacenar los datos de respaldo.
+     * @type {string}
+     * @author HaJuegos - 30-12-2026
+     * @readonly
+     * @private
+     */
+    private readonly worldDataBackupKey: string = 'ha:worlddata_backup';
+
+    /**
      * Metodo auxiliar que obtiene datos del rango personalizado por nombre.
      * @param {string} name Nombre del jugador.
      * @param {boolean} isOp Condicion a validar si el jugador es operador o no.
@@ -227,6 +236,13 @@ export class TL15DBaseManager {
         }
 
         return TL15DBaseManager.pendingData ??= this.loadWorldData().then(entity => {
+            const objective = worldToolsSimplified.getOrCreateScoreboardObj('ha:debuffs_state') as mc.ScoreboardObjective;
+
+            if (!objective.hasParticipant(entity)) {
+                objective.setScore(entity, 1);
+                this.backupWorldData(entity);
+            }
+
             TL15DBaseManager.cachedData = entity;
 
             return entity;
@@ -248,10 +264,9 @@ export class TL15DBaseManager {
         const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
         const key = 'ha:data_world_location';
         const saved = mc.world.getDynamicProperty(key) as mc.Vector3 | undefined;
-
-        const existing = over.getEntities({ type: 'ha:data_world' });
-        const spawnLoc = saved ?? existing[0]?.location ?? over.getPlayers()[0]?.location ?? { x: 0, y: 0, z: 0 };
-
+        const findEntity = () => over.getEntities({ type: 'ha:data_world' }).find(entity => entity.isValid);
+        const existing = findEntity();
+        const spawnLoc = saved ?? existing?.location ?? over.getPlayers()[0]?.location ?? { x: 0, y: 0, z: 0 };
         const area = await worldToolsSimplified.getOrCreateTickingArea('ha:spawn_area', {
             dimension: over,
             from: spawnLoc,
@@ -259,31 +274,160 @@ export class TL15DBaseManager {
         });
 
         if (!area) {
-            throw new Error();
+            throw new Error('[CATLOG] Error: No se pudo cargar el área de worlddata.');
         }
 
-        await mc.system.waitTicks(5);
+        for (let i = 0; i < 20; i++) {
+            if (over.isChunkLoaded(spawnLoc)) break;
 
-        const entities = over.getEntities({ type: 'ha:data_world' });
-
-        if (entities.length > 0) {
-            const entity = entities[0];
-
-            mc.world.setDynamicProperty(key, entity.location);
-
-            return entity;
+            await mc.system.waitTicks(5);
         }
 
-        if (saved) {
-            throw new Error();
+        if (!over.isChunkLoaded(spawnLoc)) {
+            throw new Error('[CATLOG] Error: El chunk de worlddata no está cargado.');
+        }
+
+        const attempts = saved ? 10 : 2;
+
+        for (let i = 0; i < attempts; i++) {
+            const entity = findEntity();
+
+            if (entity) {
+                mc.world.setDynamicProperty(key, entity.location);
+
+                return entity;
+            }
+
+            await mc.system.waitTicks(5);
+        }
+
+        const recovered = findEntity();
+
+        if (recovered) return recovered;
+
+        if (!over.isChunkLoaded(spawnLoc)) {
+            throw new Error('[CATLOG] Error: El chunk de worlddata se descargó.');
         }
 
         const entity = over.spawnEntity('ha:data_world' as mc.VanillaEntityIdentifier, spawnLoc);
 
         mc.world.setDynamicProperty(key, entity.location);
 
-        worldToolsSimplified.changeScoreInObj(entity, 'ha:debuffs_state', 'set', 1);
+        try {
+            const restored = this.restoreWorldData(entity);
 
-        return entity;
+            if (!restored) {
+                worldToolsSimplified.changeScoreInObj(entity, 'ha:debuffs_state', 'set', 1);
+                this.backupWorldData(entity);
+            }
+
+            if (saved) {
+                console.warn(restored ? '[CATLOG] Info: Worlddata regenerada y datos recuperados.' : '[CATLOG] Error: Worlddata regenerada sin respaldo disponible.');
+            }
+
+            return entity;
+        } catch (e) {
+            if (entity.isValid) {
+                entity.remove();
+            };
+
+            throw e;
+        }
+    }
+
+    /**
+     * Metodo auxiliar principal que copia los datos de world entity como copia de seguridad.
+     * @param {mc.Entity} entity Entidad en cuestion a considerar.
+     * @returns {void}
+     * @author HaJuegos - 30-12-2026
+     * @protected
+     */
+    protected backupWorldData(entity: mc.Entity): void {
+        if (!entity.isValid) return;
+
+        const backup: Record<string, number> = {};
+
+        for (const objective of mc.world.scoreboard.getObjectives()) {
+            if (!objective.hasParticipant(entity)) continue;
+
+            const score = objective.getScore(entity);
+
+            if (typeof score === 'number') {
+                backup[objective.id] = score;
+            }
+        }
+
+        const serialized = JSON.stringify(backup);
+        const previous = mc.world.getDynamicProperty(this.worldDataBackupKey);
+
+        if (serialized === previous) return;
+
+        if (typeof previous === 'string') {
+            try {
+                const parsed = JSON.parse(previous);
+
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.values(parsed).every(Number.isSafeInteger)) {
+                    mc.world.setDynamicProperty('ha:worlddata_backup_previous', previous);
+                }
+            } catch {
+                console.warn('[CATLOG] Error: El respaldo anterior de worlddata está corrupto.');
+            }
+        }
+
+        mc.world.setDynamicProperty(this.worldDataBackupKey, serialized);
+    }
+
+    /**
+     * Metodo auxiliar principal que restaura la copia de los datos de world entity.
+     * @param {mc.Entity} entity Entidad en cuestion a considerar.
+     * @returns {boolean} Devuelve bool dependiendo si salio bien o no.
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private restoreWorldData(entity: mc.Entity): boolean {
+        if (!entity.isValid) return false;
+
+        const keys = [
+            this.worldDataBackupKey,
+            'ha:worlddata_backup_previous'
+        ];
+
+        for (const key of keys) {
+            const raw = mc.world.getDynamicProperty(key);
+
+            if (typeof raw !== 'string') continue;
+
+            let backup: Record<string, number>;
+
+            try {
+                backup = JSON.parse(raw);
+
+                if (!backup || typeof backup !== 'object' || Array.isArray(backup) || !Object.values(backup).every(value => Number.isInteger(value) && value >= -2147483648 && value <= 2147483647)) {
+                    throw new Error('[CATLOG] Error: Estructura de respaldo inválida.');
+                }
+            } catch (e) {
+                console.warn(`[CATLOG] Error: Respaldo corrupto: ${key}`, e);
+
+                mc.world.setDynamicProperty(`${key}_corrupt`, raw);
+
+                continue;
+            }
+
+            for (const [id, value] of Object.entries(backup)) {
+                const objective = mc.world.scoreboard.getObjective(id) ?? mc.world.scoreboard.addObjective(id);
+
+                objective.setScore(entity, value);
+            }
+
+            if (key !== this.worldDataBackupKey) {
+                console.warn('[CATLOG] Info: Worlddata recuperada desde el respaldo secundario.');
+
+                mc.world.setDynamicProperty(this.worldDataBackupKey, raw);
+            }
+
+            return true;
+        }
+
+        return false;
     }
 }

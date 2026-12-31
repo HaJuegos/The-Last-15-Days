@@ -78,8 +78,7 @@ class EntityEventsManager extends TL15DBaseManager {
                     } break;
                     case vanilla.MinecraftEntityTypes.Dolphin: {
                         if (hitEntity instanceof mc.Player) {
-                            worldToolsSimplified.changeScoreInObj(hitEntity, 'dolphinTimer', 'add', 3);
-                            hitEntity.addTag('hasDolphinDamage');
+                            hitEntity.runCommand('scriptevent ha:timer_dolphin_add');
                         }
                     } break;
                     case vanilla.MinecraftEntityTypes.ZombieHorse:

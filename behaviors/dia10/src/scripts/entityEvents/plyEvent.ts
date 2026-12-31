@@ -98,38 +98,6 @@ class PlyEventsManager {
     }
 
     /**
-     * Metodo principal que controla los eventos del timer del delfin en caso de ser necesario.
-     * @author HaJuegos - 05-04-2026
-     * @private
-     */
-    private dolphinSystem(): void {
-        afterEventsSimplified.onPlayerSpawns((args) => {
-            const ply = args.player;
-            const mns = (worldToolsSimplified.getScoreInObj(ply, 'dolphinTimer') as number ?? 0);
-
-            if (mns > 0) {
-                this.timerDolphinSystem(ply, mns, false);
-            }
-        });
-
-        worldToolsSimplified.setLoop(() => {
-            const plys = mc.world.getAllPlayers();
-
-            for (const ply of plys) {
-                if (ply.hasTag('hasDolphinDamage')) {
-
-                    ply.removeTag('hasDolphinDamage');
-                    ply.setDynamicProperty('ha:timer_dolphin', undefined);
-
-                    const mns = (worldToolsSimplified.getScoreInObj(ply, 'dolphinTimer') as number ?? 0);
-
-                    this.timerDolphinSystem(ply, mns, true);
-                }
-            }
-        }, worldToolsSimplified.convertSecondsToTicks(1));
-    }
-
-    /**
      * Metodo auxiliar que controla los mensajes randoms que envia el piglin brute al matar a un jugador.
      * @returns {void}
      * @author HaJuegos - 07-08-2026
@@ -164,43 +132,38 @@ class PlyEventsManager {
     }
 
     /**
-     * Metodo auxiliar que controla la logica del timer del delfin en estado de loop para cada jugador.
-     * @param {mc.Player} ply Jugador en concreto a analizar.
-     * @param {number} mns Minutos a tener en cuenta.
-     * @param {boolean} restart Si requiere o no un reinicio forzado para empezar desde un nuevo punto de partida.
-     * @returns {void}
+     * Metodo principal que controla los eventos del timer del delfin en caso de ser necesario.
+     * @author HaJuegos - 05-04-2026
      * @private
-     * @author HaJuegos - 26-06-2026
      */
-    private timerDolphinSystem(ply: mc.Player, mns: number, restart: boolean): void {
-        customEventsManager.startTimerLocal({
-            sourcePly: ply,
-            timerId: 'ha:timer_dolphin',
-            initialMns: mns,
-            forceRestart: restart,
-            onTimerStarts: (ply) => {
-                ply.sendMessage({ rawtext: [{ translate: 'chat.system.hit_by_dolphin', with: { rawtext: [{ text: `${mns}` }] } }] });
-            },
-            onSecondPass: (ply, timer) => {
-                ply.onScreenDisplay.setActionBar({
-                    rawtext: [
-                        {
-                            translate: 'ui.system.dolphin_timer',
-                            with: { rawtext: [{ text: `${timer}` }] }
-                        }
-                    ]
-                });
+    private dolphinSystem(): void {
+        worldToolsSimplified.setLoop(() => {
+            for (const ply of mc.world.getAllPlayers()) {
+                const seconds = worldToolsSimplified.getScoreInObj(ply, 'ha:dolphin_s');
 
+                if (seconds <= 0) {
+                    if (ply.hasTag('ha:dolphin_active')) {
+                        ply.removeTag('ha:dolphin_active');
+                        ply.triggerEvent('ha:set_normal_breath');
+                    }
+
+                    continue;
+                }
+
+                if (!ply.hasTag('ha:dolphin_active')) {
+                    ply.addTag('ha:dolphin_active');
+                }
+
+                const minutes = Math.floor(seconds / 60);
+                const scnds = seconds % 60;
+                const mStr = minutes.toString().padStart(2, '0');
+                const sStr = scnds.toString().padStart(2, '0');
+
+                ply.onScreenDisplay.setActionBar({ rawtext: [{ translate: 'ui.system.dolphin_timer', with: { rawtext: [{ text: `${mStr}:${sStr}` }] } }] });
                 ply.playSound('random.click', { pitch: 1.5 });
                 ply.triggerEvent('ha:set_remove_breath');
-            },
-            onMinutePass: (ply) => {
-                worldToolsSimplified.changeScoreInObj(ply, 'dolphinTimer', 'add', -1);
-            },
-            onTimerEnds: (ply) => {
-                ply.triggerEvent('ha:set_normal_breath');
             }
-        });
+        }, worldToolsSimplified.convertSecondsToTicks(1));
     }
 
     /**

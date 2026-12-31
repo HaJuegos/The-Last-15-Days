@@ -50,7 +50,7 @@ class CustomDimensionsManager extends TL15DBaseManager {
             idPrefix: CustomDimensionsTypes.BackRooms,
             spawnLocation: { x: 0, y: 0, z: 0 },
             onCreateEvents: (dime, spawnCoords) => {
-                this.createBackRoomsTerrain(dime, spawnCoords);
+                this.startTerrain(dime, spawnCoords);
                 this.generateMobsBackRooms();
             }
         }
@@ -110,14 +110,6 @@ class CustomDimensionsManager extends TL15DBaseManager {
     private terrainRunning = false;
 
     /**
-     * Variable general que comprueba si el script esta revisando si el terreno esta bien generado para que no haya chunks vacios.
-     * @type {boolean}
-     * @author HaJuegos - 27-12-2026
-     * @private
-     */
-    private terrainChecked = false;
-
-    /**
      * Variable de estado general que comprueba si ya es valido para entrar a la dimension o no.
      * @type {boolean}
      * @author HaJuegos - 27-12-2026
@@ -150,6 +142,23 @@ class CustomDimensionsManager extends TL15DBaseManager {
      * @private
      */
     private readonly poisonTag = 'ha:backrooms_poison';
+
+    /**
+     * Variable general que almacena la cantidades de pasadas que necesita la generacion de los backrooms.
+     * @type {number}
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private terrainPasses = 0;
+
+    /**
+     * Variable general que almacena la cantidades maximas de pasadas que necesita la generacion de los backrooms.
+     * @type {number}
+     * @author HaJuegos - 30-12-2026
+     * @readonly
+     * @private
+     */
+    private readonly maxTerrainPasses = 3;
 
     /**
      * Eventos principales de la clase cuando es llamada o inicializada.
@@ -291,6 +300,8 @@ class CustomDimensionsManager extends TL15DBaseManager {
                 if (Math.random() >= 0.005) return;
 
                 await this.enterBackRoomsSequence(sourceEntity);
+            } else if (id == "ha:force_backrooms") {
+                await this.enterBackRoomsSequence(sourceEntity, true);
             }
         });
 
@@ -307,14 +318,14 @@ class CustomDimensionsManager extends TL15DBaseManager {
 
             if (!this.scenes.has(ply.id) && !this.isPlyElegible(ply)) return;
 
-            ply.setDynamicProperty(this.poisonAt, Date.now() + 600_000);
+            ply.setDynamicProperty(this.poisonAt, Date.now() + 180_000);
 
             ply.addTag('backroomsVisited');
 
             customEventsManager.startTimerLocal({
                 sourcePly: ply,
                 timerId: 'ha:timer_backrooms',
-                initialMns: 10,
+                initialMns: 3,
                 forceRestart: true,
                 onTimerEnds: (ply) => {
                     if (ply.isValid) {
@@ -413,7 +424,7 @@ class CustomDimensionsManager extends TL15DBaseManager {
         const poison = ply.getEffect('fatal_poison');
 
         if (!poison || (poison.amplifier === 0 && poison.duration <= 40)) {
-            ply.addEffect('fatal_poison', 80, { amplifier: 0, showParticles: false });
+            ply.addEffect('fatal_poison', worldToolsSimplified.convertSecondsToTicks(12), { amplifier: 0, showParticles: false });
             ply.addTag(this.poisonTag);
         }
     }
@@ -426,12 +437,13 @@ class CustomDimensionsManager extends TL15DBaseManager {
      * @private
      * @async
      */
-    private async enterBackRoomsSequence(ply: mc.Player): Promise<void> {
+    private async enterBackRoomsSequence(ply: mc.Player, isForced: boolean = false): Promise<void> {
         const id = ply.id;
         const target = CustomDimensionsTypes.BackRooms;
         const origin = ply.dimension.id;
 
-        if (origin == target || this.scenes.has(id) || ply.hasTag(this.sceneTag) || ply.hasTag('backroomsVisited')) return;
+        if (origin == target || this.scenes.has(id) || ply.hasTag(this.sceneTag)) return;
+        if (!isForced && (ply.hasTag('backroomsVisited') || !this.isPlyElegible(ply))) return;
 
         const scene = Symbol();
 
@@ -443,7 +455,7 @@ class CustomDimensionsManager extends TL15DBaseManager {
          * @returns {boolean} Devuelve bool dependiendo el caso.
          * @author HaJuegos - 27-12-2026
          */
-        const active = (dime: string) => ply.isValid && this.scenes.get(id) == scene && ply.dimension.id == dime && (dime === target || this.isPlyElegible(ply));
+        const active = (dime: string) => ply.isValid && this.scenes.get(id) == scene && ply.dimension.id == dime && (isForced || dime == target || this.isPlyElegible(ply));
 
         /**
          * Funcion auxiliar que añade un delay vacio en la logica.
@@ -679,6 +691,8 @@ class CustomDimensionsManager extends TL15DBaseManager {
             worldToolsSimplified.changeScoreInObj(data, 'ha:dimes_createds', 'set', totalDimes() == 0 ? 1 : totalDimes());
             worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:dimes_created_count', 'add', 1);
         }
+
+        this.backupWorldData(entityWorldData);
     }
 
     /**
@@ -998,8 +1012,6 @@ class CustomDimensionsManager extends TL15DBaseManager {
 
             await this.saveDime();
         }
-
-        this.terrainChecked = true;
     }
 
     /**
@@ -1011,17 +1023,31 @@ class CustomDimensionsManager extends TL15DBaseManager {
      * @private
      */
     private startTerrain(id: string, spawn: mc.Vector3): void {
-        if (this.terrainRunning || this.terrainChecked) return;
+        if (this.terrainRunning || this.terrainPasses >= this.maxTerrainPasses) return;
 
         this.terrainRunning = true;
 
-        void this.createBackRoomsTerrain(id, spawn).catch(e => {
-            console.warn(`[CATLOG] Error: Se reanudará la revisión del terreno de los backrooms.`, e, e.stack);
+        /**
+         * Funcion auxiliar que ejecuta las pasadas y construccion de terreno de los backrooms para asegurar su buena generacion final.
+         * @author HaJuegos - 30-12-2026
+         * @returns {*} 
+         * @async
+         */
+        const run = async () => {
+            const target = this.terrainPasses < 2 ? 2 : 3;
 
-            worldToolsSimplified.setDelay(() => {
-                this.startTerrain(id, spawn);
-            }, 100);
-        }).finally(() => {
+            while (this.terrainPasses < target) {
+                await this.createBackRoomsTerrain(id, spawn);
+
+                this.terrainPasses++;
+
+                if (this.terrainPasses < target) {
+                    await mc.system.waitTicks(40);
+                }
+            }
+        };
+
+        void run().catch(console.warn).finally(() => {
             this.terrainRunning = false;
         });
     }

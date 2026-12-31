@@ -44,6 +44,15 @@ class PlyEventsManager extends TL15DBaseManager {
     ];
 
     /**
+     * Variable global que almacena los jugadores a revivir por medio de soul link.
+     * @type {Set<string>}
+     * @author HaJuegos - 30-12-2026
+     * @readonly
+     * @private
+     */
+    private readonly revivingPlayers: Set<string> = new Set<string>();
+
+    /**
     * Eventos iniciales de la clase cuando es llamada o inicializada.
     * @constructor
     */
@@ -51,6 +60,7 @@ class PlyEventsManager extends TL15DBaseManager {
         super();
 
         this.plySpawnEvents();
+        this.pendingReviveSystem();
         this.deathEvents();
         this.chatManager();
         this.totemSystem();
@@ -237,84 +247,34 @@ class PlyEventsManager extends TL15DBaseManager {
                     worldToolsSimplified.changeScoreInObj(finalScore, 'ha:plys_linkeds', 'set', 1);
                     ply.runCommand(`function system/death_linked`);
                     ply.kill();
+                    return;
                 }
             }
 
-            if (ply.hasTag('banned') && firstSpawn) {
-                let isLinked = false;
+            if (firstSpawn && (ply.hasTag('banned') || ply.hasTag('death'))) {
+                const hasPendingRevive = participantsRevive.some(data => data.split(':')[1] === ply.id);
 
-                if (participantsRevive.length > 0) {
-                    for (const data of participantsRevive) {
-                        const [_, id] = data.split(':');
+                if (hasPendingRevive) {
+                    const revived = await this.reviveSoulLinked(ply);
 
-                        if (id == ply.id) {
-                            isLinked = true;
-                            objPendingRevive.removeParticipant(data);
+                    if (!ply.isValid) return;
+
+                    if (!revived && TL15DBaseManager.banState) {
+                        const stillPending = objPendingRevive.getParticipants().some(entry => entry.displayName.split(':')[1] === ply.id);
+
+                        if (!stillPending && ply.hasTag('banned')) {
+                            ply.runCommand(`kick "${ply.name}"`);
+                            return;
                         }
                     }
-                }
-
-                if (isLinked) {
-                    let spawnAgain!: { coords: mc.Vector3, dime: mc.Dimension; } | undefined;
-
-                    try {
-                        const plySpawn = ply.getSpawnPoint();
-
-                        if (plySpawn) {
-                            spawnAgain = { coords: { x: plySpawn.x, y: plySpawn.y, z: plySpawn.z }, dime: plySpawn.dimension };
-                        } else {
-                            const topBlock = over.getTopmostBlock({ x: 0, z: 0 });
-
-                            if (topBlock) {
-                                spawnAgain = { coords: { x: topBlock.location.x, y: topBlock.location.y + 1, z: topBlock.location.z }, dime: over };
-                            }
-                        }
-                    } catch {
-                        spawnAgain = { coords: { x: 0, y: 100, z: 0 }, dime: over };
-                    }
-
-                    if (spawnAgain) {
-                        ply.tryTeleport(spawnAgain.coords, { dimension: spawnAgain.dime });
-                    } else {
-                        ply.tryTeleport(mc.world.getDefaultSpawnLocation(), { dimension: over });
-                        ply.runCommand(`spreadplayers ~ ~ 0 10 @s ~`);
-                    }
-
-                    ply.runCommand(`function system/revive_ply_system`);
-                    worldToolsSimplified.sendMessageGlobal({ rawtext: [{ translate: 'chat.system.form_revival_ply.success.player_revive', with: { rawtext: [{ text: `${ply.name}` }] } }] });
                 } else if (TL15DBaseManager.banState) {
                     ply.runCommand(`kick "${ply.name}"`);
+                    return;
                 }
             }
 
-            if (!ply.hasTag('kit')) {
-                const obj = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title');
-                const plyInv = ply.getComponent(mc.EntityComponentTypes.Inventory)?.container;
-
-                if (!plyInv) return;
-
-                const listOfItems: mc.ItemStack[] = [
-                    new mc.ItemStack(vanilla.MinecraftItemTypes.TotemOfUndying),
-                    new mc.ItemStack(vanilla.MinecraftItemTypes.GoldenCarrot, 15),
-                    new mc.ItemStack(vanilla.MinecraftItemTypes.WaterBucket)
-                ];
-
-                for (const item of listOfItems) {
-                    plyInv.addItem(item);
-                }
-
-                if (ply.name == 'ShadowCat8651') {
-                    const randomAmount = Math.floor(Math.random() * 4) + 1;
-
-                    plyInv.addItem(new mc.ItemStack('ha:banana', randomAmount));
-                }
-
-                ply.addTag('kit');
-
-                ply.addEffect(vanilla.MinecraftEffectTypes.Resistance, worldToolsSimplified.convertSecondsToTicks(60), { amplifier: 100, showParticles: true });
-
-                worldToolsSimplified.setObjInDisplay('totalLives', mc.DisplaySlotId.Sidebar);
-                obj?.addScore('ui.scoreboard.scores.lives', 1);
+            if (!ply.hasTag('death') && !ply.hasTag('banned')) {
+                this.givePlayerKit(ply);
             }
 
             if (firstSpawn) {
@@ -336,6 +296,227 @@ class PlyEventsManager extends TL15DBaseManager {
             };
         });
     };
+
+    /**
+     * Metodo auxiliar que da el kit inicial a un jugador.
+     * @param {mc.Player} ply Jugador en concreto a considerar.
+     * @returns {boolean} Devuelve bool si funciono o no.
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private givePlayerKit(ply: mc.Player): boolean {
+        if (!ply.isValid) return false;
+        if (ply.hasTag('kit')) return true;
+
+        const inv = ply.getComponent(mc.EntityComponentTypes.Inventory)?.container;
+
+        if (!inv) return false;
+
+        const obj = worldToolsSimplified.getOrCreateScoreboardObj('totalLives', 'ui.scoreboard.obj.title');
+
+        const items: mc.ItemStack[] = [
+            new mc.ItemStack(vanilla.MinecraftItemTypes.TotemOfUndying),
+            new mc.ItemStack(vanilla.MinecraftItemTypes.GoldenCarrot, 15),
+            new mc.ItemStack(vanilla.MinecraftItemTypes.WaterBucket)
+        ];
+
+        if (ply.name == 'ShadowCat8651') {
+            const amount = Math.floor(Math.random() * 4) + 1;
+
+            items.push(new mc.ItemStack('ha:banana', amount));
+        }
+
+        for (const item of items) {
+            const remaining = inv.addItem(item);
+
+            if (remaining) {
+                ply.dimension.spawnItem(remaining, ply.location);
+            }
+        }
+
+        ply.addTag('kit');
+        ply.addEffect(vanilla.MinecraftEffectTypes.Resistance, worldToolsSimplified.convertSecondsToTicks(60), { amplifier: 100, showParticles: true });
+        worldToolsSimplified.setObjInDisplay('totalLives', mc.DisplaySlotId.Sidebar);
+        obj?.addScore('ui.scoreboard.scores.lives', 1);
+
+        return true;
+    }
+
+    /**
+     * Metodo auxiliar que teletransporta los jugadores revividos a un sitio seguro por medio del soul link.
+     * @param {mc.Player} ply Jugador en concreto a considerar.
+     * @returns {boolean} Devuelve bool si funciono o no.
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private async teleportRevivedPlayer(ply: mc.Player): Promise<boolean> {
+        const over = mc.world.getDimension(vanilla.MinecraftDimensionTypes.Overworld);
+        const spawn = ply.getSpawnPoint();
+
+        if (spawn) {
+            try {
+                const success = ply.tryTeleport(spawn, { dimension: spawn.dimension, checkForBlocks: true });
+
+                if (success) return true;
+            } catch { }
+        }
+
+        const areaId = 'ha:soul_link_spawn';
+        const defaultSpawn = mc.world.getDefaultSpawnLocation();
+
+        await worldToolsSimplified.getOrCreateTickingArea(areaId, { dimension: over, from: defaultSpawn, to: defaultSpawn });
+        await mc.system.waitTicks(5);
+
+        if (!ply.isValid) return false;
+
+        try {
+            const topBlock = over.getTopmostBlock({ x: defaultSpawn.x, z: defaultSpawn.z });
+
+            if (topBlock) {
+                const coords = {
+                    x: topBlock.x + 0.5,
+                    y: topBlock.y + 1,
+                    z: topBlock.z + 0.5
+                };
+
+                return ply.tryTeleport(coords, { dimension: over, checkForBlocks: true });
+            }
+        } catch { }
+
+        return false;
+    }
+
+    /**
+     * Metodo principal auxiliar que contiene la logica principal de revivir a jugadores por medio del soul link.
+     * @param {mc.Player} ply Jugador en concreto a considerar.
+     * @returns {Promise<boolean>} Devuelve bool dependiendo el caso.
+     * @author HaJuegos - 30-12-2026
+     * @private
+     * @async
+     */
+    private async reviveSoulLinked(ply: mc.Player): Promise<boolean> {
+        if (!ply.isValid) return false;
+
+        const id = ply.id;
+
+        if (this.revivingPlayers.has(id)) return false;
+
+        const pending = worldToolsSimplified.getOrCreateScoreboardObj('ha:pending_revive') as mc.ScoreboardObjective;
+        const entry = pending.getParticipants().find(participant => participant.displayName.split(':')[1] === id);
+
+        if (!entry) return false;
+
+        const isActive = (): boolean => {
+            return ply.isValid && this.hasValidSoulLink(id) && pending.hasParticipant(entry);
+        };
+
+        const links = mc.world.scoreboard.getObjective('ha:plys_linkeds');
+
+        if (!links) return false;
+
+        if (!this.hasValidSoulLink(id)) {
+            pending.removeParticipant(entry);
+            return false;
+        }
+
+        this.revivingPlayers.add(id);
+
+        try {
+            const completed = ply.getGameMode() === mc.GameMode.Survival && ply.hasTag('isLinked') && !ply.hasTag('death') && !ply.hasTag('banned');
+
+            if (!completed) {
+                if (!ply.hasTag('death') && !ply.hasTag('banned')) {
+                    return false;
+                }
+
+                if (!await this.teleportRevivedPlayer(ply)) {
+                    return false;
+                }
+
+                if (!isActive()) return false;
+
+                ply.runCommand('function system/revive_ply_system');
+
+                await mc.system.waitTicks(2);
+
+                if (!ply.isValid) return false;
+
+                if (!isActive()) {
+                    ply.removeTag('isLinked');
+                    ply.addTag('death');
+                    ply.addTag('banned');
+                    ply.setGameMode(mc.GameMode.Spectator);
+
+                    return false;
+                }
+
+                if (ply.getGameMode() !== mc.GameMode.Survival || ply.hasTag('death') || ply.hasTag('banned') || !ply.hasTag('isLinked')) {
+                    return false;
+                }
+            }
+
+            if (!this.givePlayerKit(ply)) return false;
+
+            this.dataDeath.delete(id);
+            pending.removeParticipant(entry);
+            worldToolsSimplified.sendMessageGlobal({ rawtext: [{ translate: 'chat.system.form_revival_ply.success.player_revive', with: { rawtext: [{ text: ply.name }] } }] });
+
+            return true;
+        } catch (e) {
+            console.warn(`[CATLOG] Error: No se puso revivir al jugador ${id} mediante Soul Link.`, e);
+
+            return false;
+        } finally {
+            this.revivingPlayers.delete(id);
+        }
+    }
+
+    /**
+     * Metodo auxiliar que revisa si hay jugadores pendientes por revivir por medio del soul link.
+     * @returns {void}
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private pendingReviveSystem(): void {
+        worldToolsSimplified.setLoop(() => {
+            const pending = mc.world.scoreboard.getObjective('ha:pending_revive');
+
+            if (!pending) return;
+
+            const participants = pending.getParticipants();
+
+            if (!participants.length) return;
+
+            const pendingIds = new Set(participants.map(p => p.displayName.split(':')[1]));
+
+            for (const ply of mc.world.getAllPlayers()) {
+                if (!ply.isValid) continue;
+                if (!pendingIds.has(ply.id)) continue;
+                if (this.revivingPlayers.has(ply.id)) continue;
+
+                void this.reviveSoulLinked(ply);
+            }
+        }, 10);
+    }
+
+    /**
+     * Metodo auxiliar que consulta si un jugador tiene un soul link valido debido a si ya ha muerto previamente quien lo revivio o viceversa.
+     * @param {string} playerId ID del jugador a considerar.
+     * @returns {boolean} Devuelve bool dependiendo el caso.
+     * @author HaJuegos - 30-12-2026
+     * @private
+     */
+    private hasValidSoulLink(playerId: string): boolean {
+        const links = mc.world.scoreboard.getObjective('ha:plys_linkeds');
+
+        if (!links) return false;
+
+        return links.getParticipants().some(entry => {
+            const [, id1, death1, , id2, death2] = entry.displayName.split(':');
+
+            return (id1 === playerId || id2 === playerId) && death1 === 'false' && death2 === 'false';
+        });
+    }
 
     /**
      * Metodo auxiliar que comprueba si debe buscarse al NPC de RoyerBot para evitar duplicados.
@@ -379,6 +560,7 @@ class PlyEventsManager extends TL15DBaseManager {
 
         mc.world.setDynamicProperty(key, true);
         worldToolsSimplified.changeScoreInObj(data, key, 'set', 1);
+        this.backupWorldData(data);
     }
 
     /**
@@ -512,6 +694,9 @@ class PlyEventsManager extends TL15DBaseManager {
 
                 worldToolsSimplified.setDelay(() => {
                     if (!plyEntity.isValid) return;
+                    if (!plyEntity.hasTag('death')) return;
+                    if (!plyEntity.hasTag('banned')) return;
+                    if (this.revivingPlayers.has(plyEntity.id)) return;
 
                     const knockbackForce = 1.35;
                     const horizontalVector = { x: data.viewCoords.x * knockbackForce, z: data.viewCoords.z * knockbackForce };
@@ -522,6 +707,14 @@ class PlyEventsManager extends TL15DBaseManager {
                     worldToolsSimplified.setDelay(() => {
                         if (!plyEntity.isValid) return;
                         if (!TL15DBaseManager.banState) return;
+                        if (!plyEntity.hasTag('death')) return;
+                        if (!plyEntity.hasTag('banned')) return;
+                        if (this.revivingPlayers.has(plyEntity.id)) return;
+
+                        const pending = mc.world.scoreboard.getObjective('ha:pending_revive');
+                        const hasPendingRevive = pending?.getParticipants().some(p => p.displayName.split(':')[1] === plyEntity.id);
+
+                        if (hasPendingRevive) return;
 
                         plyEntity.runCommand(`kick "${plyEntity.name}"`);
                     }, 1);
@@ -548,6 +741,9 @@ class PlyEventsManager extends TL15DBaseManager {
         const scoreValue = `${ply.name}:${ply.id}${isLinked ? ':true' : ':false'}`;
 
         worldToolsSimplified.changeScoreInObj(entityWorldData, 'ha:death_counter', 'set', newTotal);
+
+        this.backupWorldData(entityWorldData);
+
         worldToolsSimplified.changeScoreInObj(`${scoreValue}`, 'ha:list_deaths', 'add', newTotal);
     }
 
@@ -591,6 +787,13 @@ class PlyEventsManager extends TL15DBaseManager {
         if (!found) return;
 
         worldToolsSimplified.changeScoreInObj(finalScore, 'ha:plys_linkeds', 'set', 1);
+
+        const pending = mc.world.scoreboard.getObjective('ha:pending_revive');
+        const pendingEntry = pending?.getParticipants().find(entry => entry.displayName.split(':')[1] === targetPlyID);
+
+        if (pendingEntry) {
+            pending?.removeParticipant(pendingEntry);
+        }
 
         const targetPly = mc.world.getPlayers().find(p => p.id == targetPlyID);
 

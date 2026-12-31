@@ -396,11 +396,6 @@ export const MainPlyEntity = BPEntityTemplates.PlayerTemplate({
             },
 
             "ha:set_in_trap_mode": {
-                queueCommand: {
-                    command: [
-                        "playsound mob.bear_trap.start_attack @s"
-                    ]
-                },
                 remove: {
                     componentGroups: [
                         "ha:normal_mode"

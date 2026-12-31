@@ -86,8 +86,7 @@ class EntityEventsManager extends TL15DBaseManager {
                     } break;
                     case vanilla.MinecraftEntityTypes.Dolphin: {
                         if (hitEntity instanceof mc.Player) {
-                            worldToolsSimplified.changeScoreInObj(hitEntity, 'dolphinTimer', 'add', 3);
-                            hitEntity.addTag('hasDolphinDamage');
+                            hitEntity.runCommand('scriptevent ha:timer_dolphin_add');
                         }
                     } break;
                     case vanilla.MinecraftEntityTypes.ZombieHorse:
@@ -206,12 +205,11 @@ class EntityEventsManager extends TL15DBaseManager {
                         }
                     } break;
                     case 'ha:bear_trap': {
+                        if (!(hitEntity instanceof mc.Player)) break;
+
                         sourceEntity.triggerEvent('ha:start_despawn');
 
-                        worldToolsSimplified.changeScoreInObj(hitEntity as mc.Player, 'timerBearTrap', 'add', 5);
-
-                        hitEntity.triggerEvent('ha:set_in_trap_mode');
-                        hitEntity.addTag('hasBearTrap');
+                        hitEntity.runCommand('scriptevent ha:timer_bear_trap_add');
                     } break;
                 }
             }
@@ -982,22 +980,21 @@ class EntityEventsManager extends TL15DBaseManager {
     private shulkerBallEvents(entity: mc.Entity): void {
         if (!entity.isValid) return;
 
-        const coords = entity.location;
-        const dime = entity.dimension;
-        const cx = Math.floor(coords.x);
-        const cy = Math.floor(coords.y);
-        const cz = Math.floor(coords.z);
-        const rad = 3;
+        try {
+            const coords = entity.location;
+            const dime = entity.dimension;
+            const cx = Math.floor(coords.x);
+            const cy = Math.floor(coords.y);
+            const cz = Math.floor(coords.z);
+            const rad = 3;
 
-        for (let dx = -rad; dx <= rad; dx++) {
-            for (let dy = -rad; dy <= rad; dy++) {
-                for (let dz = -rad; dz <= rad; dz++) {
-                    const bx = cx + dx;
-                    const by = cy + dy;
-                    const bz = cz + dz;
-                    const blockLoc = { x: bx, y: by, z: bz };
-
-                    try {
+            for (let dx = -rad; dx <= rad; dx++) {
+                for (let dy = -rad; dy <= rad; dy++) {
+                    for (let dz = -rad; dz <= rad; dz++) {
+                        const bx = cx + dx;
+                        const by = cy + dy;
+                        const bz = cz + dz;
+                        const blockLoc = { x: bx, y: by, z: bz };
                         const block = dime.getBlock(blockLoc);
 
                         if ((block && block.isValid) && !block.isAir) {
@@ -1005,10 +1002,10 @@ class EntityEventsManager extends TL15DBaseManager {
                             dime.spawnParticle('minecraft:knockback_roar_particle', blockLoc);
                             dime.playSound('mob.wither.break_block', blockLoc);
                         }
-                    } catch (e) { }
+                    }
                 }
             }
-        }
+        } catch { }
 
         entity.remove();
     }
